@@ -11,6 +11,7 @@ through a documented AI-assisted ("vibe-coding") workflow.
 - 7 pages: Home, Education, Subjects, Interests, Projects, Plans, Contact (+ 404)
 - Language switcher (ҚАЗ / РУС / ENG) on every page; choice kept in the URL (`?lang=kk`) and `localStorage`
 - Responsive (360 px → desktop), dark mode, keyboard accessible, WCAG AA contrast (checked with axe-core)
+- Home page "winter night": northern lights, twinkling stars, 3-layer parallax mountains, snow that reacts to scrolling, snowy ground with sparkles, letter-by-letter name, icy photo glow, frosted-glass buttons and cards with 3D tilt, Christmas-light menu glow, candy-cane cursor with a snowflake trail and a snow burst on click (mouse only)
 - Scroll animations: reveal-on-scroll, parallax mountains, snowfall, **a skier who rides down the slope as you scroll**, career line that fills while scrolling — all disabled for users who prefer reduced motion
 - Contact form with translated validation; it sends nothing to a server (opens the visitor's mail app)
 - No frameworks, no build step, no cookies, no analytics, no external requests
@@ -38,6 +39,7 @@ projects.html, plans.html, contact.html, 404.html   page structure (semantic HTM
 css/style.css        all styles (tokens → layout → components → animations → responsive)
 js/i18n.js           ALL visible text in kk / ru / en + contact links  ← edit content here
 js/subjects.js       list of subjects (names + descriptions, no grades)
+js/effects.js        home-page winter effects (stars, snow, cursor, tilt, bursts)
 js/main.js           language switching, navigation, rendering, form validation, animations
 img/                 favicon, photo, KiNora screenshots
 .htaccess            HTTPS redirect, 404 page, security headers (InfinityFree / Apache)

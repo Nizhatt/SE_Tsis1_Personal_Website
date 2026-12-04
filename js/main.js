@@ -96,6 +96,7 @@
     renderSubjects();
     renderContacts();
     clearFormErrors();
+    document.dispatchEvent(new CustomEvent("site:langchange", { detail: { lang: currentLang } }));
   }
 
   function initLangSwitch() {

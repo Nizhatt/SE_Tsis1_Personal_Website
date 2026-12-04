@@ -50,7 +50,15 @@ Model: _fill in from the app's model selector_ · Dates: 04 Dec 2026 – … · 
 - **Output used:** `tests/run-tests.mjs` (17 tests). First run: **15/17 passed** — 2 failures with 4 real defects (D-02 contrast, D-03 label-in-name, D-04 placeholders; D-06 flaky test). After fixes: **17/17**.
 - **Verification:** `evidence/test-results-run1.md` vs `evidence/test-results.md`; the author should re-run `npm test` on their own computer.
 
-### E-08 · Review (agentic code review) → see `07_agentic_review.md`
+### E-08 · Implementation — winter-night home page from a mood board
+- **Prompt (verbatim):** «Смотри, получается, я накинул несколько идей тебе скринами, также добавил фотки, как примерно это может выглядеть. Можешь ли ты посмотреть на все скрины детально и четко и реализовать это? Пока давай работать с главной страницей. Вот.» + 8 images (ideas list: parallax mountains, falling snow, northern lights, scroll reveal; candy-cane cursor with snowflake trail, growth on hover, snow burst on click, disabled on mobile; frost buttons, glass cards with 3D tilt, snow click effect, Christmas-light glow on menu; hero: aurora + snow, 2–3 mountain layers, icy glow on photo, animated gradient name, frosted buttons, snowy ground instead of a white wave).
+- **Output used:** night theme scoped to the home page (`css/style.css §11`), `js/effects.js` (stars, scroll-reactive snow, ground sparkles, letter-by-letter name, glass tilt, snow burst, candy-cane cursor), original SVG mountains with snow caps and pines.
+- **Problems found during my own screenshot review:** first aurora looked like a barcode (stripe mask too strong); snow-cap polygons on far mountains formed long horizontal streaks; mountains covered too much of the text.
+- **Changes made:** aurora rebuilt as soft curtains with faint rays; snow caps limited to contiguous ridge around each summit; mountain layers lowered.
+- **Copyright:** the reference photos (one credited to aqshamnews.kz) and the stock candy-cane image were not used in the site; everything is drawn in code (content inventory C-20).
+- **Verification:** screenshots at 1366 px, 390 px, 844×390 landscape and with reduced motion; custom cursor absent on touch devices; `npm test` 17/17.
+
+### E-09 · Review (agentic code review) → see `07_agentic_review.md`
 
 ---
 

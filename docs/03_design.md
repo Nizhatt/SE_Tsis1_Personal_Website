@@ -97,6 +97,11 @@ Component diagram: [`diagrams/component-diagram.mmd`](diagrams/component-diagram
 - Pros: tiny (≈ 2 KB), sharp on any screen, controlled by scroll position (user is in control), easy to disable for reduced motion, no licence questions.
 - Cons: hand-made illustration is simple; JS math for path following.
 
+**DD-05 — Home page effects drawn in code (CSS/SVG/canvas) instead of photos, video or an effects library.**
+- Pros: no copyright problems with the mood-board photos; ≈ 12 KB instead of megabytes of images/video; every effect can be disabled for reduced motion and touch devices; works offline.
+- Cons: illustration is stylised, not photo-realistic; more custom code (`js/effects.js`).
+- Performance safeguards: snow canvas capped at device-pixel-ratio 2 and fewer flakes on small screens; stars are 70–150 tiny elements; cursor and tilt only for a fine pointer (mouse).
+
 ## 3.5 Reuse and licences
 
 | Component | Source | Licence | Where |
