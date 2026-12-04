@@ -30,12 +30,8 @@
         <nav data-i18n-attr="aria-label:common.menu">
           <ul class="nav-list">
             <li><a href="index.html" data-nav="home" data-i18n="nav.home"></a></li>
-            <li><a href="education.html" data-nav="education" data-i18n="nav.education"></a></li>
-            <li><a href="subjects.html" data-nav="subjects" data-i18n="nav.subjects"></a></li>
             <li><a href="interests.html" data-nav="interests" data-i18n="nav.interests"></a></li>
             <li><a href="projects.html" data-nav="projects" data-i18n="nav.projects"></a></li>
-            <li><a href="plans.html" data-nav="plans" data-i18n="nav.plans"></a></li>
-            <li><a href="contact.html" data-nav="contact" data-i18n="nav.contact"></a></li>
           </ul>
         </nav>
         <div class="lang-switch" role="group" data-i18n-attr="aria-label:common.langGroup">
@@ -90,8 +86,8 @@
         <h1 class="hero-title hero-anim" style="--d:1"><span class="hero-hello" data-i18n="home.hello"></span> <span class="hero-name" data-i18n="profile.name"></span><span class="hero-name-fx" aria-hidden="true"></span></h1>
         <p class="lead hero-anim" style="--d:2" data-i18n="home.lead"></p>
         <p class="hero-cta hero-anim" style="--d:3">
-          <a class="btn btn-primary" href="education.html" data-i18n="home.ctaPrimary"></a>
-          <a class="btn btn-ghost" href="contact.html" data-i18n="home.ctaSecondary"></a>
+          <a class="btn btn-primary" href="#education" data-i18n="home.ctaPrimary"></a>
+          <a class="btn btn-ghost" href="#contact" data-i18n="home.ctaSecondary"></a>
         </p>
         </div>
         <figure class="hero-photo hero-anim" style="--d:2">
@@ -113,16 +109,138 @@
       </div>
     </section>
 
-    <section class="section section-alt" aria-labelledby="map-title">
+    <section class="page-head home-head" id="education" aria-labelledby="education-title">
       <div class="container">
-        <h2 id="map-title" class="reveal" data-i18n="home.mapTitle"></h2>
-        <ul class="card-grid">
-          <li class="reveal" style="--d:0"><a class="nav-card" href="education.html"><span class="nav-card-icon" aria-hidden="true">🎓</span><span class="nav-card-title" data-i18n="nav.education"></span><span class="nav-card-text" data-i18n="home.cardEducation"></span></a></li>
-          <li class="reveal" style="--d:1"><a class="nav-card" href="subjects.html"><span class="nav-card-icon" aria-hidden="true">📚</span><span class="nav-card-title" data-i18n="nav.subjects"></span><span class="nav-card-text" data-i18n="home.cardSubjects"></span></a></li>
-          <li class="reveal" style="--d:2"><a class="nav-card" href="interests.html"><span class="nav-card-icon" aria-hidden="true">🎿</span><span class="nav-card-title" data-i18n="nav.interests"></span><span class="nav-card-text" data-i18n="home.cardInterests"></span></a></li>
-          <li class="reveal" style="--d:0"><a class="nav-card" href="projects.html"><span class="nav-card-icon" aria-hidden="true">💻</span><span class="nav-card-title" data-i18n="nav.projects"></span><span class="nav-card-text" data-i18n="home.cardProjects"></span></a></li>
-          <li class="reveal" style="--d:1"><a class="nav-card" href="plans.html"><span class="nav-card-icon" aria-hidden="true">🧭</span><span class="nav-card-title" data-i18n="nav.plans"></span><span class="nav-card-text" data-i18n="home.cardPlans"></span></a></li>
-          <li class="reveal" style="--d:2"><a class="nav-card" href="contact.html"><span class="nav-card-icon" aria-hidden="true">✉</span><span class="nav-card-title" data-i18n="nav.contact"></span><span class="nav-card-text" data-i18n="home.cardContact"></span></a></li>
+        <h2 id="education-title" class="reveal" data-i18n="education.title"></h2>
+        <p class="lead reveal" data-i18n="education.intro"></p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container two-col">
+        <article class="card card-feature reveal">
+          <p class="meta" data-i18n="education.kbtuMeta"></p>
+          <h3 data-i18n="education.kbtuTitle"></h3>
+          <p class="strong" data-i18n="education.kbtuSchool"></p>
+          <p data-i18n="education.kbtuProgram"></p>
+          <h4 data-i18n="education.kbtuWhyTitle"></h4>
+          <p data-i18n="education.kbtuWhy"></p>
+        </article>
+        <article class="card reveal" style="--d:1">
+          <h3 data-i18n="education.programTitle"></h3>
+          <p data-i18n="education.programText"></p>
+          <p><a class="text-link" href="#subjects" data-i18n="nav.subjects"></a> →</p>
+        </article>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="container two-col">
+        <article class="card reveal">
+          <p class="meta" data-i18n="education.schoolMeta"></p>
+          <h3 data-i18n="education.schoolTitle"></h3>
+          <p class="strong" data-i18n="profile.school"></p>
+          <p data-i18n="education.schoolText"></p>
+        </article>
+        <div class="reveal" style="--d:1">
+          <h3 data-i18n="education.timelineTitle"></h3>
+          <ol class="timeline">
+            <li><span class="tl-year">2024</span><span data-i18n="education.t1"></span></li>
+            <li><span class="tl-year">2024</span><span data-i18n="education.t2"></span></li>
+            <li><span class="tl-year">2025</span><span data-i18n="education.t3"></span></li>
+            <li><span class="tl-year">2026</span><span data-i18n="education.t4"></span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-head home-head" id="subjects" aria-labelledby="subjects-title">
+      <div class="container">
+        <h2 id="subjects-title" class="reveal" data-i18n="subjects.title"></h2>
+        <p class="lead reveal" data-i18n="subjects.intro"></p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="filter reveal" role="group" data-i18n-attr="aria-label:subjects.filterLabel">
+          <button type="button" data-filter="all" aria-pressed="true" data-i18n="subjects.all"></button>
+          <button type="button" data-filter="prog" aria-pressed="false" data-i18n="subjects.area_prog"></button>
+          <button type="button" data-filter="math" aria-pressed="false" data-i18n="subjects.area_math"></button>
+          <button type="button" data-filter="sys" aria-pressed="false" data-i18n="subjects.area_sys"></button>
+          <button type="button" data-filter="is" aria-pressed="false" data-i18n="subjects.area_is"></button>
+          <button type="button" data-filter="hum" aria-pressed="false" data-i18n="subjects.area_hum"></button>
+        </div>
+        <p id="subjects-count" class="count" role="status" aria-live="polite"></p>
+        <div id="subjects-list"></div>
+      </div>
+    </section>
+
+    <section class="page-head home-head" id="plans" aria-labelledby="plans-title">
+      <div class="container">
+        <h2 id="plans-title" class="reveal" data-i18n="plans.title"></h2>
+        <p class="lead reveal" data-i18n="plans.intro"></p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <ol class="career">
+          <li class="career-line" aria-hidden="true"><span class="career-line-fill"></span></li>
+          <li class="career-step reveal"><span class="career-dot" aria-hidden="true">1</span><div class="card"><h3 data-i18n="plans.step1Title"></h3><p data-i18n="plans.step1Text"></p></div></li>
+          <li class="career-step reveal"><span class="career-dot" aria-hidden="true">2</span><div class="card"><h3 data-i18n="plans.step2Title"></h3><p data-i18n="plans.step2Text"></p></div></li>
+          <li class="career-step reveal"><span class="career-dot" aria-hidden="true">3</span><div class="card"><h3 data-i18n="plans.step3Title"></h3><p data-i18n="plans.step3Text"></p></div></li>
+          <li class="career-step reveal"><span class="career-dot" aria-hidden="true">4</span><div class="card"><h3 data-i18n="plans.step4Title"></h3><p data-i18n="plans.step4Text"></p></div></li>
+          <li class="career-step reveal"><span class="career-dot" aria-hidden="true">5</span><div class="card"><h3 data-i18n="plans.step5Title"></h3><p data-i18n="plans.step5Text"></p></div></li>
+        </ol>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="container narrow reveal">
+        <h3 data-i18n="plans.nowTitle"></h3>
+        <p data-i18n="plans.nowText"></p>
+      </div>
+    </section>
+
+    <section class="page-head home-head" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 id="contact-title" class="reveal" data-i18n="contact.title"></h2>
+        <p class="lead reveal" data-i18n="contact.intro"></p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container two-col">
+        <div class="reveal">
+          <h3 data-i18n="contact.linksTitle"></h3>
+          <ul id="contact-links" class="contact-links"></ul>
+        </div>
+        <form id="contact-form" class="card form reveal" style="--d:1" novalidate>
+          <h3 data-i18n="contact.formTitle"></h3>
+          <p class="muted" data-i18n="contact.formNote"></p>
+          <div class="field">
+            <label for="cf-name" data-i18n="contact.nameLabel"></label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="60" required aria-describedby="cf-name-error">
+            <p id="cf-name-error" class="field-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="cf-email" data-i18n="contact.emailField"></label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="cf-email-error">
+            <p id="cf-email-error" class="field-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="cf-message" data-i18n="contact.messageLabel"></label>
+            <textarea id="cf-message" name="message" rows="5" maxlength="300" required aria-describedby="cf-message-error"></textarea>
+            <p id="cf-message-error" class="field-error" aria-live="polite"></p>
+          </div>
+          <button class="btn btn-primary" type="submit" data-i18n="contact.submit"></button>
+          <p id="cf-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+    <section class="section section-alt" id="privacy" aria-labelledby="privacy-title">
+      <div class="container narrow reveal">
+        <h3 id="privacy-title" data-i18n="contact.privacyTitle"></h3>
+        <ul class="privacy-list">
+          <li data-i18n="contact.privacy1"></li>
+          <li data-i18n="contact.privacy2"></li>
+          <li data-i18n="contact.privacy3"></li>
+          <li data-i18n="contact.privacy4"></li>
         </ul>
       </div>
     </section>
@@ -131,7 +249,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>© <span data-year>2026</span> <span data-i18n="profile.name"></span>. <span data-i18n="common.footerNote"></span></p>
-      <p><a href="contact.html#privacy" data-i18n="common.footerPrivacy"></a> · <a href="#top" class="to-top" data-i18n="common.toTop"></a></p>
+      <p><a href="#privacy" data-i18n="common.footerPrivacy"></a> · <a href="#top" class="to-top" data-i18n="common.toTop"></a></p>
     </div>
   </footer>
 </body>

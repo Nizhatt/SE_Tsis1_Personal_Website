@@ -18,7 +18,7 @@ const { chromium } = require("playwright");
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 
-const PAGES = ["index.html", "education.html", "subjects.html", "interests.html", "projects.html", "plans.html", "contact.html"];
+const PAGES = ["index.html", "interests.html", "projects.html"]; // education, subjects, plans and contact are sections of index.html
 const LANGS = ["kk", "ru", "en"];
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
   ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png", ".ico": "image/x-icon" };
@@ -111,8 +111,8 @@ await test("T-03", "Language switcher changes <html lang>, title and text; choic
   await p.click('.lang-switch button[data-lang="en"]').catch(async () => {
     await p.click(".nav-toggle"); await p.click('.lang-switch button[data-lang="en"]');
   });
-  assert((await p.textContent('[data-nav="education"]')).trim() === "Education", "nav not in English");
-  await p.click('a[data-nav="subjects"]');
+  assert((await p.textContent('[data-nav="interests"]')).trim() === "Interests", "nav not in English");
+  await p.click('a[data-nav="projects"]');
   await p.waitForLoadState("load");
   assert((await p.getAttribute("html", "lang")) === "en", "language lost after navigation");
   assert(p.url().includes("lang=en"), "lang parameter not kept in URL");
@@ -120,7 +120,7 @@ await test("T-03", "Language switcher changes <html lang>, title and text; choic
   return `ru → kk → en, then navigated: lang kept`;
 });
 
-await test("T-04", "Navigation: every main page links to all 7 pages, active page marked aria-current", async () => {
+await test("T-04", "Navigation: every page links to all 3 pages, active page marked aria-current", async () => {
   for (const f of PAGES) {
     const p = await open(f, "ru");
     const links = await p.$$eval("#site-menu nav a", (as) => as.map((a) => a.getAttribute("href").split("?")[0]));
@@ -167,18 +167,18 @@ await test("T-06", "Responsive layout: no horizontal scrolling at 320, 360, 768,
     await c.close();
   }
   assert(bad.length === 0, bad.join(", "));
-  return "105 page/language/size combinations";
+  return "45 page/language/size combinations";
 });
 
 await test("T-07", "Mobile menu: toggle sets aria-expanded, links visible, Escape closes", async () => {
   const c = await browser.newContext({ viewport: { width: 375, height: 740 } });
   const p = await open("index.html", "kk", { context: c });
   assert(await p.isVisible(".nav-toggle"), "toggle not visible on mobile");
-  assert(!(await p.isVisible('a[data-nav="plans"]')), "menu visible before opening");
+  assert(!(await p.isVisible('a[data-nav="projects"]')), "menu visible before opening");
   await p.click(".nav-toggle");
   assert((await p.getAttribute(".nav-toggle", "aria-expanded")) === "true", "aria-expanded not true");
   await p.waitForTimeout(350);
-  assert(await p.isVisible('a[data-nav="plans"]'), "menu link not visible after opening");
+  assert(await p.isVisible('a[data-nav="projects"]'), "menu link not visible after opening");
   await p.keyboard.press("Escape");
   assert((await p.getAttribute(".nav-toggle", "aria-expanded")) === "false", "Escape did not close");
   await c.close();
@@ -187,7 +187,7 @@ await test("T-07", "Mobile menu: toggle sets aria-expanded, links visible, Escap
 await test("T-08", "Contact form: empty submit shows translated errors and marks fields invalid", async () => {
   const msgs = {};
   for (const l of LANGS) {
-    const p = await open("contact.html", l);
+    const p = await open("index.html", l);
     await p.click('#contact-form button[type="submit"]');
     const err = (await p.textContent("#cf-name-error")).trim();
     assert(err.length > 0, `${l}: no error message`);
@@ -201,7 +201,7 @@ await test("T-08", "Contact form: empty submit shows translated errors and marks
 });
 
 await test("T-09", "Contact form: invalid email rejected, valid input builds a safe mailto link", async () => {
-  const p = await open("contact.html", "en");
+  const p = await open("index.html", "en");
   await p.fill("#cf-name", "Test User");
   await p.fill("#cf-email", "not-an-email");
   await p.fill("#cf-message", "Hello! <script>alert(1)</script> testing the form.");
@@ -235,7 +235,7 @@ await test("T-10", "Accessibility: axe-core finds no serious/critical violations
     await p.close();
   }
   assert(problems.length === 0, problems.join(" | "));
-  return "21 page/language combinations, WCAG 2.x rules";
+  return "9 page/language combinations, WCAG 2.x rules";
 });
 
 await test("T-11", "Semantics: one <h1>, alt on every image, labelled inputs, skip link, lang + UTF-8 declared", async () => {
@@ -260,7 +260,7 @@ await test("T-11", "Semantics: one <h1>, alt on every image, labelled inputs, sk
 });
 
 await test("T-12", "Kazakh letters (ә ғ қ ң ө ұ ү і) and Cyrillic render as text, not mojibake", async () => {
-  const p = await open("subjects.html", "kk");
+  const p = await open("index.html", "kk");
   const text = await p.evaluate(() => document.body.innerText);
   const letters = ["ә", "ғ", "қ", "ң", "ө", "ұ", "ү", "і"].filter((ch) => text.includes(ch));
   assert(letters.length >= 7, "only found: " + letters.join(""));
@@ -270,7 +270,7 @@ await test("T-12", "Kazakh letters (ә ғ қ ң ө ұ ү і) and Cyrillic render
 });
 
 await test("T-13", "Subjects page: filter works, 26 subjects, no grades or GPA published", async () => {
-  const p = await open("subjects.html", "en");
+  const p = await open("index.html", "en");
   const all = await p.$$eval(".subject-card", (x) => x.length);
   await p.click('.filter button[data-filter="math"]');
   const math = await p.$$eval(".subject-card", (x) => x.length);

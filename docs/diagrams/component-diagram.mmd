@@ -1,14 +1,16 @@
 flowchart LR
   subgraph Browser["Visitor's browser"]
     subgraph Pages["HTML pages (structure only)"]
-      P1[index.html]:::f; P2[education.html]:::f; P3[subjects.html]:::f; P4[interests.html]:::f
-      P5[projects.html]:::f; P6[plans.html]:::f; P7[contact.html]:::f; P8[404.html]:::f
+      P1["index.html<br/>(home + education, subjects,<br/>plans, contact sections)"]:::f; P4[interests.html]:::f
+      P5[projects.html]:::f; P8[404.html]:::f
     end
     CSS["css/style.css<br/>tokens · layout · components · animations"]:::c
     subgraph JS["JavaScript (no libraries)"]
       I18N["js/i18n.js<br/>I18N {kk,ru,en} + CONTACTS"]:::d
       SUB["js/subjects.js<br/>SUBJECTS[]"]:::d
       MAIN["js/main.js<br/>i18n engine · nav · subjects filter ·<br/>form validation · scroll animations"]:::l
+      FX["js/effects.js (home)<br/>night sky · snow · cursor"]:::l
+      SKI["js/ski.js (interests)<br/>Mountain Journey scene"]:::l
     end
     LS[(localStorage<br/>lang)]
     MAIL[[Visitor's mail app<br/>mailto:]]
@@ -19,6 +21,8 @@ flowchart LR
   end
   Pages --> CSS
   Pages --> MAIN
+  Pages --> FX
+  Pages --> SKI
   MAIN --> I18N
   MAIN --> SUB
   MAIN <--> LS

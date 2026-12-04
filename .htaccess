@@ -9,6 +9,8 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTPS} off
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+  # Education, Subjects, Plans and Contacts moved onto the home page (v1.1): old links go to the section
+  RewriteRule ^(education|subjects|plans|contact)\.html$ /?%{QUERY_STRING}#$1 [NE,R=301,L]
 </IfModule>
 
 # Security headers

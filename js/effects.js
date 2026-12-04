@@ -188,12 +188,13 @@
     c.className = "candy-cursor";
     c.setAttribute("aria-hidden", "true");
     c.innerHTML =
-      '<svg viewBox="0 0 40 56" width="30" height="42">' +
-      '<path d="M4 4 L22 38 A9 9 0 1 0 36 31" fill="none" stroke="#b80f1f" stroke-width="8.5" stroke-linecap="round"/>' +
-      '<path d="M4 4 L22 38 A9 9 0 1 0 36 31" fill="none" stroke="#fff6f2" stroke-width="7" stroke-linecap="round"/>' +
-      '<path d="M4 4 L22 38 A9 9 0 1 0 36 31" fill="none" stroke="#e3192f" stroke-width="7" stroke-dasharray="4.5 4.5" stroke-linecap="butt"/>' +
-      '<path d="M5.5 5 L21.5 35.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>' +
-      "</svg>";
+      // upright cane (hook on top, bending left), tilted; the hotspot is the top of the hook
+      '<svg viewBox="-9 7 45 55" width="34" height="42" overflow="visible"><g transform="rotate(-25 30 56)">' +
+      '<path d="M30 56 L30 14 A8 8 0 0 0 14 14 L14 20" fill="none" stroke="#b80f1f" stroke-width="8.5" stroke-linecap="round"/>' +
+      '<path d="M30 56 L30 14 A8 8 0 0 0 14 14 L14 20" fill="none" stroke="#fff6f2" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M30 56 L30 14 A8 8 0 0 0 14 14 L14 20" fill="none" stroke="#e3192f" stroke-width="7" stroke-dasharray="4.5 4.5" stroke-linecap="butt"/>' +
+      '<path d="M28.4 53 L28.4 15" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>' +
+      "</g></svg>";
     document.body.appendChild(c);
     document.documentElement.classList.add("candy-cursor-on");
 

@@ -1,10 +1,13 @@
 flowchart TD
-  H["Home<br/>index.html"] --> E["Education<br/>education.html"]
-  H --> S["Subjects<br/>subjects.html"]
+  H["Home — one long page<br/>index.html"] --> E["#education"]
+  H --> S["#subjects"]
+  H --> PL["#plans"]
+  H --> C["#contact + #privacy"]
   H --> I["Interests<br/>interests.html"]
   H --> P["Projects & skills<br/>projects.html"]
-  H --> PL["Plans<br/>plans.html"]
-  H --> C["Contact + privacy<br/>contact.html"]
   X["404.html"] -.-> H
+  O["old URLs<br/>education / subjects / plans / contact.html"] -. "301 redirect" .-> H
   classDef page fill:#eaf1f8,stroke:#1a4fd6,color:#0e1b2c;
-  class H,E,S,I,P,PL,C,X page;
+  classDef sec fill:#ffffff,stroke:#44546a,color:#0e1b2c;
+  class H,I,P,X page;
+  class E,S,PL,C,O sec;

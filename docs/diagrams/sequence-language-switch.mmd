@@ -5,7 +5,7 @@ sequenceDiagram
   participant M as main.js
   participant D as i18n.js (I18N)
   participant LS as localStorage
-  V->>B: Opens subjects.html?lang=ru
+  V->>B: Opens index.html?lang=ru (#subjects)
   B->>D: load dictionary (defer)
   B->>M: DOMContentLoaded → init()
   M->>M: detectLang(): URL ?lang → localStorage → navigator.language → "ru"
@@ -18,5 +18,5 @@ sequenceDiagram
   M->>B: update all texts, lang="kk", aria-pressed, internal links get ?lang=kk
   M->>LS: setItem("lang","kk")
   M->>B: history.replaceState(?lang=kk)
-  V->>B: Clicks "Жоспарлар" (plans.html?lang=kk)
+  V->>B: Clicks "Жобалар" (projects.html?lang=kk)
   B->>M: init() on new page → detectLang() = "kk"

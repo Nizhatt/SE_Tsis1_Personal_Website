@@ -4,16 +4,18 @@
 Source: [`diagrams/sitemap.mmd`](diagrams/sitemap.mmd) (rendered: `sitemap.png`)
 
 ```
-Home (index.html)
-├── Education (education.html)      KBTU · SITE · Information Systems · school · timeline
-├── Subjects (subjects.html)        26 subjects by semester · filter by area
-├── Interests (interests.html)      skiing (scroll animation) · achievements · extracurricular
-├── Projects (projects.html)        KiNora (screenshots) · this website · skills · languages
-├── Plans (plans.html)              internship → junior → middle → senior → team lead
-└── Contact (contact.html)          links · contact form · privacy statement (#privacy)
+Home (index.html) — one long scrolling page
+│   ├── hero + short facts
+│   ├── #education                  KBTU · SITE · Information Systems · school · timeline
+│   ├── #subjects                   26 subjects by semester · filter by area
+│   ├── #plans                      internship → junior → middle → senior → team lead
+│   └── #contact, #privacy          links · contact form · privacy statement
+├── Interests (interests.html)      "Mountain Journey" ski scene · achievements · extracurricular
+└── Projects (projects.html)        KiNora (screenshots) · this website · skills · languages
 404.html                            translated "page not found" → Home
+Old URLs education/subjects/plans/contact.html → 301 redirect to the home-page section (.htaccess)
 ```
-Every page has the same header (logo, 7-item menu, ҚАЗ/РУС/ENG switcher) and footer (privacy link, back to top).
+Every page has the same header (logo, 3-item menu, ҚАЗ/РУС/ENG switcher) and footer (privacy link, back to top).
 
 ## 3.2 Low-fidelity wireframes
 

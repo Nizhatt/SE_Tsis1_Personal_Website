@@ -8,7 +8,7 @@ through a documented AI-assisted ("vibe-coding") workflow.
 - **AI tool:** Claude (Anthropic), used in the Claude app — see `docs/06_ai_log.md`
 
 ## Features
-- 7 pages: Home, Education, Subjects, Interests, Projects, Plans, Contact (+ 404)
+- 3 pages: Home (one long page with Education, Subjects, Plans and Contact sections), Interests, Projects (+ 404)
 - Language switcher (ҚАЗ / РУС / ENG) on every page; choice kept in the URL (`?lang=kk`) and `localStorage`
 - Responsive (360 px → desktop), dark mode, keyboard accessible, WCAG AA contrast (checked with axe-core)
 - Home page "winter night": northern lights, twinkling stars, 3-layer parallax mountains, snow that reacts to scrolling, snowy ground with sparkles, letter-by-letter name, icy photo glow, frosted-glass buttons and cards with 3D tilt, Christmas-light menu glow, candy-cane cursor with a snowflake trail and a snow burst on click (mouse only)
@@ -34,8 +34,7 @@ BASE_URL=https://<your-subdomain> npm test   # same checks on the deployed site 
 
 ## Project structure
 ```
-index.html, education.html, subjects.html, interests.html,
-projects.html, plans.html, contact.html, 404.html   page structure (semantic HTML, no text)
+index.html, interests.html, projects.html, 404.html   page structure (semantic HTML, no text)
 css/style.css        all styles (tokens → layout → components → animations → responsive)
 js/i18n.js           ALL visible text in kk / ru / en + contact links  ← edit content here
 js/subjects.js       list of subjects (names + descriptions, no grades)

@@ -30,16 +30,16 @@ Latest local result: [`evidence/test-results.md`](evidence/test-results.md) · f
 
 | ID | Area | What is checked | Result |
 |---|---|---|---|
-| T-01 | Navigation / error handling | 7 pages × 3 languages return 200, no JS errors, no missing translation warnings | PASS |
+| T-01 | Navigation / error handling | 3 pages × 3 languages return 200, no JS errors, no missing translation warnings | PASS |
 | T-02 | Three languages | kk/ru/en dictionaries have identical, non-empty keys; all 26 subjects translated | PASS (162 keys × 3) |
 | T-03 | Language switching | ru → kk → en changes text, title, `<html lang>`; language kept after navigation and in URL | PASS |
 | T-04 | Navigation | every page has the full menu, the switcher, and `aria-current` on the right item | PASS |
 | T-05 | Links | every internal link, image, script, stylesheet returns 200 | PASS |
-| T-06 | Responsive | no horizontal scroll at 320 / 360 / 768 / 1366 px and 844×390 landscape (105 combinations) | PASS |
+| T-06 | Responsive | no horizontal scroll at 320 / 360 / 768 / 1366 px and 844×390 landscape (45 combinations) | PASS |
 | T-07 | Mobile menu | toggle, `aria-expanded`, links visible, Escape closes | PASS |
 | T-08 | Form validation | empty submit → translated errors in each language, `aria-invalid`, focus to first error | PASS |
 | T-09 | Form | invalid email rejected; valid input → mailto prepared, success message | PASS |
-| T-10 | Accessibility | axe-core: no serious/critical violations on 21 page/language combinations | PASS (after D-02, D-03) |
+| T-10 | Accessibility | axe-core: no serious/critical violations on 9 page/language combinations | PASS (after D-02, D-03) |
 | T-11 | Accessibility | one h1, alt text, labels, skip link, `lang`, UTF-8 | PASS |
 | T-12 | Encoding | Kazakh letters ә ғ қ ң ө ұ ү і render, no mojibake | PASS |
 | T-13 | Content / privacy | 26 subjects, filter narrows list, no GPA/grade-like numbers | PASS |

@@ -66,7 +66,12 @@ Model: _fill in from the app's model selector_ · Dates: 04 Dec 2026 – … · 
 - **Copyright:** none of the concept photos is used; everything is drawn in code (content inventory C-21).
 - **Verification:** screenshots at 1366×800, 390×844, 844×390 and with reduced motion (one static frame, no pinning); `npm test` 17/17.
 
-### E-10 · Review (agentic code review) → see `07_agentic_review.md`
+### E-10 · Change — one-page home, upright cursor (author feedback)
+- **Prompt (verbatim, voice message):** «Во-первых, смотри, леденец перевёрнут, а я хочу, чтобы он был, наоборот, перевёрнут. И также он почему-то обрезан, верхушка как-то обрезана. Сделай, чтобы он был цельным. Также смотри, получается, образование, предметы, планы и контакты перенести на главную. Убери вот эти вот в планки плашки…» + 2 screenshots (cursor, menu bar).
+- **Output used:** Education, Subjects, Plans and Contact moved into `index.html` as sections (headings shifted one level so the page keeps one `<h1>`); menu reduced to Home / Interests / Projects on every page; hero buttons and footer privacy link point to sections; `.htaccess` 301-redirects the old URLs; cursor SVG redrawn upright with the hook on top and a larger view box so nothing is clipped.
+- **Verification:** screenshots of the full home page at 1366 px and 390 px; tests updated to the new structure (T-03, T-04, T-07, T-08, T-09, T-13 now use index.html) → `npm test` 17/17; sitemap and component diagrams re-rendered.
+
+### E-11 · Review (agentic code review) → see `07_agentic_review.md`
 
 ---
 

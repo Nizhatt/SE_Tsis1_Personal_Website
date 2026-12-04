@@ -19,7 +19,7 @@ Second message (same session, before the first output was finished):
 ## 4.2 First usable output (v0.1)
 
 What the AI produced in the first iteration (≈ 25 minutes):
-- 7 pages + 404, `css/style.css`, `js/i18n.js` (kk/ru/en), `js/subjects.js` (26 subjects, no grades, failed course excluded, current semester marked "in progress"), `js/main.js` (language switching, menu, filter, form validation, scroll animations incl. the skier).
+- 7 pages + 404 (in v1.1 Education, Subjects, Plans and Contact were merged into the home page at the author's request — see 01 §1.6), `css/style.css`, `js/i18n.js` (kk/ru/en), `js/subjects.js` (26 subjects, no grades, failed course excluded, current semester marked "in progress"), `js/main.js` (language switching, menu, filter, form validation, scroll animations incl. the skier).
 - Unknown facts shown as visible placeholders: `[Имя Фамилия]`, `[Название школы, город]`, `[Название проекта]`, `[Добавить достижения…]`.
 - Screenshots of v0.1: `evidence/screenshots/v0.1-first-output-interests-desktop.png`, `v0.1-first-output-interests-mobile.png`.
 

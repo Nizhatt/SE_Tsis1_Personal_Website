@@ -9,7 +9,7 @@ Course: Software Engineering — TSIS #01 · Deadline: 06 Dec 2026 23:59
 |---|---|
 | **Target audience** | (1) Course teacher and teaching assistants who grade TSIS #01; (2) HR / team leads of Kazakhstani IT companies looking for interns; (3) classmates and friends. |
 | **User goals** | Quickly understand who the author is, what they study and have studied, what they can do, what they plan, and how to contact them — in the visitor's language (kk/ru/en), on a phone or a laptop. |
-| **Scope (in)** | 7 public pages + 404: Home, Education, Subjects, Interests (hobby, achievements, extracurricular), Projects & skills, Future plans, Contact + privacy statement. Language switcher, responsive layout, scroll animations, contact form (mail-app based). |
+| **Scope (in)** | 3 public pages + 404: Home (one long scrolling page with sections Education, Subjects, Future plans, Contact + privacy statement), Interests (hobby, achievements, extracurricular), Projects & skills. Language switcher, responsive layout, scroll animations, contact form (mail-app based). |
 | **Exclusions (out)** | Login/authentication and private areas, blog/CMS, database, server-side code, analytics, comments, CV download, paid domain or hosting. |
 | **Constraints** | Free InfinityFree hosting + free subdomain + HTTPS; static files only (no build step required); no paid AI subscriptions; deadline 06 Dec 2026; work individually; truthful content only; no grades, phone, address, IDs or documents. |
 | **Assumptions** | Visitors use a modern browser with JavaScript enabled; the author reviews all translations. |
@@ -33,13 +33,13 @@ Course: Software Engineering — TSIS #01 · Deadline: 06 Dec 2026 23:59
 | FR-01 | The home page shall show a short introduction (name, university, programme, year, photo) and links to all sections. | Must |
 | FR-02 | Every page shall provide a language switcher for Kazakh, Russian and English that changes all visible text, the page title, meta description and `<html lang>` without leaving the current page. | Must |
 | FR-03 | The selected language shall be kept when the visitor moves to another page and when the page is reloaded or shared (URL `?lang=` + localStorage). | Must |
-| FR-04 | The Education page shall describe KBTU, the School of IT and Engineering, the Information Systems programme, and the previous school (name, city). | Must |
-| FR-05 | The Subjects page shall list completed and current subjects grouped by semester, each with an accurate one-sentence description, and shall allow filtering by area. Grades shall not be shown. | Must |
+| FR-04 | The Education section of the home page shall describe KBTU, the School of IT and Engineering, the Information Systems programme, and the previous school (name, city). | Must |
+| FR-05 | The Subjects section of the home page shall list completed and current subjects grouped by semester, each with an accurate one-sentence description, and shall allow filtering by area. Grades shall not be shown. | Must |
 | FR-06 | The Interests page shall present the hobby (alpine skiing) with a scroll-driven skier animation, plus achievements and extracurricular activities. | Must |
 | FR-07 | The Projects page shall present at least one project with evidence (screenshots) and a list of skills from courses. | Must |
-| FR-08 | The Plans page shall show the career plan (internship → junior → middle → senior → team lead) as a step sequence. | Must |
-| FR-09 | The Contact page shall show public contact links and a contact form that validates name, email and message and shows translated error messages. | Must |
-| FR-10 | The Contact page shall contain a short privacy statement. | Must |
+| FR-08 | The Plans section of the home page shall show the career plan (internship → junior → middle → senior → team lead) as a step sequence. | Must |
+| FR-09 | The Contact section of the home page shall show public contact links and a contact form that validates name, email and message and shows translated error messages. | Must |
+| FR-10 | The Contact section shall contain a short privacy statement. | Must |
 | FR-11 | Unknown URLs shall show a translated 404 page with a link home. | Should |
 | FR-12 | The main navigation shall mark the current page and collapse into a menu button on small screens. | Must |
 
@@ -61,7 +61,7 @@ Course: Software Engineering — TSIS #01 · Deadline: 06 Dec 2026 23:59
 
 **US-01 — Teacher reviews the profile.** As a teacher, I want to see the student's education, subjects and plans in one place so that I can grade the content quickly.
 - **AC-01** Given I open the home page, when it loads, then I see the name, "KBTU · Information Systems · 3rd year", a photo and links to all sections. *(FR-01)*
-- **AC-02** Given I am on any page, when I use the main navigation, then I reach each of the 7 pages and the current page is highlighted. *(FR-12, NFR-02)*
+- **AC-02** Given I am on any page, when I use the main navigation, then I reach each of the 3 pages (Home, Interests, Projects) and the current page is highlighted; the home-page sections are reached by scrolling or the hero buttons. *(FR-12, NFR-02)*
 
 **US-02 — Kazakh-speaking visitor.** As a Kazakh-speaking visitor, I want to read the whole site in Kazakh so that I understand everything in my language.
 - **AC-03** Given I am on any page in Russian, when I click "ҚАЗ", then all text, the tab title and `<html lang>` change to Kazakh. *(FR-02)*
@@ -117,5 +117,7 @@ Changes after checkpoint #01/#02 (author's review of scope and content): name sp
 **Iteration 2 (04–06 Dec 2026) — quality → launch.**
 Goal: tests, accessibility and security fixes, agentic review, deployment.
 Changes after checkpoint #03/#04: 4 defects from the first test run fixed (doc 05); security headers added; review suggestions applied/rejected (doc 07). Pending: visual style update from the author's reference, manual user test, deployment (checkpoint #05).
+
+**Author feedback, 04 Dec 2026 (after the night-theme home page):** "move Education, Subjects, Plans and Contacts onto the home page so that it simply scrolls down, and remove them from the menu"; candy-cane cursor upside down and its hook clipped. → The four pages became sections of `index.html` (`#education`, `#subjects`, `#plans`, `#contact`, `#privacy`); the menu now has 3 items; old URLs redirect to the sections (`.htaccess`, 301); cursor redrawn upright with the hook on top. FR-04, FR-05, FR-08–FR-10, AC-02 and the tests were updated.
 
 > Record any further teacher feedback here: date — what the teacher said — what changed.

@@ -68,7 +68,7 @@ body {
   overflow-x: hidden;
 }
 img, svg { max-width: 100%; display: block; }
-h1, h2, h3 { line-height: 1.2; margin: 0 0 .6em; letter-spacing: -.01em; }
+h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 .6em; letter-spacing: -.01em; }
 h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); }
 h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
 h3 { font-size: 1.1rem; }
@@ -352,7 +352,7 @@ main:focus { outline: none; }
   box-shadow: 0 0 0 6px var(--bg);
 }
 .career-step:last-child .career-dot { background: var(--accent-strong); color: var(--on-accent); }
-.career-step .card h2 { font-size: 1.3rem; margin-bottom: .3rem; }
+.career-step .card h3 { font-size: 1.3rem; margin-bottom: .3rem; }
 
 /* Contact */
 .contact-links { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
@@ -710,9 +710,9 @@ body[data-page="home"] .reveal.fact, body[data-page="home"] .card-grid .reveal {
 .candy-cursor-on input, .candy-cursor-on textarea { cursor: text !important; }
 .candy-cursor {
   position: fixed; left: 0; top: 0; z-index: 10000; pointer-events: none; opacity: 0;
-  margin: -3px 0 0 -3px; transform-origin: 3px 3px; transition: opacity .2s;
+  margin: -3px 0 0 -5px; transform-origin: 5px 3px; transition: opacity .2s;
 }
-.candy-cursor svg { display: block; transform-origin: 3px 3px; transition: transform .25s var(--ease); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .45)) drop-shadow(0 0 6px rgba(255, 120, 130, .35)); }
+.candy-cursor svg { display: block; overflow: visible; transform-origin: 5px 3px; transition: transform .25s var(--ease); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .45)) drop-shadow(0 0 6px rgba(255, 120, 130, .35)); }
 .candy-cursor.is-visible { opacity: 1; }
 .candy-cursor.is-hover svg { transform: scale(1.35); }
 .candy-cursor.is-down svg { transform: scale(1.1) rotate(-12deg); }
@@ -732,3 +732,13 @@ body[data-page="home"] .reveal.fact, body[data-page="home"] .card-grid .reveal {
   .aurora-band, .mist, .star.twinkle, .ground-sparkles span, .hero-night .hero-photo::before, .hero-night .hero-photo::after { animation: none !important; }
   .ground-sparkles span { opacity: .8; }
 }
+
+/* Home as one long page: Education, Subjects, Plans and Contacts are sections of index.html */
+body[data-page="home"] .home-head { padding: clamp(3.5rem, 8vw, 6rem) 0 0; }
+body[data-page="home"] .home-head + .section { padding-top: 1.75rem; }
+body[data-page="home"] .home-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+body[data-page="home"] .home-head h2::after {
+  content: ""; display: block; width: 64px; height: 3px; margin-top: .6rem; border-radius: 3px;
+  background: linear-gradient(90deg, #7dd3fc, #a78bfa);
+}
+main section[id] { scroll-margin-top: 72px; }
