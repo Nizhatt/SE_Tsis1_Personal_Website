@@ -1,0 +1,36 @@
+# Apache config for InfinityFree hosting
+AddDefaultCharset UTF-8
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# Force HTTPS (enable after the free SSL certificate is installed in the control panel)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'self' mailto:; base-uri 'self'; frame-ancestors 'self'"
+</IfModule>
+
+# Do not serve development files
+<FilesMatch "^(package(-lock)?\.json|AGENTS\.md|README\.md|\.gitignore|.*\.mjs|.*\.mmd|start-local\.bat)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/(docs|tests|node_modules|submission)(/|$)
+
+# Cache static assets for a week
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType text/javascript "access plus 7 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>
