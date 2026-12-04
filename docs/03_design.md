@@ -10,7 +10,7 @@ Home (index.html) — one long scrolling page
 │   ├── #subjects                   26 subjects by semester · filter by area
 │   ├── #plans                      internship → junior → middle → senior → team lead
 │   └── #contact, #privacy          links · contact form · privacy statement
-├── Interests (interests.html)      "Mountain Journey" ski scene with captions (history of skiing → my story); page ends when the skier stops
+├── Interests (interests.html)      scroll-scrubbed ski video (author's edit) with captions (history of skiing → my story); page ends when the skier stops
 └── Projects (projects.html)        KiNora (screenshots) · this website · skills · languages
 404.html                            translated "page not found" → Home
 Old URLs education/subjects/plans/contact.html → 301 redirect to the home-page section (.htaccess)

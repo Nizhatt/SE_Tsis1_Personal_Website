@@ -295,25 +295,12 @@ main:focus { outline: none; }
 /* Interests — "Mountain Journey" ski scene (drawn by js/ski.js) */
 .ski-scene { position: relative; height: 560vh; background: #0b1222; }
 .ski-sticky { position: sticky; top: 64px; height: calc(100vh - 64px); overflow: hidden; }
-.ski-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.ski-rim { fill: none; stroke: #ffffff; stroke-opacity: .7; stroke-width: 3; }
-.ski-snowcap { opacity: .95; }
-.ski-kicker { fill: #eef5fc; stroke: #9db7d4; stroke-width: 2; }
-.ski-track { fill: none; stroke: #7f9cc0; stroke-opacity: .55; stroke-width: 3; stroke-linecap: round; }
-.ski-spray circle { fill: #ffffff; }
-.ski-skier path, .ski-skier circle { stroke-linecap: round; stroke-linejoin: round; }
-.sk-near .sk-leg { fill: none; stroke: #0b1222; stroke-width: 9.5; }
-.sk-far .sk-leg  { fill: none; stroke: #1a2741; stroke-width: 8.5; }
-.sk-torso { fill: none; stroke: #0b1222; stroke-width: 14; }
-.sk-head { fill: #0b1222; }
-.sk-near .sk-arm { fill: none; stroke: #0b1222; stroke-width: 6; }
-.sk-far .sk-arm  { fill: none; stroke: #1a2741; stroke-width: 5.5; }
-.sk-pole { fill: none; stroke: #0b1222; stroke-width: 2; }
-.sk-far .sk-pole { stroke: #1a2741; }
-.sk-near .sk-ski { fill: none; stroke: #0b1222; stroke-width: 4; }
-.sk-far .sk-ski  { fill: none; stroke: #1a2741; stroke-width: 3.5; }
-.ski-fore path { fill: #0d1a2c; }
-.ski-fore .ski-drift { fill: #e9f1fa; }
+.ski-video, .ski-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #0b1222; }
+.ski-still { display: none; }
+.ski-sticky::after { /* soft vignette so the captions and the header sit well on bright snow */
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: radial-gradient(120% 90% at 50% 55%, transparent 55%, rgba(5, 10, 22, .45));
+}
 /* captions that appear one after another while the skier rides (js/ski.js sets --show 0…1) */
 .ski-captions { position: absolute; z-index: 2; top: clamp(1rem, 4vh, 2.5rem); right: max(1.25rem, calc((100% - var(--maxw)) / 2)); width: min(440px, calc(100% - 2.5rem)); }
 .ski-cap {
@@ -327,7 +314,8 @@ main:focus { outline: none; }
 .ski-cap p { margin: 0; }
 .ski-scene.is-static { height: auto; }
 .ski-scene.is-static .ski-sticky { position: relative; top: 0; height: auto; overflow: visible; }
-.ski-scene.is-static .ski-svg { position: relative; height: 70vh; min-height: 380px; }
+.ski-scene.is-static .ski-still { display: block; position: relative; height: 70vh; min-height: 300px; }
+.ski-scene.is-static .ski-sticky::after { display: none; }
 .ski-scene.is-static .ski-captions { position: static; width: auto; margin: 0 auto; max-width: var(--maxw); padding: 1.5rem 1.25rem 0; display: grid; gap: 1rem; }
 .ski-scene.is-static .ski-cap { position: static; opacity: 1; transform: none; }
 
@@ -439,7 +427,7 @@ main:focus { outline: none; }
 
 /* Print */
 @media print {
-  .site-header, .scroll-progress, .hero-snow, .scroll-hint, .form, .ski-svg { display: none !important; }
+  .site-header, .scroll-progress, .hero-snow, .scroll-hint, .form, .ski-video { display: none !important; }
   .js .reveal { opacity: 1; transform: none; }
   .ski-scene { height: auto; }
   .ski-sticky { position: static; height: auto; }

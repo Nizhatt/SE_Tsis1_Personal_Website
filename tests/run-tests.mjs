@@ -306,14 +306,17 @@ await test("T-15", "Error handling: unknown URL shows translated 404 page; unkno
   await q.close();
 });
 
-await test("T-16", "Animations: skier moves with scroll; reduced-motion users get static, visible content", async () => {
+await test("T-16", "Animations: ski video follows the scroll; reduced-motion users get static, visible content", async () => {
   const p = await open("interests.html", "ru");
-  const pos = async () => p.$eval("#skier", (g) => g.getAttribute("transform"));
-  const a = await pos();
-  await p.evaluate(() => window.scrollTo(0, document.getElementById("ski-scene").offsetTop + window.innerHeight));
-  await p.waitForTimeout(300);
-  const b = await pos();
-  assert(a !== b, "skier did not move on scroll");
+  const state = async () => p.$eval("#ski-scene", (s) => [s.dataset.progress, document.getElementById("ski-video").currentTime]);
+  const [pa] = await state();
+  await p.evaluate(() => window.scrollTo(0, document.getElementById("ski-scene").offsetTop + window.innerHeight * 2));
+  await p.waitForTimeout(1500);
+  const [pb, tb] = await state();
+  assert(pa !== pb, "scene progress did not change on scroll");
+  assert(tb > 0.5, `video time did not follow the scroll (t = ${tb})`);
+  const audio = await p.$eval("#ski-video", (v) => v.muted);
+  assert(audio, "video is not muted");
   await p.close();
   const c = await browser.newContext({ reducedMotion: "reduce" });
   const r = await open("index.html", "ru", { context: c });

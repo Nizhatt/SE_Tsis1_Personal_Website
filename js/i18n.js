@@ -110,7 +110,7 @@ window.I18N = {
     interests: {
       title: "Қызығушылықтар",
       intro: "Оқудан тыс өмірім.",
-      skiAlt: "Иллюстрация: шаңғышы шыңнан түсіп, бұрылыстар жасап, трамплиннен секіреді және күн батқанда тоқтайды",
+      skiAlt: "Тау шаңғышысы қарлы беткейде бұрылыс жасап, қар шашыратады",
       cap1Title: "Тау шаңғысы",
       cap1Text: "Менің басты хоббиім — тау шаңғысы. Төмен айналдырыңыз — шаңғышымен бірге осы спорттың қысқаша тарихын шолып шығамыз.",
       cap2Title: "Мыңдаған жыл бұрын",
@@ -297,7 +297,7 @@ window.I18N = {
     interests: {
       title: "Увлечения",
       intro: "Чем я живу вне учёбы.",
-      skiAlt: "Иллюстрация: лыжник спускается с вершины, делает повороты, прыгает с трамплина и останавливается на закате",
+      skiAlt: "Горнолыжник в повороте на снежном склоне, из-под лыж летит снег",
       cap1Title: "Горные лыжи",
       cap1Text: "Моё главное хобби — горные лыжи. Листайте вниз — вместе с лыжником пройдём короткую историю этого спорта.",
       cap2Title: "Тысячи лет назад",
@@ -484,7 +484,7 @@ window.I18N = {
     interests: {
       title: "Interests",
       intro: "My life outside my studies.",
-      skiAlt: "Illustration: a skier descends from the summit, carves turns, jumps off a kicker and stops at sunset",
+      skiAlt: "An alpine skier carving a turn on a snowy slope, snow spraying from the skis",
       cap1Title: "Alpine skiing",
       cap1Text: "My main hobby is alpine skiing. Keep scrolling — the skier will take you through a short history of the sport.",
       cap2Title: "Thousands of years ago",

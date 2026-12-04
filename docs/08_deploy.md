@@ -7,7 +7,7 @@
 2. *Create Account* → choose a **free subdomain** (e.g. `nizhat-yussupzhanov.free.nf` / `.freedev.app`) → wait until the account is active.
 3. Control panel → **SSL Certificates** → request the free certificate for the subdomain → wait until it is *Issued* and installed (can take up to an hour).
 4. **File Manager** (or FTP with FileZilla, host/user from the panel) → open `htdocs/` → delete the default `index2.html` → upload **only**:
-   `index.html interests.html projects.html 404.html .htaccess css/ js/ img/`
+   `index.html interests.html projects.html 404.html .htaccess css/ js/ img/ video/`
    (not `docs/`, `tests/`, `node_modules/`, `submission/`, `package*.json`, `*.md`, `start-local.bat`).
 5. Open `https://<subdomain>/` and check the padlock; open `http://<subdomain>/` → must redirect to HTTPS.
 6. Run the deployed tests from the project folder: `BASE_URL=https://<subdomain> npm test` (PowerShell: `$env:BASE_URL="https://<subdomain>"; npm test`) → `docs/evidence/test-results-deployed.md`.

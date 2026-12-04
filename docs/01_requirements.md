@@ -23,7 +23,7 @@ Course: Software Engineering — TSIS #01 · Deadline: 06 Dec 2026 23:59
 | R-03 | AI invents facts (projects, achievements) | High | High | Placeholders instead of guesses; author answers questions; release check T-14 |
 | R-04 | InfinityFree limits (no mail(), bot-protection cookie, slow SSL issue) | Medium | Medium | No PHP; mailto form; SSL requested early (doc 08) |
 | R-05 | Heavy animations hurt performance / motion-sensitive users | Medium | Medium | rAF-throttled scroll, canvas paused off-screen, `prefers-reduced-motion` (T-16) |
-| R-06 | Copyright of third-party images | Low | Medium | Only own photo/screenshots/SVG; KiNora shown without link (doc 02) |
+| R-06 | Copyright of third-party images and video | Medium | Medium | Own photo/screenshots/SVG; KiNora shown without link; the Interests video is the author's edit of YouTube clips, sources listed in doc 02 (C-23) |
 | R-07 | Deadline overrun | Medium | High | Two short iterations, automated tests, deploy checklist |
 
 ## 1.2 Functional requirements
@@ -35,7 +35,7 @@ Course: Software Engineering — TSIS #01 · Deadline: 06 Dec 2026 23:59
 | FR-03 | The selected language shall be kept when the visitor moves to another page and when the page is reloaded or shared (URL `?lang=` + localStorage). | Must |
 | FR-04 | The Education section of the home page shall describe KBTU, the School of IT and Engineering, the Information Systems programme, and the previous school (name, city) with school achievements. | Must |
 | FR-05 | The Subjects section of the home page shall list completed and current subjects grouped by semester, each with an accurate one-sentence description, and shall allow filtering by area. Grades shall not be shown. | Must |
-| FR-06 | The Interests page shall present the hobby (alpine skiing) as a scroll-driven skier scene; captions about the history of skiing and the author's own start in skiing shall appear one after another during the descent. (Achievements and extracurricular blocks were removed by the author's decision on 04 Dec 2026, see §1.6.) | Must |
+| FR-06 | The Interests page shall present the hobby (alpine skiing) as a scroll-driven ski video (scrolling moves the video forwards/backwards, no sound); captions about the history of skiing and the author's own start in skiing shall appear one after another during the descent. (Achievements and extracurricular blocks were removed by the author's decision on 04 Dec 2026, see §1.6.) | Must |
 | FR-07 | The Projects page shall present at least one project with evidence (screenshots) and a list of skills from courses. | Must |
 | FR-08 | The Plans section of the home page shall show the career plan (internship → junior → middle → senior → team lead) as a step sequence. | Must |
 | FR-09 | The Contact section of the home page shall show public contact links and a contact form that validates name, email and message and shows translated error messages. | Must |
@@ -52,7 +52,7 @@ Course: Software Engineering — TSIS #01 · Deadline: 06 Dec 2026 23:59
 | NFR-03 | Accessibility | No serious/critical axe-core violations; one `<h1>` per page; alt text for every image; labelled form fields; skip link; keyboard-operable menu; WCAG AA contrast (T-10, T-11, M-02). |
 | NFR-04 | Privacy | No grades, phone numbers, addresses, ID numbers or other people's data; no tracking cookies or analytics; form sends no data to a server (T-13, T-14, doc 02). |
 | NFR-05 | Security | HTTPS only (redirect), security headers (CSP, nosniff, Referrer-Policy, X-Frame-Options), content inserted with `textContent` only, no secrets in the repo (doc 07, D-check in doc 08). |
-| NFR-06 | Performance | No external requests; total page weight < 500 KB; animations driven by `requestAnimationFrame`; snow canvas paused off-screen (M-03 Lighthouse ≥ 90 performance on desktop). |
+| NFR-06 | Performance | No external requests; total page weight < 500 KB (exception: the Interests video, 1–2.6 MB, loaded once and only on that page, 640 px version on phones); animations driven by `requestAnimationFrame`; snow canvas paused off-screen (M-03 Lighthouse ≥ 90 performance on desktop). |
 | NFR-07 | Maintainability | All visible text in `js/i18n.js` / `js/subjects.js`; one CSS file with design tokens; automated test suite runnable with `npm test`; AGENTS.md describes conventions. |
 | NFR-08 | Internationalisation | UTF-8 everywhere; identical key set in kk/ru/en; Kazakh letters render correctly (T-02, T-12). |
 | NFR-09 | Compatibility | Works in current Chrome, Edge, Firefox and Safari (iOS) (T-17, M-04). |

@@ -83,7 +83,14 @@ Model: _fill in from the app's model selector_ · Dates: 04 Dec 2026 – … · 
 - **Fact check:** history facts limited to well-documented ones and checked by web search (Wikipedia "History of skiing", olympics.com "Alpine skiing", Ski Museum of Canada on Arnold Lunn); the only personal fact is the one the author gave (started at the end of 10th grade).
 - **Verification:** screenshots at 1366 px and 390 px, reduced motion shows captions as a list; `npm test` 17/17.
 
-### E-13 · Review (agentic code review) → see `07_agentic_review.md`
+### E-13 · Change — the author's ski video instead of the drawn scene
+- **Prompt (verbatim, voice message):** «…я нашел видео … видео я сделал сам, это разные нарезки с "Ютуба" … встрой это в увлечение, чтобы за место вот этой картинки был этот видос. Видос также без звука…» + `snow_clean_short.mp4` (13.7 s, 1024×576, with audio, 7.8 MB).
+- **Output used:** audio removed; re-encoded with ffmpeg to WebM VP9 and MP4 H.264, 24 fps, 960 px (2.6 / 2.3 MB) and 640 px for phones (1.3 / 1.0 MB), keyframe every 1–4 frames for fast seeking; two stills (poster and reduced-motion image). New `js/ski.js` maps scroll progress to `video.currentTime` with easing; the file is loaded once into a blob URL so seeking also works on `python -m http.server` (no range requests); CSP gets `media-src 'self' blob:`. Captions kept.
+- **Problem found:** on the local Python server the video could not seek (`seekable` empty) → blob URL fix above.
+- **Copyright:** the clips come from other people's YouTube videos; one shows the credit "Snow by Flux". Source links requested from the author (C-23 placeholder).
+- **Verification:** screenshots at 1366 px and 390 px (video time 0 → 4.1 → 8.2 → 13.0 s with scroll); T-16 now checks that the video time follows the scroll and that the video is muted; `npm test` 17/17.
+
+### E-14 · Review (agentic code review) → see `07_agentic_review.md`
 
 ---
 

@@ -1,5 +1,7 @@
 # Apache config for InfinityFree hosting
 AddDefaultCharset UTF-8
+AddType video/webm .webm
+AddType video/mp4 .mp4
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
@@ -19,7 +21,7 @@ ErrorDocument 404 /404.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'self' mailto:; base-uri 'self'; frame-ancestors 'self'"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; form-action 'self' mailto:; base-uri 'self'; frame-ancestors 'self'"
 </IfModule>
 
 # Do not serve development files
@@ -35,4 +37,6 @@ RedirectMatch 404 ^/(docs|tests|node_modules|submission)(/|$)
   ExpiresByType text/javascript "access plus 7 days"
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType video/webm "access plus 30 days"
+  ExpiresByType video/mp4 "access plus 30 days"
 </IfModule>
