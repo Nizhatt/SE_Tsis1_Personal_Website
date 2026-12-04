@@ -1,0 +1,58 @@
+# 6. AI-use record (meaningful exchanges)
+
+Tool: **Claude** (Anthropic) in a Claude app project, agentic mode with access to the project folder, a local web server, a headless browser (screenshots, tests) and the built-in browser.
+Model: _fill in from the app's model selector_ · Dates: 04 Dec 2026 – … · No paid subscription bought.
+
+> For `03_AI_Evidence.pdf`: export this file plus the full chat transcript (prompts and complete replies) from the Claude app. Prompts below are verbatim; the author's messages were dictated by voice, so they keep spoken style.
+
+---
+
+### E-01 · Planning — requirements from the brief
+- **Prompt (verbatim):** the initial prompt in `04_implementation.md §4.1` + assignment PDF + 3 transcript screenshots.
+- **Output used:** extracted requirements (pages, three languages, privacy rules, 8 tasks, submission package); decided which subjects to show (26), to hide grades/GPA and the failed course, and to mark current courses "in progress"; plan of pages; list of questions for missing facts.
+- **Problems found:** the transcript contains grades and a failed course; the brief forbids publishing grades. The prompt said "оценки 4,5" (school marks) — not publishable.
+- **Changes made:** grades, GPA, school marks omitted (content inventory C-05, C-06).
+- **Verification:** compared subject list with the transcript screenshots manually; test T-13 checks no grade-like numbers.
+
+### E-02 · Implementation — scroll animations and the skier
+- **Prompt (verbatim):** «Хочу сделать очень красивые анимации, получается, когда сайт ниже листаешь, идут анимации. Например, в хобби, в лыжах идет анимация, как человек катается на лыжах, когда сайт вниз листаешь… Давай сначала сделаем все на local хосте, а потом уже задеплоим все одним деплоем…»
+- **Complete reply (verbatim):** «Принято: делаю красивые анимации при прокрутке (в разделе про лыжи будет лыжник, который едет по склону, пока листаешь вниз), всё запускаю сначала на localhost, деплой одним шагом в конце. Пока собираю первую версию, ответь, пожалуйста, на несколько вопросов. Где ответа нет, оставлю заметную заглушку, а не выдумку: 1. Имя на сайте: как писать по-русски, по-казахски и по-английски? 2. Школа: название и город (оценки не публикую, задание это запрещает). 3. Грант: писать на сайте, что перешли с платного на грант? 4. Проекты: какие учебные или свои проекты можно показать? Есть ли ссылки на GitHub? 5. Достижения и внеучебное? 6. Контакты: какой email и какие ссылки показать? Телефон и адрес не публикуем. 7. Фото: хочешь своё фото или оставить иллюстрацию?»
+- **Output used:** `js/main.js` scroll loop, reveal-on-scroll, parallax mountains, snowfall canvas, SVG skier following a path with `getPointAtLength`, career line; sticky 260 vh ski scene.
+- **Problems found:** on a 390 px phone the skier went off-screen (D-01).
+- **Changes made:** "camera" pans the SVG viewBox to follow the skier; skier made bigger; text card moved.
+- **Verification:** screenshots before/after (`evidence/screenshots/D-01-*`), test T-16, reduced-motion check.
+
+### E-03 · Implementation — real content and privacy of the photo
+- **Prompt (verbatim):** «Так, ну, имя по-любому надо будет на трех языках… на английском Юсупжанов Нижат и на русском Юсупжанов Нижат… Название школы и город – это город Талгар, Алматинская область, имени Халипова, номер 1. По проектам у меня есть Кинора… можно Кинору указать как личный проект. Достижения в учебе… базовые олимпиады… занимался спортом, дзюдо с 1 по 8 класс. Хотя это, наверное, давай лучше не будем указывать. Контакты, GitHub, давай GitHub, email… n.yusupjanov@kbtu.kz… Свое фото… скину…» (+ photo)
+- **Complete reply (verbatim):** «Спасибо, всё добавил: имя, школу в Талгаре, email, олимпиады, KiNora и фото. Фото обрезал до портрета, номер машины в кадр не попадает. Осталось четыре коротких вопроса: 1. Имя на английском… 2. GitHub: пришли ссылку на профиль. 3. Грант… 4. KiNora: я описал её как трекер аниме, фильмов и сериалов (веб-приложение плюс расширение для Chrome, Firebase, открытые API). Ссылку kinora.web.app пока не ставлю: в коде есть плееры со сторонних видеосайтов…, и это авторско-правовой риск на учебном сайте. Предлагаю показать описание без ссылки. Ок? Внеучебную деятельность, если ничего нет, заменю разделом про спорт и самообучение.»
+- **Problems found:** the photo showed a car licence plate (oversharing); the AI read the KiNora source folder and found third-party video players (copyright risk).
+- **Changes made:** photo cropped + EXIF removed; KiNora described from its README/manifest without a link; judo omitted per author.
+- **Verification:** viewed the cropped image; checked KiNora's `manifest.json` and README myself.
+
+### E-04 · Correction — spelling of the name
+- **Prompt (verbatim):** «Nizhat Yussupzhanov Нижат Юсупжанов»
+- **Output used:** English name changed from the AI's guess "Nizhat Yusupjanov" (taken from the email) to the author's spelling; alt text updated.
+- **Lesson:** the AI's guess from the email address was wrong — names must come from the person.
+
+### E-05 · Implementation — KiNora screenshots
+- **Prompt (verbatim):** «Давай Кинору покажем просто скринами. Получается, просто зайди на браузер в Кинору и скринами просто отфотай без плееров.»
+- **Output used:** the AI opened kinora.web.app in the built-in browser as a guest (no login), captured screenshots, built a 3-image gallery with translated alt texts.
+- **Problems found:** first screenshots showed anime and drama content, not what the author wanted (next exchange).
+
+### E-06 · Correction — only Films and Series tabs
+- **Prompt (verbatim):** «От фото и кино именно по вкладкам сериалов, фильмов. Аниме не показывай и дорамы не показывай. Именно сериалы, фильмы возьми, чтобы было видны.»
+- **Complete reply (verbatim):** «Понял, переснимаю KiNora только на вкладках «Фильмы» и «Сериалы», без аниме и дорам.»
+- **Output used:** new screenshots of the home banner (a series), the Films tab and the Series tab; anime/drama rows cropped out; gallery redesigned (3 large screenshots, swipe on mobile).
+- **Verification:** viewed every screenshot; test T-05 (images load), T-10 (alt texts).
+
+### E-07 · Testing and debugging (agent-initiated)
+- **Instruction given to the agent (from AGENTS.md / brief):** run automated checks for navigation, languages, responsiveness, links, forms, accessibility, encoding, privacy.
+- **Output used:** `tests/run-tests.mjs` (17 tests). First run: **15/17 passed** — 2 failures with 4 real defects (D-02 contrast, D-03 label-in-name, D-04 placeholders; D-06 flaky test). After fixes: **17/17**.
+- **Verification:** `evidence/test-results-run1.md` vs `evidence/test-results.md`; the author should re-run `npm test` on their own computer.
+
+### E-08 · Review (agentic code review) → see `07_agentic_review.md`
+
+---
+
+## Evaluation (author)
+_Write 4–6 sentences: what the AI did well (speed, structure, tests), where it was wrong (name spelling, gendered Russian, skier off-screen on mobile, anime screenshots), what you checked yourself and how._
