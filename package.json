@@ -1,0 +1,16 @@
+{
+  "name": "tsis1-personal-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trilingual (kk/ru/en) static personal website — KBTU Software Engineering TSIS #01",
+  "scripts": {
+    "start": "npx --yes http-server . -p 8080 -c-1",
+    "test": "node tests/run-tests.mjs",
+    "test:deployed": "node tests/run-tests.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "playwright": "^1.48.0"
+  },
+  "license": "MIT"
+}
