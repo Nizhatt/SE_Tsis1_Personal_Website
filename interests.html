@@ -13,6 +13,7 @@
   <script src="js/main.js" defer></script>
   <script src="js/ski.js" defer></script>
   <script src="js/effects.js" defer></script>
+  <script src="js/vibe.js" defer></script>
 </head>
 <body id="top" class="night" data-page="interests">
   <a class="skip-link" href="#main" data-i18n="common.skip">Skip to main content</a>
@@ -71,15 +72,71 @@
       </div>
     </section>
     <section class="section vibe" id="vibe" aria-labelledby="vibe-title">
+      <div class="vibe-bits" aria-hidden="true"><span style="--x:4%;--t:22s;--dl:-3s">&lt;/&gt;</span><span style="--x:12%;--t:28s;--dl:-15s">{ }</span><span style="--x:21%;--t:25s;--dl:-8s">=&gt;</span><span style="--x:30%;--t:31s;--dl:-20s">func</span><span style="--x:39%;--t:24s;--dl:-5s">0101</span><span style="--x:48%;--t:29s;--dl:-12s">fun</span><span style="--x:57%;--t:26s;--dl:-18s">&lt;div&gt;</span><span style="--x:66%;--t:30s;--dl:-2s">( )</span><span style="--x:74%;--t:23s;--dl:-10s">var</span><span style="--x:82%;--t:27s;--dl:-22s">;</span><span style="--x:90%;--t:32s;--dl:-6s">[ ]</span><span style="--x:96%;--t:25s;--dl:-14s">#</span></div>
       <div class="container">
         <p class="vibe-kicker reveal reveal-replay" data-i18n="interests.vibeKicker"></p>
-        <h2 id="vibe-title" class="vibe-title reveal reveal-replay" data-i18n="interests.vibeTitle"></h2>
+        <h2 id="vibe-title" class="vibe-title reveal reveal-replay"><span data-i18n="interests.vibeTitle"></span><span class="vibe-caret" aria-hidden="true"></span></h2>
         <p class="vibe-lead reveal reveal-replay" style="--d:1" data-i18n="interests.vibeText"></p>
+
+        <ol class="vibe-steps reveal reveal-replay" style="--d:2">
+          <li data-step="1"><span class="vibe-step-n">01</span><span data-i18n="interests.vibeStep1"></span></li>
+          <li data-step="2"><span class="vibe-step-n">02</span><span data-i18n="interests.vibeStep2"></span></li>
+          <li data-step="3"><span class="vibe-step-n">03</span><span data-i18n="interests.vibeStep3"></span></li>
+          <li data-step="4"><span class="vibe-step-n">04</span><span data-i18n="interests.vibeStep4"></span></li>
+          <li data-step="5"><span class="vibe-step-n">05</span><span data-i18n="interests.vibeStep5"></span></li>
+        </ol>
+
+        <figure class="vibe-demo reveal reveal-replay" id="vibe-demo" style="--d:2">
+          <div class="vibe-bar" aria-hidden="true"><i></i><i></i><i></i><span>vibe-coding · interests.html</span></div>
+          <div class="vibe-panes">
+            <div class="vibe-chat">
+              <p class="vibe-msg is-user"><span class="vibe-who" data-i18n="interests.vibeMe"></span><span class="vibe-text" data-i18n="interests.vibePrompt"></span></p>
+              <p class="vibe-msg is-ai"><span class="vibe-who" data-i18n="interests.vibeAi"></span><span class="vibe-text" data-i18n="interests.vibeReply"></span></p>
+            </div>
+            <div class="vibe-editor" aria-hidden="true">
+              <pre class="vibe-code"><code><span class="vibe-line"><span class="t">&lt;section</span> <span class="a">class</span>=<span class="s">"vibe"</span> <span class="a">id</span>=<span class="s">"vibe"</span><span class="t">&gt;</span></span><span class="vibe-line">  <span class="t">&lt;h2</span> <span class="a">data-i18n</span>=<span class="s">"interests.vibeTitle"</span><span class="t">&gt;&lt;/h2&gt;</span></span><span class="vibe-line">  <span class="t">&lt;ul</span> <span class="a">class</span>=<span class="s">"vibe-list"</span><span class="t">&gt;</span></span><span class="vibe-line">    <span class="t">&lt;li&gt;&lt;a</span> <span class="a">href</span>=<span class="s">"projects.html#bunker"</span><span class="t">&gt;</span>…<span class="t">&lt;/a&gt;&lt;/li&gt;</span></span><span class="vibe-line">    <span class="t">&lt;li&gt;&lt;a</span> <span class="a">href</span>=<span class="s">"projects.html#noads"</span><span class="t">&gt;</span>…<span class="t">&lt;/a&gt;&lt;/li&gt;</span></span><span class="vibe-line">    <span class="t">&lt;li&gt;&lt;a</span> <span class="a">href</span>=<span class="s">"projects.html#kin-scene"</span><span class="t">&gt;</span>…<span class="t">&lt;/a&gt;&lt;/li&gt;</span></span><span class="vibe-line">  <span class="t">&lt;/ul&gt;</span></span><span class="vibe-line"><span class="t">&lt;/section&gt;</span></span></code></pre>
+              <p class="vibe-status"><span class="vibe-run" data-i18n="interests.vibeRun"></span><span class="vibe-ok" data-i18n="interests.vibeOk"></span></p>
+              <div class="vibe-result">
+                <span class="vibe-result-k" data-i18n="interests.vibeKicker"></span>
+                <span class="vibe-result-t" data-i18n="interests.vibeTitle"></span>
+                <span class="vibe-result-cards"><i></i><i></i><i></i></span>
+              </div>
+            </div>
+          </div>
+          <figcaption class="vibe-demo-note" data-i18n="interests.vibeDemoNote"></figcaption>
+        </figure>
+
         <ul class="vibe-list">
-          <li class="reveal reveal-replay" style="--d:1"><a class="vibe-card" href="projects.html#bunker"><span class="vibe-tag" data-i18n="interests.vibe1Tag"></span><span class="vibe-name" data-i18n="interests.vibe1Name"></span><span class="vibe-desc" data-i18n="interests.vibe1Text"></span><span class="vibe-go" data-i18n="interests.vibeGo"></span></a></li>
-          <li class="reveal reveal-replay" style="--d:2"><a class="vibe-card" href="projects.html#noads"><span class="vibe-tag" data-i18n="interests.vibe2Tag"></span><span class="vibe-name" data-i18n="interests.vibe2Name"></span><span class="vibe-desc" data-i18n="interests.vibe2Text"></span><span class="vibe-go" data-i18n="interests.vibeGo"></span></a></li>
-          <li class="reveal reveal-replay" style="--d:3"><a class="vibe-card" href="projects.html#kin-scene"><span class="vibe-tag" data-i18n="interests.vibe3Tag"></span><span class="vibe-name" data-i18n="interests.vibe3Name"></span><span class="vibe-desc" data-i18n="interests.vibe3Text"></span><span class="vibe-go" data-i18n="interests.vibeGo"></span></a></li>
+          <li class="reveal reveal-replay" style="--d:1"><a class="vibe-card glass-tilt" href="projects.html#bunker"><span class="vibe-tag" data-i18n="interests.vibe1Tag"></span><span class="vibe-name" data-i18n="interests.vibe1Name"></span><span class="vibe-desc" data-i18n="interests.vibe1Text"></span><span class="vibe-go" data-i18n="interests.vibeGo"></span></a></li>
+          <li class="reveal reveal-replay" style="--d:2"><a class="vibe-card glass-tilt" href="projects.html#noads"><span class="vibe-tag" data-i18n="interests.vibe2Tag"></span><span class="vibe-name" data-i18n="interests.vibe2Name"></span><span class="vibe-desc" data-i18n="interests.vibe2Text"></span><span class="vibe-go" data-i18n="interests.vibeGo"></span></a></li>
+          <li class="reveal reveal-replay" style="--d:3"><a class="vibe-card glass-tilt" href="projects.html#kin-scene"><span class="vibe-tag" data-i18n="interests.vibe3Tag"></span><span class="vibe-name" data-i18n="interests.vibe3Name"></span><span class="vibe-desc" data-i18n="interests.vibe3Text"></span><span class="vibe-go" data-i18n="interests.vibeGo"></span></a></li>
         </ul>
+
+        <div class="vibe-numbers">
+          <ul class="vibe-stats">
+            <li class="reveal reveal-replay"><span class="vibe-num" data-count="5">5</span><span class="vibe-stat-l" data-i18n="interests.vibeStat1"></span></li>
+            <li class="reveal reveal-replay" style="--d:1"><span class="vibe-num" data-count="3">3</span><span class="vibe-stat-l" data-i18n="interests.vibeStat2"></span></li>
+            <li class="reveal reveal-replay" style="--d:2"><span class="vibe-num" data-count="48000" data-plus="">48 000+</span><span class="vibe-stat-l" data-i18n="interests.vibeStat3"></span></li>
+          </ul>
+          <div class="vibe-bars reveal reveal-replay" style="--d:1">
+            <h3 class="vibe-bars-title" data-i18n="interests.vibeBarsTitle"></h3>
+            <ul>
+              <li style="--w:100%"><span class="vibe-bar-name">KiNora</span><span class="vibe-bar-track"><span class="vibe-bar-fill"></span></span><span class="vibe-bar-v">~34 800</span></li>
+              <li style="--w:22.6%"><span class="vibe-bar-name" data-i18n="interests.vibe1Name"></span><span class="vibe-bar-track"><span class="vibe-bar-fill"></span></span><span class="vibe-bar-v">~7 900</span></li>
+              <li style="--w:11%"><span class="vibe-bar-name" data-i18n="interests.vibeBarSite"></span><span class="vibe-bar-track"><span class="vibe-bar-fill"></span></span><span class="vibe-bar-v">~3 800</span></li>
+              <li style="--w:4.8%"><span class="vibe-bar-name">NoAds</span><span class="vibe-bar-track"><span class="vibe-bar-fill"></span></span><span class="vibe-bar-v">~1 700</span></li>
+            </ul>
+            <p class="vibe-bars-note" data-i18n="interests.vibeBarsNote"></p>
+          </div>
+        </div>
+
+        <div class="vibe-tech" aria-labelledby="vibe-tech-title">
+          <h3 id="vibe-tech-title" class="vibe-bars-title" data-i18n="interests.vibeTechTitle"></h3>
+          <div class="vibe-marquee">
+            <ul><li>Godot 4</li><li>GDScript</li><li>Kotlin</li><li>Jetpack Compose</li><li>Android</li><li>JavaScript</li><li>HTML · CSS</li><li>Firebase</li><li>Chrome Extension</li><li>Playwright</li></ul>
+            <ul aria-hidden="true"><li>Godot 4</li><li>GDScript</li><li>Kotlin</li><li>Jetpack Compose</li><li>Android</li><li>JavaScript</li><li>HTML · CSS</li><li>Firebase</li><li>Chrome Extension</li><li>Playwright</li></ul>
+          </div>
+        </div>
       </div>
     </section>
   </main>

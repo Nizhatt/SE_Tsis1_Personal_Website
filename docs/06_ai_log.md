@@ -142,7 +142,13 @@ Model: _fill in from the app's model selector_ · Dates: 04 Dec 2026 – … · 
 - **Output used:** `js/effects.js` now starts the click snow burst on all pages; a «Пропустить анимацию ↓» link inside the pinned KiNora scene jumps straight to the section after it (no smooth scroll through the scene) and moves keyboard focus there.
 - **Verification:** Playwright: the click makes 14 burst flakes on Projects; after the skip click the next section is at the top and focused (desktop and mobile); `npm test` 17/17.
 
-### E-23 · Review (agentic code review) → see `07_agentic_review.md`
+### E-23 · Change — fuller "Vibe coding" section
+- **Prompt (verbatim):** «Как-то вайп-кодингу мало места выделено… давай тоже анимации поддобавим… Я не знаю, чего еще можно добавить во второе увлечение… если можно что-то добавить, добавляй.»
+- **Output used:** `js/vibe.js` + CSS: a demo window that replays how this section was made (the author's prompt is typed, the AI answers, code lines appear, the tests run, the result slides in) while it is on screen, with a step strip Idea → Prompt → Code → Check → Done; floating code symbols; project cards with 3D tilt; counters (5 projects, 3 platforms, 48 000+ lines) and a bar chart of lines of code per project; a strip of the technologies used.
+- **Facts checked:** lines counted in the source files on the author's computer on 04 Dec 2026 (KiNora 34 841 JS/HTML/CSS without backups, agent skills and libraries; the game 7 874 GDScript; NoAds 1 676 Kotlin; this site 3 840). The KiNora ad blocker was not available and is not counted.
+- **Verification:** screenshots at 1440×900, 390×844 and with reduced motion; no page errors; `npm test` 17/17.
+
+### E-24 · Review (agentic code review) → see `07_agentic_review.md`
 
 ---
 
