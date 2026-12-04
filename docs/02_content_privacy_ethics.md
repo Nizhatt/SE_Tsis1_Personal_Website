@@ -16,7 +16,7 @@ All text lives in `js/i18n.js` (kk / ru / en, identical keys — test T-02) and 
 | C-08 | Paid study → state grant | — | — | — | — | Author | Author | **Omitted until the author decides** |
 | C-09 | Hobby: alpine skiing | Interests | ✓ | ✓ | ✓ | Author | Author | Public |
 | C-10 | Judo (grades 1–8) | — | — | — | — | Author | Author | **Omitted** (author's choice) |
-| C-11 | Participation in school olympiads | — | — | — | — | Author | Author | Removed from the site on 04 Dec 2026 (author's choice; can be restored) |
+| C-11 | Participation in school olympiads | Home → Education (school card) | ✓ | ✓ | ✓ | Author | Author | Public (no invented prizes); moved from Interests on 04 Dec 2026 |
 | C-12 | KiNora description + 3 screenshots | Projects | ✓ | ✓ | ✓ | Author's own app, screenshots taken 04 Dec 2026 | Author (UI); posters → rights holders | Public, **no link** |
 | C-22 | Ski captions: history of skiing (oldest ski finds ~8,000 years, Sondre Norheim, first slalom 1922 in Mürren, Olympic since 1936) + "started at the end of 10th grade" | Interests | ✓ | ✓ | ✓ | Public sources (Wikipedia "History of skiing", olympics.com) + author | Author (AI-assisted) | Public; general facts, written in own words |
 | C-13 | Career plan | Plans | ✓ | ✓ | ✓ | Author | Author | Public |
