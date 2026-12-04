@@ -1,0 +1,23 @@
+flowchart LR
+  T([Teacher / TA]):::a
+  R([Recruiter]):::a
+  V([Any visitor]):::a
+  A([Author]):::a
+  subgraph Site["Personal website"]
+    UC1((View introduction))
+    UC2((Switch language))
+    UC3((Browse education & subjects))
+    UC4((Filter subjects))
+    UC5((View hobbies & projects))
+    UC6((View career plan))
+    UC7((Write via contact form))
+    UC8((Read privacy statement))
+    UC9((Update content in i18n.js))
+    UC10((Run tests & deploy))
+  end
+  V --- UC1 & UC2 & UC3 & UC5 & UC6 & UC8
+  UC3 -. extends .-> UC4
+  T --- UC3
+  R --- UC7
+  A --- UC9 & UC10
+  classDef a fill:#fff,stroke:#0e1b2c;

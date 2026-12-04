@@ -1,0 +1,109 @@
+# 3. Software design
+
+## 3.1 Sitemap
+Source: [`diagrams/sitemap.mmd`](diagrams/sitemap.mmd) (rendered: `sitemap.png`)
+
+```
+Home (index.html)
+├── Education (education.html)      KBTU · SITE · Information Systems · school · timeline
+├── Subjects (subjects.html)        26 subjects by semester · filter by area
+├── Interests (interests.html)      skiing (scroll animation) · achievements · extracurricular
+├── Projects (projects.html)        KiNora (screenshots) · this website · skills · languages
+├── Plans (plans.html)              internship → junior → middle → senior → team lead
+└── Contact (contact.html)          links · contact form · privacy statement (#privacy)
+404.html                            translated "page not found" → Home
+```
+Every page has the same header (logo, 7-item menu, ҚАЗ/РУС/ENG switcher) and footer (privacy link, back to top).
+
+## 3.2 Low-fidelity wireframes
+
+**Desktop (≥ 1020 px)**
+```
+┌──────────────────────────────────────────────────────────────────────┐
+│ [logo] Name      Home Education Subjects Interests Projects Plans Contact  [ҚАЗ|РУС|ENG] │
+├──────────────────────────────────────────────────────────────────────┤
+│  HERO (sky gradient + snow + parallax mountains)                     │
+│  [KBTU · IS · 3rd year]                          ┌──────────┐        │
+│  Hi! I'm                                         │  PHOTO   │        │
+│  NAME SURNAME (gradient)                         │  3:4     │        │
+│  Lead paragraph …                                └──────────┘        │
+│  (My education) (Get in touch)                                       │
+│                       ˅ scroll                                       │
+├──────────────────────────────────────────────────────────────────────┤
+│ At a glance:  [University] [Programme] [Year] [Goal]                 │
+├──────────────────────────────────────────────────────────────────────┤
+│ What's on this site:  [card][card][card] / [card][card][card]        │
+├──────────────────────────────────────────────────────────────────────┤
+│ © 2026 Name · Built for TSIS #01            Privacy · Back to top    │
+└──────────────────────────────────────────────────────────────────────┘
+Inner pages: H1 + lead → content in 1–2 columns of cards → footer.
+Interests: sticky full-screen scene (260 vh scroll) — text card right, skier rides the slope.
+```
+
+**Mobile (≤ 520 px)**
+```
+┌────────────────────────┐
+│ [logo] Name       [☰]  │  ☰ opens: 7 links stacked + [ҚАЗ|РУС|ENG]
+├────────────────────────┤
+│ ┌──────┐               │
+│ │PHOTO │               │
+│ └──────┘               │
+│ [KBTU · IS · 3rd year] │
+│ Hi! I'm                │
+│ NAME SURNAME           │
+│ Lead …                 │
+│ (My education)         │
+│ (Get in touch)         │
+├────────────────────────┤
+│ [fact] (1 column)      │
+│ [card] (1 column)      │
+├────────────────────────┤
+│ footer                 │
+└────────────────────────┘
+Subjects: filter chips wrap; cards 1 per row.  Projects: screenshots swipe horizontally.
+```
+
+## 3.3 Architecture
+Component diagram: [`diagrams/component-diagram.mmd`](diagrams/component-diagram.mmd) · Sequence diagram (language switch): [`diagrams/sequence-language-switch.mmd`](diagrams/sequence-language-switch.mmd) · Use-case diagram: [`diagrams/use-case.mmd`](diagrams/use-case.mmd)
+
+- **Type:** static multi-page website, client-side rendering of text. No server code, no build step, no libraries.
+- **Page / component structure:** 8 HTML files contain only semantic structure (`header/nav/main/section/article/footer`) and `data-i18n="section.key"` attributes. `css/style.css` holds design tokens and all styles. `js/main.js` is one IIFE with small functions: i18n engine, navigation, subjects renderer/filter, contact links + form validation, scroll animations.
+- **Content:** `js/i18n.js` (object `I18N` with `kk`, `ru`, `en`, plus `CONTACTS`) and `js/subjects.js` (array `SUBJECTS`). Content is therefore separate from presentation; adding a language = adding one object with the same keys.
+- **Navigation:** the same 7-item menu on every page, current page marked `aria-current="page"`; on ≤ 1020 px it becomes a disclosure menu (`aria-expanded`, Escape closes).
+- **Language switching:** see the sequence diagram. Priority: `?lang=` in URL → `localStorage.lang` → browser language → Russian. `applyLanguage()` sets every `[data-i18n]` element's `textContent`, translated attributes (`data-i18n-attr`), `<title>`, meta description, `<html lang>`, the switcher's `aria-pressed`, and appends `?lang=xx` to internal links so the language survives navigation even when storage is blocked. Missing keys fall back to Russian and log a console warning (tests fail on warnings).
+- **Storage:** only `localStorage["lang"]`. No cookies, no database. The contact form builds a `mailto:` URL; nothing is stored or transmitted by the site.
+- **Animations:** one `requestAnimationFrame`-throttled scroll loop drives: progress bar, header shadow, hero parallax, skier position (SVG `getPointAtLength` + rotation along the path tangent; on portrait screens the SVG `viewBox` pans to follow the skier), career-line fill. Reveal-on-scroll uses `IntersectionObserver`. Snow is a canvas paused when off-screen. `prefers-reduced-motion` disables all of it.
+- **Hosting:** InfinityFree Apache; `.htaccess` forces HTTPS, sets the 404 page, security headers (CSP `default-src 'self'`), blocks dev files.
+
+## 3.4 Design decisions
+
+**DD-01 — Client-side dictionary (one HTML per page) instead of three copies of every page (`/kk/`, `/ru/`, `/en/`).**
+- Chosen: one set of HTML files + `i18n.js`, switched in the browser.
+- Pros: one structure to maintain; switching is instant and keeps the scroll position; adding a language is one object; a test can prove all keys exist in all languages.
+- Cons / trade-offs: text needs JavaScript (a `<noscript>` notice is shown); search engines index mostly the default language; the first paint shows empty text for a few milliseconds.
+- Why acceptable: audience is people with modern browsers, not SEO; the assignment values consistency across translations, which one dictionary enforces.
+
+**DD-02 — Plain HTML/CSS/JS without a framework or build step (no React, Tailwind, Bootstrap).**
+- Pros: nothing to install for hosting; files upload directly to InfinityFree; zero dependencies → no supply-chain or licence issues; the author can explain every line; very small pages (< 300 KB incl. photo).
+- Cons: shared header/footer are repeated in 8 files (risk of inconsistency); no component system.
+- Mitigation: test T-04 checks every page's menu and switcher; AGENTS.md tells agents to change all 8 pages.
+
+**DD-03 — Contact form via `mailto:` instead of PHP `mail()` or a third-party form service.**
+- Pros: no personal data stored on the hosting; works on InfinityFree (which blocks `mail()` on free plans); no external service with its own privacy policy.
+- Cons: requires a mail app on the visitor's device; we cannot confirm delivery.
+- Mitigation: the email address is also shown as a plain link.
+
+**DD-04 — Scroll-driven SVG skier instead of a video/GIF or an animation library (GSAP/Lottie).**
+- Pros: tiny (≈ 2 KB), sharp on any screen, controlled by scroll position (user is in control), easy to disable for reduced motion, no licence questions.
+- Cons: hand-made illustration is simple; JS math for path following.
+
+## 3.5 Reuse and licences
+
+| Component | Source | Licence | Where |
+|---|---|---|---|
+| — (no third-party runtime code) | — | — | The deployed site uses only files written for this project |
+| Playwright (dev only) | npmjs.com/package/playwright | Apache-2.0 | `tests/` — not deployed |
+| axe-core (dev only) | npmjs.com/package/axe-core | MPL-2.0 | `tests/` — not deployed |
+| Mermaid syntax (docs) | mermaid.js.org | MIT | `docs/diagrams/*.mmd` |
+| System UI font stack | OS fonts | OS licences | no font files shipped |
+| Own code / SVG illustrations | written with AI assistance (Claude), reviewed by the author | MIT (see `LICENSE`) | all |

@@ -1,0 +1,10 @@
+flowchart TD
+  H["Home<br/>index.html"] --> E["Education<br/>education.html"]
+  H --> S["Subjects<br/>subjects.html"]
+  H --> I["Interests<br/>interests.html"]
+  H --> P["Projects & skills<br/>projects.html"]
+  H --> PL["Plans<br/>plans.html"]
+  H --> C["Contact + privacy<br/>contact.html"]
+  X["404.html"] -.-> H
+  classDef page fill:#eaf1f8,stroke:#1a4fd6,color:#0e1b2c;
+  class H,E,S,I,P,PL,C,X page;

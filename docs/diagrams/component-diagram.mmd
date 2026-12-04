@@ -1,0 +1,32 @@
+flowchart LR
+  subgraph Browser["Visitor's browser"]
+    subgraph Pages["HTML pages (structure only)"]
+      P1[index.html]:::f; P2[education.html]:::f; P3[subjects.html]:::f; P4[interests.html]:::f
+      P5[projects.html]:::f; P6[plans.html]:::f; P7[contact.html]:::f; P8[404.html]:::f
+    end
+    CSS["css/style.css<br/>tokens · layout · components · animations"]:::c
+    subgraph JS["JavaScript (no libraries)"]
+      I18N["js/i18n.js<br/>I18N {kk,ru,en} + CONTACTS"]:::d
+      SUB["js/subjects.js<br/>SUBJECTS[]"]:::d
+      MAIN["js/main.js<br/>i18n engine · nav · subjects filter ·<br/>form validation · scroll animations"]:::l
+    end
+    LS[(localStorage<br/>lang)]
+    MAIL[[Visitor's mail app<br/>mailto:]]
+  end
+  subgraph Host["InfinityFree (Apache, HTTPS)"]
+    HT[".htaccess<br/>HTTPS redirect · 404 · security headers"]
+    FILES[(htdocs/ static files)]
+  end
+  Pages --> CSS
+  Pages --> MAIN
+  MAIN --> I18N
+  MAIN --> SUB
+  MAIN <--> LS
+  MAIN -- contact form --> MAIL
+  HT --> FILES
+  FILES -- HTTPS --> Browser
+  TESTS["tests/run-tests.mjs<br/>Playwright + axe-core"] -. checks .-> Pages
+  classDef f fill:#fff,stroke:#44546a
+  classDef c fill:#fde7dd,stroke:#c2410c
+  classDef d fill:#e6f4ea,stroke:#1b7f4b
+  classDef l fill:#e3ebff,stroke:#1a4fd6

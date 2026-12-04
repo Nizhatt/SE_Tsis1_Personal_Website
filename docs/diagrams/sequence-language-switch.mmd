@@ -1,0 +1,22 @@
+sequenceDiagram
+  autonumber
+  actor V as Visitor
+  participant B as Browser
+  participant M as main.js
+  participant D as i18n.js (I18N)
+  participant LS as localStorage
+  V->>B: Opens subjects.html?lang=ru
+  B->>D: load dictionary (defer)
+  B->>M: DOMContentLoaded → init()
+  M->>M: detectLang(): URL ?lang → localStorage → navigator.language → "ru"
+  M->>D: t(key) for every [data-i18n]
+  M->>B: set textContent, <title>, meta description, <html lang="ru">
+  M->>B: renderSubjects() from SUBJECTS (ru)
+  V->>B: Clicks "ҚАЗ"
+  B->>M: click handler → applyLanguage("kk")
+  M->>D: t(key) in kk (fallback to ru if a key is missing + console warning)
+  M->>B: update all texts, lang="kk", aria-pressed, internal links get ?lang=kk
+  M->>LS: setItem("lang","kk")
+  M->>B: history.replaceState(?lang=kk)
+  V->>B: Clicks "Жоспарлар" (plans.html?lang=kk)
+  B->>M: init() on new page → detectLang() = "kk"
