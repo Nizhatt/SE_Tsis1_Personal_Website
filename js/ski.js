@@ -4,7 +4,8 @@
  * The section is pinned (position: sticky) while the visitor scrolls through it.
  * Scroll progress p (0…1) is mapped to the video time, so scrolling "plays" the clip
  * forwards and backwards. The video has no sound track and never plays by itself.
- * Captions (.ski-cap with data-from / data-to) fade in and out over the video.
+ * Captions (.ski-cap with data-from / data-to) fade in and out over the video, a big title
+ * splits apart at the start, fog thickens between chapters, a small ring shows progress.
  *
  * Smoothness: the shown progress eases towards the scroll position, and a new seek is
  * only requested when the previous one has finished (video.seeking === false).
@@ -38,7 +39,7 @@
     /* pick the file size for this screen; WebM (VP9) where supported, otherwise MP4 (H.264, Safari).
        The whole file is downloaded once and played from memory (blob URL): seeking is then instant
        and also works on simple local servers that do not support HTTP range requests. */
-    var size = Math.min(window.innerWidth, window.innerHeight * 16 / 9) <= 700 ? "640" : "960";
+    var size = Math.min(window.innerWidth, window.innerHeight * 16 / 9) <= 700 ? "768" : "1024";
     var webm = video.canPlayType('video/webm; codecs="vp9"');
     var url = "video/ski-" + size + (webm ? ".webm" : ".mp4");
     video.muted = true;
@@ -60,8 +61,21 @@
 
     var pt = target(), pv = pt, running = false, last = 0, primed = false;
 
+    var word = scene.querySelector(".ski-word"), fog = scene.querySelector(".ski-fog"), ring = scene.querySelector(".ski-ring");
+    /* fog thickens at each change of chapter: half-way between one caption's end and the next one's start */
+    var gaps = [];
+    for (var g = 0; g + 1 < caps.length; g++) gaps.push((caps[g].to + caps[g + 1].from) / 2);
+
     function render(p) {
       scene.setAttribute("data-progress", p.toFixed(3));
+      if (word) word.style.setProperty("--split", smooth(seg(p, 0.01, 0.1)).toFixed(3));
+      if (ring) ring.style.setProperty("--p", p.toFixed(3));
+      if (fog) {
+        var f = 0;
+        gaps.forEach(function (m) { f = Math.max(f, 1 - Math.abs(p - m) / 0.045); });
+        fog.style.setProperty("--fog", (0.7 * smooth(f)).toFixed(3));
+        fog.style.setProperty("--drift", (p * 60).toFixed(2));
+      }
       caps.forEach(function (c) {
         var show = (c.from <= 0 ? 1 : smooth(seg(p, c.from, c.from + 0.035))) * (1 - smooth(seg(p, c.to - 0.035, c.to)));
         c.el.style.setProperty("--show", show.toFixed(3));
@@ -74,7 +88,7 @@
     }
 
     function frame(now) {
-      var dt = last ? clamp((now - last) / 16.67, 0.5, 3) : 1; last = now;
+      var dt = last ? clamp((now - last) / 16.67, 0.5, 8) : 1; last = now;
       var diff = pt - pv;
       pv = Math.abs(diff) < 0.0003 ? pt : pv + diff * (1 - Math.pow(1 - 0.14, dt));
       render(pv);
