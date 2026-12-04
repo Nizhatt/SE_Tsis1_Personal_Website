@@ -35,7 +35,7 @@ Latest local result: [`evidence/test-results.md`](evidence/test-results.md) · f
 | T-03 | Language switching | ru → kk → en changes text, title, `<html lang>`; language kept after navigation and in URL | PASS |
 | T-04 | Navigation | every page has the full menu, the switcher, and `aria-current` on the right item | PASS |
 | T-05 | Links | every internal link, image, script, stylesheet returns 200 | PASS |
-| T-06 | Responsive | no horizontal scroll at 360 / 768 / 1366 px (63 combinations) | PASS |
+| T-06 | Responsive | no horizontal scroll at 320 / 360 / 768 / 1366 px and 844×390 landscape (105 combinations) | PASS |
 | T-07 | Mobile menu | toggle, `aria-expanded`, links visible, Escape closes | PASS |
 | T-08 | Form validation | empty submit → translated errors in each language, `aria-invalid`, focus to first error | PASS |
 | T-09 | Form | invalid email rejected; valid input → mailto prepared, success message | PASS |
@@ -90,3 +90,4 @@ Tester: ______ (relation: classmate / friend / family) · Date: ______ · Device
 | D-04 | T-14, run 1 | Placeholders on Interests and empty contact links shown as "[To be filled in]" | Empty contacts are hidden; extracurricular text written from confirmed facts | T-14 PASS |
 | D-05 | Author/AI review | Russian text used slash forms "училась(ся)", "согласен(на)" | Rewritten in gender-neutral Russian | Manual review |
 | D-06 | T-10 flaky run | Contrast measured during a 0.2 s colour transition on the active menu item | Test waits 500 ms before measuring (real users see the final colours) | T-10 stable on 3 runs |
+| D-07 | Responsive check at 320 px and phone landscape 844×390 | Landscape: text card covered the skier; 320 px: card covered most of the scene; skier cut at the right edge at the end of the path | Small/short screens show a compact card (title + hint), full text moves below the scene; camera pans vertically on wide screens; path end moved inside the frame | Screenshots, T-06 extended to 5 sizes |

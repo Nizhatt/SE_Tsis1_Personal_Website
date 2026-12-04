@@ -453,3 +453,20 @@ main:focus { outline: none; }
   .gallery { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 85%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
   .shot { scroll-snap-align: start; }
 }
+
+/* Small screens: the overlay card shows only the title; the full text follows the scene */
+.ski-sticky { height: calc(100svh - 64px); }
+.ski-after { display: none; }
+@media (max-width: 520px), (max-height: 560px) {
+  .ski-text { max-width: 300px; padding: .8rem 1rem; margin-top: .6rem; font-size: .9rem; }
+  .ski-text h2 { font-size: 1.15rem; margin-bottom: .3rem; }
+  .ski-text .ski-long { display: none; }
+  .ski-after { display: block; padding: 2rem 0 0; }
+}
+@media (max-height: 560px) {
+  .site-header .header-inner { min-height: 56px; }
+  .ski-sticky { top: 56px; height: calc(100svh - 56px); }
+  .hero { min-height: auto; }
+  .hero-inner { padding: 2rem 0 6rem; }
+  .menu { inset: 56px 0 auto 0; max-height: calc(100svh - 56px); }
+}

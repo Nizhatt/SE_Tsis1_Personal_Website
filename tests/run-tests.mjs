@@ -154,10 +154,10 @@ await test("T-05", "No broken internal links or missing assets", async () => {
   return `${seen.size} unique internal URLs checked`;
 });
 
-await test("T-06", "Responsive layout: no horizontal scrolling at 360, 768 and 1366 px", async () => {
+await test("T-06", "Responsive layout: no horizontal scrolling at 320, 360, 768, 1366 px and phone landscape 844×390", async () => {
   const bad = [];
-  for (const width of [360, 768, 1366]) {
-    const c = await browser.newContext({ viewport: { width, height: 800 } });
+  for (const [width, height] of [[320, 640], [360, 780], [768, 1024], [1366, 800], [844, 390]]) {
+    const c = await browser.newContext({ viewport: { width, height } });
     for (const f of PAGES) for (const l of LANGS) {
       const p = await open(f, l, { context: c });
       const over = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -167,7 +167,7 @@ await test("T-06", "Responsive layout: no horizontal scrolling at 360, 768 and 1
     await c.close();
   }
   assert(bad.length === 0, bad.join(", "));
-  return "63 combinations";
+  return "105 page/language/size combinations";
 });
 
 await test("T-07", "Mobile menu: toggle sets aria-expanded, links visible, Escape closes", async () => {

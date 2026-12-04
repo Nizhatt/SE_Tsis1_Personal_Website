@@ -47,7 +47,7 @@ Course: Software Engineering — TSIS #01 · Deadline: 06 Dec 2026 23:59
 
 | ID | Category | Requirement (measurable) |
 |---|---|---|
-| NFR-01 | Responsiveness | No horizontal scrolling at 360, 768 and 1366 px widths on any page/language (T-06). |
+| NFR-01 | Responsiveness | No horizontal scrolling at 320, 360, 768 and 1366 px widths and in phone landscape (844×390) on any page/language; the skier animation stays visible on every size (T-06, D-07). |
 | NFR-02 | Usability | Any page is reachable from any other page in ≤ 1 click; language switch in ≤ 1 click (T-03, T-04, M-01). |
 | NFR-03 | Accessibility | No serious/critical axe-core violations; one `<h1>` per page; alt text for every image; labelled form fields; skip link; keyboard-operable menu; WCAG AA contrast (T-10, T-11, M-02). |
 | NFR-04 | Privacy | No grades, phone numbers, addresses, ID numbers or other people's data; no tracking cookies or analytics; form sends no data to a server (T-13, T-14, doc 02). |

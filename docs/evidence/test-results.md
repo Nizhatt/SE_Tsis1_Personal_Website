@@ -1,7 +1,7 @@
 # Automated test results
 
 - Target: local static server
-- Date: 2026-12-04T14:55:15.034Z
+- Date: 2026-12-04T15:16:46.939Z
 - Result: **17/17 passed**
 
 | ID | Test | Result | Notes |
@@ -11,7 +11,7 @@
 | T-03 | Language switcher changes <html lang>, title and text; choice persists on the next page | ✅ PASS | ru → kk → en, then navigated: lang kept |
 | T-04 | Navigation: every main page links to all 7 pages, active page marked aria-current | ✅ PASS |  |
 | T-05 | No broken internal links or missing assets | ✅ PASS | 17 unique internal URLs checked |
-| T-06 | Responsive layout: no horizontal scrolling at 360, 768 and 1366 px | ✅ PASS | 63 combinations |
+| T-06 | Responsive layout: no horizontal scrolling at 320, 360, 768, 1366 px and phone landscape 844×390 | ✅ PASS | 105 page/language/size combinations |
 | T-07 | Mobile menu: toggle sets aria-expanded, links visible, Escape closes | ✅ PASS |  |
 | T-08 | Contact form: empty submit shows translated errors and marks fields invalid | ✅ PASS | kk: "Атыңызды енгізіңіз (2–60 таңба)."; ru: "Введите имя (2–60 символов)."; en: "Please enter your name (2–60 characters)." |
 | T-09 | Contact form: invalid email rejected, valid input builds a safe mailto link | ✅ PASS | mailto prepared, status = ok |

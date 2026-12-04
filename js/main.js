@@ -368,12 +368,15 @@
 
     /* On narrow (portrait) screens the scene is wider than the viewport,
        so the "camera" (viewBox) pans horizontally to follow the skier. */
-    function follow(x) {
+    function follow(x, y) {
       if (!svg) return;
       var ratio = svg.clientWidth / Math.max(1, svg.clientHeight);
+      // portrait / narrow screens: pan horizontally; very wide (landscape phone): pan vertically
       var visibleW = Math.min(VB_W, VB_H * ratio);
+      var visibleH = Math.min(VB_H, VB_W / ratio);
       var vx = Math.max(0, Math.min(VB_W - visibleW, x - visibleW * 0.45));
-      svg.setAttribute("viewBox", vx.toFixed(1) + " 0 " + visibleW.toFixed(1) + " " + VB_H);
+      var vy = Math.max(0, Math.min(VB_H - visibleH, y - visibleH * 0.6));
+      svg.setAttribute("viewBox", [vx, vy, visibleW, visibleH].map(function (n) { return n.toFixed(1); }).join(" "));
     }
 
     function place(p) {
@@ -386,7 +389,7 @@
       skier.setAttribute("transform", "translate(" + pt.x + " " + pt.y + ") rotate(" + angle + ") rotate(" + (-lean) + ")");
       if (trail) trail.style.strokeDashoffset = String(len - at);
       if (spray) spray.style.opacity = String(Math.abs(Math.cos(p * Math.PI * 6)) * 0.9);
-      follow(pt.x);
+      follow(pt.x, pt.y);
     }
 
     if (reduceMotion) { place(0.55); return; }
