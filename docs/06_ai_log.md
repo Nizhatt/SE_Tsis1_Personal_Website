@@ -153,7 +153,12 @@ Model: _fill in from the app's model selector_ · Dates: 04 Dec 2026 – … · 
 - **Output used:** the same «Пропустить анимацию ↓» link as on Projects inside the pinned ski scene; `js/ski.js` jumps straight to the "Vibe coding" section and moves focus there.
 - **Verification:** Playwright at 1440×900 and 390×844: after the click the section is at the top and focused; `npm test` 17/17.
 
-### E-25 · Review (agentic code review) → see `07_agentic_review.md`
+### E-25 · Change — own ideas for Home and Projects
+- **Prompt (verbatim):** «…если у тебя есть, какие-то идеи насчет, главной страницы… можешь… сделать именно на главной странице… Также и в проектах можешь чё-нибудь добавить от тебя…»
+- **Output used:** Home: a "Beyond study" block after the hero with two tilting tiles (Interests, Projects) and a moving strip of topics. Projects: a row of jump links (KiNora, the game, NoAds, this site) under "Other work and skills".
+- **Verification:** screenshots at 1440×900; `npm test` 17/17.
+
+### E-26 · Review (agentic code review) → see `07_agentic_review.md`
 
 ---
 

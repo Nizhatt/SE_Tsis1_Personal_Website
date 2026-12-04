@@ -1201,3 +1201,14 @@ body:not([data-page="home"]) .fx-flake { filter: drop-shadow(0 0 1.5px rgba(20, 
   .vibe-marquee ul[aria-hidden] { display: none; }
   .vibe-card, .vibe-go, .kin-skip, .vibe-line, .vibe-msg { transition: none; }
 }
+
+/* Home: "beyond study" tiles; Projects: jump links */
+.hub { padding: 4rem 0 2rem; }
+.hub-list { grid-template-columns: repeat(2, 1fr); margin-bottom: 2rem; }
+.hub-card { padding: 2rem; min-height: 220px; }
+.hub-ico { font: 600 2rem/1 ui-monospace, Consolas, monospace; color: #9db8ff; text-shadow: 0 0 24px rgba(111, 155, 255, .6); }
+.hub-card .vibe-name { font-size: 1.8rem; font-weight: 300; letter-spacing: .08em; text-transform: uppercase; }
+.proj-jump { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: -0.5rem 0 2rem; font-size: .9rem; color: var(--ink-soft); }
+.proj-jump a { padding: .4rem .9rem; border-radius: 999px; text-decoration: none; color: var(--ink); border: 1px solid rgba(111, 155, 255, .35); background: rgba(10, 16, 28, .55); transition: background .3s, border-color .3s; }
+.proj-jump a:hover, .proj-jump a:focus-visible { background: rgba(26, 79, 214, .4); border-color: var(--brand); }
+@media (max-width: 860px) { .hub-list { grid-template-columns: 1fr; } }
