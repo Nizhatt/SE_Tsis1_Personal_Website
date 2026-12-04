@@ -132,7 +132,17 @@ Model: _fill in from the app's model selector_ · Dates: 04 Dec 2026 – … · 
 - **Output used:** the archive was unpacked into a scratch folder and only read (nothing built or run); a featured card for NoAds (Android, Kotlin, Jetpack Compose, local DNS "VPN", filter lists, request log, allow list, DNS choice, quick-settings tile) with the app's own icon redrawn as inline SVG.
 - **Verification:** screenshot at 1440×900; `npm test` 17/17.
 
-### E-21 · Review (agentic code review) → see `07_agentic_review.md`
+### E-21 · Change — second hobby: vibe coding
+- **Prompt (verbatim):** «В увлечение можно как будто вайп-кодинг, да, написать, типа различных, инди-игр, различных мини-сайтов. Вот.»
+- **Output used:** a "Vibe coding" section under the ski scene on Interests (kk/ru/en): a short text in the author's words and three link cards to the game, NoAds and KiNora on Projects (anchors #bunker, #noads, #kin-scene).
+- **Verification:** screenshots at 1440×900 and 390×844; `npm test` 17/17.
+
+### E-22 · Change — snow burst on every page, skip button for the KiNora scene
+- **Prompt (verbatim):** «…если на главный кликаешь… появляется эффект, такой вспышки со снегом. А вот в увлечениях и в проектах такого нету… в проектах… начальный вот этот интеракт с кинорой… пролистать… нельзя… хотелось бы… перешел в проекты, и сразу можно было пролистать.»
+- **Output used:** `js/effects.js` now starts the click snow burst on all pages; a «Пропустить анимацию ↓» link inside the pinned KiNora scene jumps straight to the section after it (no smooth scroll through the scene) and moves keyboard focus there.
+- **Verification:** Playwright: the click makes 14 burst flakes on Projects; after the skip click the next section is at the top and focused (desktop and mobile); `npm test` 17/17.
+
+### E-23 · Review (agentic code review) → see `07_agentic_review.md`
 
 ---
 

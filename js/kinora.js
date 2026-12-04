@@ -19,6 +19,14 @@
   function init() {
     var scene = document.getElementById("kin-scene");
     if (!scene) return;
+    /* "Skip the animation": jump straight past the pinned scene (no smooth scroll through it) */
+    var skip = scene.querySelector(".kin-skip"), after = document.getElementById("kin-after");
+    if (skip && after) skip.addEventListener("click", function (e) {
+      e.preventDefault();
+      var y = after.getBoundingClientRect().top + window.pageYOffset - 70;
+      window.scrollTo({ top: y, behavior: "instant" });
+      after.focus({ preventScroll: true });
+    });
     if (reduceMotion) { scene.classList.add("is-static"); return; }
 
     var sticky = scene.querySelector(".ski-sticky");

@@ -1,6 +1,7 @@
 /*
- * effects.js — winter effects. Home page: everything below. Interests and Projects: only the
- * candy-cane cursor with its snowflake trail (the other effects find no elements there and skip).
+ * effects.js — winter effects. Home page: everything below. Interests and Projects: the
+ * candy-cane cursor with its snowflake trail and the snow burst on click (the other effects find
+ * no elements there and skip).
  *  1. twinkling stars                       5. glass cards: 3D tilt + glow that follows the pointer
  *  2. falling snow that reacts to scrolling 6. snow burst on click
  *  3. sparkles on the snowy ground          7. candy-cane cursor with a snowflake trail (mouse only)
@@ -243,7 +244,7 @@
     initSnow();
     buildName();
     initTilt();
-    if (document.body.getAttribute("data-page") === "home") initBurst();
+    initBurst();
     initCursor();
     document.addEventListener("site:langchange", buildName);
     window.addEventListener("resize", alignGradient);
