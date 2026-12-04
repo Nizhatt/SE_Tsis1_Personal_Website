@@ -117,15 +117,30 @@
       go(to);
     });
 
-    /* the wheel moves the cards only while the pointer is over the carousel box;
-       at the first / last card it is left to the page, so the visitor can scroll on */
+    /* The wheel moves the cards while the pointer is over the carousel box. The decision is made
+       once per gesture (a gesture ends after 260 ms without wheel events), so trackpad momentum and
+       the card animation never hand the wheel back to the page half-way. A gesture is left to the
+       page only if the box is not fully on screen yet, or if it starts at the first / last card
+       and pushes outwards: that is how the visitor scrolls on past the carousel. */
+    var gesture = "", gestureEnd = 0;
+    function boxInView() {
+      var r = stage.getBoundingClientRect(), vh = window.innerHeight;
+      var visible = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+      return visible >= r.height * 0.85;
+    }
     stage.addEventListener("wheel", function (e) {
       if (e.ctrlKey || !n) return;
       var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       if (e.deltaMode === 1) d *= 40; else if (e.deltaMode === 2) d *= 400;
-      if ((d < 0 && pt <= 0) || (d > 0 && pt >= n - 1)) return;
+      var t = e.timeStamp || Date.now();
+      if (!gesture || t > gestureEnd) {
+        var outward = (d < 0 && Math.round(pt) <= 0) || (d > 0 && Math.round(pt) >= n - 1);
+        gesture = boxInView() && !outward ? "cards" : "page";
+      }
+      gestureEnd = t + 260;
+      if (gesture !== "cards") return;
       e.preventDefault();
-      pt = clamp(pt + clamp(d, -120, 120) / 110, 0, n - 1);
+      pt = clamp(pt + clamp(d, -120, 120) / 120, 0, n - 1);
       kick();
       snapSoon();
     }, { passive: false });

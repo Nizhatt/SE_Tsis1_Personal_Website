@@ -29,6 +29,12 @@
     var cuts = (scene.getAttribute("data-cuts") || "").split(",").map(parseFloat).filter(isFinite);
     var bounds = [0].concat(cuts, [1]);                      // layer i is on screen from bounds[i] to bounds[i+1]
     var word = scene.querySelector(".ski-word"), fog = scene.querySelector(".ski-fog"), ring = scene.querySelector(".ski-ring");
+    var win = scene.querySelector(".kin-window"), shine = scene.querySelector(".kin-shine");
+    var ambs = [].slice.call(scene.querySelectorAll(".kin-amb"));
+    caps.forEach(function (c) {                              // the window moves away from the caption
+      c.dir = c.el.classList.contains("pos-left") ? 1 : c.el.classList.contains("pos-right") ? -1 : 0;
+    });
+    var portrait = window.matchMedia("(max-aspect-ratio: 4/5)");
     var F = 0.035;                                           // half-width of a cross-fade
 
     function target() {
@@ -50,6 +56,7 @@
         l.style.opacity = vis.toFixed(3);
         l.style.visibility = vis > 0.001 ? "visible" : "hidden";
         l.style.setProperty("--k", t.toFixed(4));
+        if (ambs[i]) ambs[i].style.opacity = vis.toFixed(3);
       });
       if (fog) {
         var f = 0;
@@ -63,7 +70,27 @@
         c.el.style.setProperty("--show", show.toFixed(3));
         dim = Math.max(dim, show);
       });
-      sticky.style.setProperty("--dim", dim.toFixed(3));        // the screenshot dims while a caption is shown
+      if (win) {
+        var side = 0;
+        caps.forEach(function (c) { side += c.dir * parseFloat(c.el.style.getPropertyValue("--show") || 0); });
+        side = clamp(side, -1, 1);
+        var intro = smooth(seg(p, 0, 0.1));                  // the window rises from lying tilted back to upright
+        var narrow = portrait.matches;
+        var wx = narrow ? 0 : side * 18;                     // vw
+        var ry = (narrow ? 0 : -side * 9) + Math.sin(p * Math.PI * 5) * 2.2;
+        var rx = 34 * (1 - intro) + Math.cos(p * Math.PI * 4) * 1.5;
+        var ws = (0.84 + 0.16 * intro) * (1 - (narrow ? 0 : 0.2 * Math.abs(side)));
+        win.style.setProperty("--wx", wx.toFixed(2) + "vw");
+        win.style.setProperty("--wry", ry.toFixed(2) + "deg");
+        win.style.setProperty("--wrx", rx.toFixed(2) + "deg");
+        win.style.setProperty("--ws", ws.toFixed(3));
+        win.style.setProperty("--glow", (0.25 + 0.25 * Math.abs(side)).toFixed(3));
+      }
+      if (shine) {                                           // a light sweep over the glass at each cut
+        var sh = -150;
+        [0.02].concat(cuts).forEach(function (m) { var u = (p - m) / 0.07; if (u > -1 && u < 1) sh = u * 150; });
+        shine.style.setProperty("--shine", sh.toFixed(1) + "%");
+      }
     }
 
     var pt = target(), pv = pt, running = false, last = 0;
@@ -83,6 +110,26 @@
     window.addEventListener("resize", kick);
     render(pv);
   }
+
+  /* numbers under the scene count up once when they come into view */
+  function initCount() {
+    var nums = [].slice.call(document.querySelectorAll(".kin-num[data-count]"));
+    if (!nums.length || reduceMotion || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        var el = e.target, to = parseInt(el.getAttribute("data-count"), 10), t0 = performance.now();
+        (function step(t) {
+          var k = Math.min(1, (t - t0) / 1100);
+          el.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3))));
+          if (k < 1) requestAnimationFrame(step);
+        })(t0);
+      });
+    }, { threshold: 0.6 });
+    nums.forEach(function (n) { n.textContent = "0"; io.observe(n); });
+  }
+  document.addEventListener("DOMContentLoaded", initCount);
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

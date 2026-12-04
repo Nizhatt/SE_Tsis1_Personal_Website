@@ -115,7 +115,13 @@ Model: _fill in from the app's model selector_ · Dates: 04 Dec 2026 – … · 
 - **Output used:** the ski scene is longer (820 → 1250 vh; phones 720 → 1050 vh) and the caption fades are shorter, so each caption stays fully visible about three times longer while scrolling; the KiNora scene on Projects was lengthened the same way (640 → 900 vh).
 - **Verification:** `npm test` 17/17.
 
-### E-18 · Review (agentic code review) → see `07_agentic_review.md`
+### E-18 · Change — carousel fixes, corrected email, livelier KiNora (author feedback)
+- **Prompt (verbatim, voice message):** «…предметы выходят за рамку… иногда … при прокрутке … сайт прокручивается либо вниз, либо вверх… почта неверная… n_yussupzhanov@kbtu.kz … Кинора как-то скучновато выглядит… Есть ли у тебя идеи…?»
+- **Output used:** the cards are clipped by the carousel box and fade out at its sides; the wheel is captured per gesture (trackpad momentum and the card animation no longer hand it to the page), the page scrolls only when the box is not fully on screen or a new gesture pushes past the first/last card. Email corrected to `n_yussupzhanov@kbtu.kz` on the site and in the docs. KiNora: the screenshots now sit in a 3D browser window that rises from a tilted position, turns and moves away from each caption, with a light sweep at each cut and an ambient glow in the screenshot's colours; below it, four counted-up numbers (content types, lists, open APIs, platforms), six feature cards with drawn icons and a hover tilt, and a moving row of the technologies.
+- **Content check:** numbers and features only restate facts already in the project text or visible in the app's interface; no invented usage statistics.
+- **Verification:** screenshots at 1440×900 and 390×844; wheel tests in Playwright (continuous trackpad-like stream, overshoot at the first card, new gesture at the edge); `npm test` 17/17.
+
+### E-19 · Review (agentic code review) → see `07_agentic_review.md`
 
 ---
 

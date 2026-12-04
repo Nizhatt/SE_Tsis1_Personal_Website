@@ -51,7 +51,7 @@ Latest local result: [`evidence/test-results.md`](evidence/test-results.md) · f
 | M-02 | Keyboard only | Tab through every page, visible focus, Escape | ☐ to do |
 | M-03 | Lighthouse (Chrome DevTools) | Performance / Accessibility / Best practices / SEO scores on the deployed URL | ☐ to do |
 | M-04 | Real devices | author's phone (Safari/Chrome) + laptop (Edge/Chrome/Firefox) | ☐ to do |
-| M-05 | Contact form end-to-end | form opens mail app with prepared message to n.yusupjanov@kbtu.kz | ☐ to do |
+| M-05 | Contact form end-to-end | form opens mail app with prepared message to n_yussupzhanov@kbtu.kz | ☐ to do |
 | D-check | Deployed site | `BASE_URL=https://… npm test` → `evidence/test-results-deployed.md` | ☐ after deploy |
 
 ## 5.3 Manual user test (with at least one other person)

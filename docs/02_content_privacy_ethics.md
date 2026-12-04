@@ -21,7 +21,7 @@ All text lives in `js/i18n.js` (kk / ru / en, identical keys — test T-02) and 
 | C-23 | Ski video on Interests (`video/ski-960/640.webm/.mp4`, stills `img/ski-poster.jpg`, `img/ski-still.jpg`), 13.7 s, no sound | Interests | alt ✓ | alt ✓ | alt ✓ | Edited by the author from YouTube clips; **source links: [to be added by the author]** | Original clips → their YouTube authors (one clip shows the on-screen credit "Snow by Flux") | Public. Third-party footage: credit the original videos here (and, if the teacher asks, on the page). Audio track removed. Replaces the drawn scene C-21 (kept in git history). |
 | C-22 | Ski captions: history of skiing (oldest ski finds ~8,000 years, Sondre Norheim, first slalom 1922 in Mürren, Olympic since 1936) + "started at the end of 10th grade" | Interests | ✓ | ✓ | ✓ | Public sources (Wikipedia "History of skiing", olympics.com) + author | Author (AI-assisted) | Public; general facts, written in own words |
 | C-13 | Career plan | Plans | ✓ | ✓ | ✓ | Author | Author | Public |
-| C-14 | KBTU corporate email n.yusupjanov@kbtu.kz | Contact | — | — | — | Author | Author | Public (university address, not personal) |
+| C-14 | KBTU corporate email n_yussupzhanov@kbtu.kz | Contact | — | — | — | Author | Author | Public (university address, not personal) |
 | C-15 | GitHub profile URL | Contact | — | — | — | Author | Author | Public (pending) |
 | C-16 | Phone number, home address, IIN, ID/student card, documents | — | — | — | — | — | Author | **Private — never published** |
 | C-17 | Portrait photo `img/photo.jpg` | Home | alt ✓ | alt ✓ | alt ✓ | Author's own photo | Author | Public — **cropped to remove a car licence plate**, EXIF metadata stripped |
@@ -45,7 +45,7 @@ All text lives in `js/i18n.js` (kk / ru / en, identical keys — test T-02) and 
 | **Visitor privacy** | Tracking visitors, storing form data | Low | No cookies/analytics; only `localStorage.lang`; mailto form (nothing stored); InfinityFree's own bot-protection cookie disclosed in the privacy statement |
 
 ## 2.3 Contact method
-Public contact = KBTU corporate email (n.yusupjanov@kbtu.kz) and GitHub. The contact form does not send data anywhere; it prepares an email in the visitor's own mail app. No phone number or messenger linked to a phone number is published.
+Public contact = KBTU corporate email (n_yussupzhanov@kbtu.kz) and GitHub. The contact form does not send data anywhere; it prepares an email in the visitor's own mail app. No phone number or messenger linked to a phone number is published.
 
 ## 2.4 Permissions
 No information or photographs about other people are published, so no third-party permission is needed. If a photo with friends or teammates is added later, written permission from each person must be recorded here.
