@@ -77,7 +77,13 @@ Model: _fill in from the app's model selector_ · Dates: 04 Dec 2026 – … · 
 - **Change (`js/effects.js`, initSnow):** scroll speed is low-pass filtered; wind follows it even more slowly; movement scaled by frame time (same at 60/120 Hz); big jumps (anchor links) ignored; resize keeps existing flakes.
 - **Verification:** manual wheel test in Chromium, no errors; `npm test` 17/17.
 
-### E-12 · Review (agentic code review) → see `07_agentic_review.md`
+### E-12 · Change — ski captions, cursor on all pages, simpler Interests page (author feedback)
+- **Prompt (verbatim, voice message):** «…в увлечениях … и в проектах тот же курсор в виде леденца … пока шла сценка, вот ты крутишь, и появляется информация … о том, как появились лыжи … что я начал увлекаться лыжами в конце 10 класса … спуск 0,2, 0,5, чтоб этого не было … достижения, внеучебная деятельность, его не надо…»
+- **Output used:** 5 captions over the scene (kk/ru/en) that fade in/out with scroll progress; stage indicator removed; Achievements and Extracurricular sections removed; `effects.js` loaded on Interests and Projects for the cursor and its trail only (snow burst stays on Home).
+- **Fact check:** history facts limited to well-documented ones and checked by web search (Wikipedia "History of skiing", olympics.com "Alpine skiing", Ski Museum of Canada on Arnold Lunn); the only personal fact is the one the author gave (started at the end of 10th grade).
+- **Verification:** screenshots at 1366 px and 390 px, reduced motion shows captions as a list; `npm test` 17/17.
+
+### E-13 · Review (agentic code review) → see `07_agentic_review.md`
 
 ---
 

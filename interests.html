@@ -12,6 +12,7 @@
   <script src="js/subjects.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/ski.js" defer></script>
+  <script src="js/effects.js" defer></script>
 </head>
 <body id="top" data-page="interests">
   <a class="skip-link" href="#main" data-i18n="common.skip">Skip to main content</a>
@@ -53,38 +54,16 @@
     </section>
     <section class="ski-scene" id="ski-scene" aria-labelledby="ski-title">
       <div class="ski-sticky">
-        <div class="container ski-text">
-          <h2 id="ski-title" data-i18n="interests.skiTitle"></h2>
-          <p class="ski-long" data-i18n="interests.skiText1"></p>
-          <p class="ski-long" data-i18n="interests.skiText2"></p>
-          <p class="ski-hint" aria-hidden="true" data-i18n="interests.skiScroll"></p>
-        </div>
         <svg class="ski-svg" id="ski-svg" role="img" aria-labelledby="ski-svg-title" preserveAspectRatio="xMidYMid slice">
           <title id="ski-svg-title" data-i18n="interests.skiAlt"></title>
         </svg>
-        <div class="ski-hud" aria-hidden="true">
-          <p class="ski-hud-label"><span class="ski-hud-num">01 / 05</span> <span class="ski-hud-name" data-i18n="interests.stage1"></span></p>
-          <ol class="ski-hud-bar"><li data-stage="1"></li><li data-stage="2"></li><li data-stage="3"></li><li data-stage="4"></li><li data-stage="5"></li></ol>
+        <div class="ski-captions">
+          <article class="ski-cap" data-from="0" data-to="0.14"><h2 id="ski-title" data-i18n="interests.cap1Title"></h2><p data-i18n="interests.cap1Text"></p></article>
+          <article class="ski-cap" data-from="0.17" data-to="0.38"><h3 data-i18n="interests.cap2Title"></h3><p data-i18n="interests.cap2Text"></p></article>
+          <article class="ski-cap" data-from="0.42" data-to="0.63"><h3 data-i18n="interests.cap3Title"></h3><p data-i18n="interests.cap3Text"></p></article>
+          <article class="ski-cap" data-from="0.67" data-to="0.84"><h3 data-i18n="interests.cap4Title"></h3><p data-i18n="interests.cap4Text"></p></article>
+          <article class="ski-cap" data-from="0.88" data-to="2"><h3 data-i18n="interests.cap5Title"></h3><p data-i18n="interests.cap5Text"></p></article>
         </div>
-      </div>
-    </section>
-
-    <section class="ski-after">
-      <div class="container">
-        <p data-i18n="interests.skiText1"></p>
-        <p data-i18n="interests.skiText2"></p>
-      </div>
-    </section>
-    <section class="section">
-      <div class="container two-col">
-        <article class="card reveal">
-          <h2 data-i18n="interests.achTitle"></h2>
-          <p data-i18n="interests.achText"></p>
-        </article>
-        <article class="card reveal" style="--d:1">
-          <h2 data-i18n="interests.extraTitle"></h2>
-          <p data-i18n="interests.extraText"></p>
-        </article>
       </div>
     </section>
   </main>

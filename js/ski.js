@@ -11,14 +11,14 @@
  *
  * Everything is drawn in code (SVG); no images. The skier is a dark-navy silhouette
  * built from a tiny "skeleton" (hip, knee, shoulder, elbow…) so the pose can change smoothly.
- * prefers-reduced-motion: a single static frame, no pinning, no particles.
+ * Captions (.ski-cap, data-from/data-to) fade in and out over the scene as it plays.
+ * prefers-reduced-motion: a single static frame, no pinning, no particles; captions shown as a list.
  */
 (function () {
   "use strict";
 
   var NS = "http://www.w3.org/2000/svg";
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var STAGES = [0, 0.15, 0.40, 0.65, 0.85, 1];
 
   /* ---------- small helpers ---------- */
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -249,8 +249,9 @@
     var svg = document.getElementById("ski-svg");
     if (!scene || !svg) return;
     var sticky = scene.querySelector(".ski-sticky");
-    var card = scene.querySelector(".ski-text");
-    var hud = scene.querySelector(".ski-hud");
+    var caps = [].map.call(scene.querySelectorAll(".ski-cap"), function (c) {
+      return { el: c, from: parseFloat(c.getAttribute("data-from")), to: parseFloat(c.getAttribute("data-to")) };
+    });
     var r = rng(20261204);
 
     var defs = el("defs", {}, svg);
@@ -425,10 +426,7 @@
     }
 
     /* ---------- render one frame for progress p ---------- */
-    var stageEls = hud ? hud.querySelectorAll("[data-stage]") : [];
-    var stageName = hud ? hud.querySelector(".ski-hud-name") : null;
-    var stageNum = hud ? hud.querySelector(".ski-hud-num") : null;
-    var lastStage = -1, lastX = null;
+    var lastX = null;
 
     function render(p) {
       var S = skierState(p), c = camera(p, S);
@@ -466,11 +464,11 @@
       treePath.setAttribute("fill", ramp(TREE, p));
       tint.setAttribute("opacity", (0.9 * smooth(seg(p, 0.72, 1))).toFixed(3));
 
-      if (card && !reduceMotion) {
-        var vis = 1 - smooth(seg(p, 0.1, 0.16)) + smooth(seg(p, 0.93, 0.99));
-        card.style.opacity = clamp(vis, 0, 1).toFixed(2);
-        card.style.visibility = vis < 0.02 ? "hidden" : "";
-      }
+      /* captions: each one fades in at its "from" and out at its "to" */
+      if (!reduceMotion) caps.forEach(function (c) {
+        var show = (c.from <= 0 ? 1 : smooth(seg(p, c.from, c.from + 0.035))) * (1 - smooth(seg(p, c.to - 0.035, c.to)));
+        c.el.style.setProperty("--show", show.toFixed(3));
+      });
 
       /* spray when the skier actually moves */
       if (lastX !== null && S.spray > 0.05 && !reduceMotion) {
@@ -479,26 +477,7 @@
       }
       lastX = S.x;
 
-      var st = 0;
-      while (st < 4 && p >= STAGES[st + 1]) st++;
-      if (hud) {
-        for (var i = 0; i < stageEls.length; i++) {
-          var f = clamp((p - STAGES[i]) / (STAGES[i + 1] - STAGES[i]), 0, 1);
-          stageEls[i].style.setProperty("--fill", f.toFixed(3));
-        }
-        if (st !== lastStage) {
-          lastStage = st;
-          if (stageNum) stageNum.textContent = "0" + (st + 1) + " / 05";
-          if (stageName) stageName.setAttribute("data-i18n", "interests.stage" + (st + 1));
-          var tr = window.__site && window.__site.t;
-          if (stageName && tr) stageName.textContent = tr("interests.stage" + (st + 1));
-        }
-      }
     }
-    document.addEventListener("site:langchange", function () {
-      var tr = window.__site && window.__site.t;
-      if (stageName && tr && lastStage >= 0) stageName.textContent = tr("interests.stage" + (lastStage + 1));
-    });
 
     /* ---------- scroll → target progress; displayed progress eases towards it ---------- */
     function target() {

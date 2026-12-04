@@ -9,7 +9,7 @@ Course: Software Engineering — TSIS #01 · Deadline: 06 Dec 2026 23:59
 |---|---|
 | **Target audience** | (1) Course teacher and teaching assistants who grade TSIS #01; (2) HR / team leads of Kazakhstani IT companies looking for interns; (3) classmates and friends. |
 | **User goals** | Quickly understand who the author is, what they study and have studied, what they can do, what they plan, and how to contact them — in the visitor's language (kk/ru/en), on a phone or a laptop. |
-| **Scope (in)** | 3 public pages + 404: Home (one long scrolling page with sections Education, Subjects, Future plans, Contact + privacy statement), Interests (hobby, achievements, extracurricular), Projects & skills. Language switcher, responsive layout, scroll animations, contact form (mail-app based). |
+| **Scope (in)** | 3 public pages + 404: Home (one long scrolling page with sections Education, Subjects, Future plans, Contact + privacy statement), Interests (hobby: alpine skiing with a short history of the sport), Projects & skills. Language switcher, responsive layout, scroll animations, contact form (mail-app based). |
 | **Exclusions (out)** | Login/authentication and private areas, blog/CMS, database, server-side code, analytics, comments, CV download, paid domain or hosting. |
 | **Constraints** | Free InfinityFree hosting + free subdomain + HTTPS; static files only (no build step required); no paid AI subscriptions; deadline 06 Dec 2026; work individually; truthful content only; no grades, phone, address, IDs or documents. |
 | **Assumptions** | Visitors use a modern browser with JavaScript enabled; the author reviews all translations. |
@@ -35,7 +35,7 @@ Course: Software Engineering — TSIS #01 · Deadline: 06 Dec 2026 23:59
 | FR-03 | The selected language shall be kept when the visitor moves to another page and when the page is reloaded or shared (URL `?lang=` + localStorage). | Must |
 | FR-04 | The Education section of the home page shall describe KBTU, the School of IT and Engineering, the Information Systems programme, and the previous school (name, city). | Must |
 | FR-05 | The Subjects section of the home page shall list completed and current subjects grouped by semester, each with an accurate one-sentence description, and shall allow filtering by area. Grades shall not be shown. | Must |
-| FR-06 | The Interests page shall present the hobby (alpine skiing) with a scroll-driven skier animation, plus achievements and extracurricular activities. | Must |
+| FR-06 | The Interests page shall present the hobby (alpine skiing) as a scroll-driven skier scene; captions about the history of skiing and the author's own start in skiing shall appear one after another during the descent. (Achievements and extracurricular blocks were removed by the author's decision on 04 Dec 2026, see §1.6.) | Must |
 | FR-07 | The Projects page shall present at least one project with evidence (screenshots) and a list of skills from courses. | Must |
 | FR-08 | The Plans section of the home page shall show the career plan (internship → junior → middle → senior → team lead) as a step sequence. | Must |
 | FR-09 | The Contact section of the home page shall show public contact links and a contact form that validates name, email and message and shows translated error messages. | Must |
@@ -119,5 +119,7 @@ Goal: tests, accessibility and security fixes, agentic review, deployment.
 Changes after checkpoint #03/#04: 4 defects from the first test run fixed (doc 05); security headers added; review suggestions applied/rejected (doc 07). Pending: visual style update from the author's reference, manual user test, deployment (checkpoint #05).
 
 **Author feedback, 04 Dec 2026 (after the night-theme home page):** "move Education, Subjects, Plans and Contacts onto the home page so that it simply scrolls down, and remove them from the menu"; candy-cane cursor upside down and its hook clipped. → The four pages became sections of `index.html` (`#education`, `#subjects`, `#plans`, `#contact`, `#privacy`); the menu now has 3 items; old URLs redirect to the sections (`.htaccess`, 301); cursor redrawn upright with the hook on top. FR-04, FR-05, FR-08–FR-10, AC-02 and the tests were updated.
+
+**Author feedback, 04 Dec 2026 (Interests / Projects):** candy-cane cursor also on Interests and Projects; while the skier rides, text should appear about the history of skiing and that the author started skiing at the end of 10th grade; no stage indicator; remove the Achievements and Extracurricular blocks — the page ends when the skier stops. → Implemented; history facts checked against public sources (E-12 in doc 06). **Open point for the author:** the TSIS brief lists achievements and extracurricular activities as content; they are no longer on the site.
 
 > Record any further teacher feedback here: date — what the teacher said — what changed.

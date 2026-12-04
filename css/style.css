@@ -314,29 +314,22 @@ main:focus { outline: none; }
 .sk-far .sk-ski  { fill: none; stroke: #1a2741; stroke-width: 3.5; }
 .ski-fore path { fill: #0d1a2c; }
 .ski-fore .ski-drift { fill: #e9f1fa; }
-.ski-hud {
-  position: absolute; left: max(1.25rem, calc((100% - var(--maxw)) / 2)); bottom: 1.25rem; z-index: 2;
-  color: #fff; font-weight: 600; pointer-events: none;
-  background: rgba(11,18,34,.55); padding: .6rem .8rem .7rem; border-radius: 12px;
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-}
-.ski-hud-label { margin: 0 0 .5rem; font-size: .95rem; letter-spacing: .02em; }
-.ski-hud-num { opacity: .75; font-variant-numeric: tabular-nums; margin-right: .4rem; }
-.ski-hud-bar { list-style: none; display: flex; gap: 6px; margin: 0; padding: 0; }
-.ski-hud-bar li { width: 44px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.3); overflow: hidden; position: relative; }
-.ski-hud-bar li::after { content: ""; position: absolute; inset: 0; background: #fff; transform-origin: left; transform: scaleX(var(--fill, 0)); }
-.ski-scene.is-static { height: auto; }
-.ski-scene.is-static .ski-sticky { position: relative; top: 0; height: 80vh; min-height: 420px; }
-.ski-scene.is-static .ski-hud { display: none; }
-.ski-text {
-  position: relative; z-index: 2; margin-top: clamp(1rem, 4vh, 2.5rem);
-  max-width: 480px; margin-left: auto; margin-right: max(1.25rem, calc((100% - var(--maxw)) / 2));
+/* captions that appear one after another while the skier rides (js/ski.js sets --show 0…1) */
+.ski-captions { position: absolute; z-index: 2; top: clamp(1rem, 4vh, 2.5rem); right: max(1.25rem, calc((100% - var(--maxw)) / 2)); width: min(440px, calc(100% - 2.5rem)); }
+.ski-cap {
+  position: absolute; top: 0; left: 0; right: 0;
   background: color-mix(in srgb, var(--surface) 88%, transparent);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  padding: 1.5rem 1.75rem; border-radius: var(--radius); box-shadow: var(--shadow);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  padding: 1.3rem 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow);
+  opacity: var(--show, 0); transform: translateY(calc((1 - var(--show, 0)) * 24px));
 }
-.ski-text p:last-child { margin: 0; }
-.ski-hint { font-size: .85rem; color: var(--brand); font-weight: 600; }
+.ski-cap h2, .ski-cap h3 { font-size: clamp(1.15rem, 2vw, 1.45rem); margin-bottom: .45rem; }
+.ski-cap p { margin: 0; }
+.ski-scene.is-static { height: auto; }
+.ski-scene.is-static .ski-sticky { position: relative; top: 0; height: auto; overflow: visible; }
+.ski-scene.is-static .ski-svg { position: relative; height: 70vh; min-height: 380px; }
+.ski-scene.is-static .ski-captions { position: static; width: auto; margin: 0 auto; max-width: var(--maxw); padding: 1.5rem 1.25rem 0; display: grid; gap: 1rem; }
+.ski-scene.is-static .ski-cap { position: static; opacity: 1; transform: none; }
 
 /* Plans — career ladder */
 .career { list-style: none; margin: 0; padding: 0 0 0 3.5rem; position: relative; display: grid; gap: 1.5rem; }
@@ -429,9 +422,7 @@ main:focus { outline: none; }
   .hero-mountains { height: 38%; }
   .brand span { max-width: 52vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ski-scene { height: 480vh; }
-  .ski-hud { left: 1rem; bottom: 1rem; }
-  .ski-hud-bar li { width: 34px; }
-  .ski-text { margin-left: 1.25rem; padding: 1.1rem 1.2rem; font-size: .95rem; }
+  .ski-cap { padding: 1rem 1.1rem; font-size: .95rem; }
   .career { padding-left: 3rem; }
   .career-dot { left: -3rem; width: 2.2rem; height: 2.2rem; }
   .career-line { left: 1rem; }
@@ -474,14 +465,11 @@ main:focus { outline: none; }
   .shot { scroll-snap-align: start; }
 }
 
-/* Small screens: the overlay card shows only the title; the full text follows the scene */
 .ski-sticky { height: calc(100svh - 64px); }
-.ski-after { display: none; }
-@media (max-width: 520px), (max-height: 560px) {
-  .ski-text { max-width: 300px; padding: .8rem 1rem; margin-top: .6rem; font-size: .9rem; }
-  .ski-text h2 { font-size: 1.15rem; margin-bottom: .3rem; }
-  .ski-text .ski-long { display: none; }
-  .ski-after { display: block; padding: 2rem 0 0; }
+@media (max-height: 560px) {
+  .ski-captions { top: .6rem; width: min(380px, 55%); }
+  .ski-cap { padding: .7rem .9rem; font-size: .85rem; }
+  .ski-cap h2, .ski-cap h3 { font-size: 1rem; margin-bottom: .25rem; }
 }
 @media (max-height: 560px) {
   .site-header .header-inner { min-height: 56px; }
@@ -742,3 +730,5 @@ body[data-page="home"] .home-head h2::after {
   background: linear-gradient(90deg, #7dd3fc, #a78bfa);
 }
 main section[id] { scroll-margin-top: 72px; }
+/* the cursor trail on the light pages: darker glow so the white flakes stay visible */
+body:not([data-page="home"]) .fx-flake { filter: drop-shadow(0 0 1.5px rgba(20, 60, 140, .95)) drop-shadow(0 0 4px rgba(40, 90, 180, .6)); }
