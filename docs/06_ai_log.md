@@ -148,7 +148,12 @@ Model: _fill in from the app's model selector_ · Dates: 04 Dec 2026 – … · 
 - **Facts checked:** lines counted in the source files on the author's computer on 04 Dec 2026 (KiNora 34 841 JS/HTML/CSS without backups, agent skills and libraries; the game 7 874 GDScript; NoAds 1 676 Kotlin; this site 3 840). The KiNora ad blocker was not available and is not counted.
 - **Verification:** screenshots at 1440×900, 390×844 and with reduced motion; no page errors; `npm test` 17/17.
 
-### E-24 · Review (agentic code review) → see `07_agentic_review.md`
+### E-24 · Change — skip button for the ski scene
+- **Prompt (verbatim):** «А теперь также, ну, типа, про увлечение лыж, чтобы также можно было скипнуть, как и в проектах…»
+- **Output used:** the same «Пропустить анимацию ↓» link as on Projects inside the pinned ski scene; `js/ski.js` jumps straight to the "Vibe coding" section and moves focus there.
+- **Verification:** Playwright at 1440×900 and 390×844: after the click the section is at the top and focused; `npm test` 17/17.
+
+### E-25 · Review (agentic code review) → see `07_agentic_review.md`
 
 ---
 

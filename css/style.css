@@ -1049,8 +1049,8 @@ body:not([data-page="home"]) .fx-flake { filter: drop-shadow(0 0 1.5px rgba(20, 
   backdrop-filter: blur(8px); transition: background .3s var(--ease), border-color .3s var(--ease), transform .3s var(--ease);
 }
 .kin-skip:hover, .kin-skip:focus-visible { background: rgba(26, 79, 214, .45); border-color: var(--brand); transform: translateY(-2px); }
-.kin-scene.is-static .kin-skip { display: none; }
-#kin-after:focus { outline: none; }
+.ski-scene.is-static .kin-skip { display: none; }
+#kin-after:focus, #vibe:focus { outline: none; }
 @media (max-width: 640px) { .kin-skip { right: .8rem; top: 1rem; bottom: auto; font-size: .85rem; } }
 
 /* Interests: second hobby, vibe coding (js/vibe.js) */

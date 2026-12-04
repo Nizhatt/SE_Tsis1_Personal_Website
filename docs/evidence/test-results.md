@@ -1,13 +1,13 @@
 # Automated test results
 
 - Target: local static server
-- Date: 2026-12-04T18:02:38.319Z
+- Date: 2026-12-04T18:08:22.009Z
 - Result: **17/17 passed**
 
 | ID | Test | Result | Notes |
 |---|---|---|---|
 | T-01 | All pages load (HTTP 200) in kk/ru/en without JS errors or missing translations | ✅ PASS | 9 page/language combinations |
-| T-02 | Translation dictionaries have identical keys in kk, ru and en | ✅ PASS | 275 keys × 3 languages |
+| T-02 | Translation dictionaries have identical keys in kk, ru and en | ✅ PASS | 276 keys × 3 languages |
 | T-03 | Language switcher changes <html lang>, title and text; choice persists on the next page | ✅ PASS | ru → kk → en, then navigated: lang kept |
 | T-04 | Navigation: every page links to all 3 pages, active page marked aria-current | ✅ PASS |  |
 | T-05 | No broken internal links or missing assets | ✅ PASS | 23 unique internal URLs checked |
