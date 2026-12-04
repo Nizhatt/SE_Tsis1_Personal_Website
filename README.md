@@ -40,6 +40,7 @@ css/style.css        all styles (tokens → layout → components → animations
 js/i18n.js           ALL visible text in kk / ru / en + contact links  ← edit content here
 js/subjects.js       list of subjects (names + descriptions, no grades)
 js/effects.js        home-page winter effects (stars, snow, cursor, tilt, bursts)
+js/ski.js            Interests page "Mountain Journey" ski scene (5 scroll stages)
 js/main.js           language switching, navigation, rendering, form validation, animations
 img/                 favicon, photo, KiNora screenshots
 .htaccess            HTTPS redirect, 404 page, security headers (InfinityFree / Apache)

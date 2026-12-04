@@ -58,7 +58,15 @@ Model: _fill in from the app's model selector_ · Dates: 04 Dec 2026 – … · 
 - **Copyright:** the reference photos (one credited to aqshamnews.kz) and the stock candy-cane image were not used in the site; everything is drawn in code (content inventory C-20).
 - **Verification:** screenshots at 1366 px, 390 px, 844×390 landscape and with reduced motion; custom cursor absent on touch devices; `npm test` 17/17.
 
-### E-09 · Review (agentic code review) → see `07_agentic_review.md`
+### E-09 · Implementation — "Mountain Journey" ski scene from the author's concept
+- **Prompt:** 8 images with no text: a concept "Ski Experience — Mountain Journey" (dark-navy silhouette skier, parallax, pinned section, five stages: start 15 %, descent 25 %, turns 25 %, jump 20 %, finish 15 %, sunset panorama at the end) illustrated with third-party photos (one credited to branntweineralm.at).
+- **Output used:** new `js/ski.js` (loaded only by `interests.html`): terrain from one monotone cubic curve, 4 parallax layers (sun, far range ×0.12, forest ×0.4, slope ×1, foreground pines ×1.6), a jointed silhouette skier whose pose is interpolated between keyframes, snow-spray particles, camera follow/zoom/tilt, slow motion in the air, day → sunset colour ramp, stage indicator (01/05 … 05/05) in kk/ru/en. The old path-follow skier in `main.js` was removed.
+- **Problems found during my own screenshot review:** far mountains hidden behind the slope; a black ring around the sun (gradient stop without colour); snow drift painted dark by a CSS selector; spray looked like bubbles; on portrait phones the summit was off-screen at the start; with reduced motion the text card stayed hidden.
+- **Changes made:** ranges raised; stop colour set; selector fixed; finer, denser spray; separate camera framing and bigger zoom for portrait screens; the card is never hidden in reduced-motion mode.
+- **Copyright:** none of the concept photos is used; everything is drawn in code (content inventory C-21).
+- **Verification:** screenshots at 1366×800, 390×844, 844×390 and with reduced motion (one static frame, no pinning); `npm test` 17/17.
+
+### E-10 · Review (agentic code review) → see `07_agentic_review.md`
 
 ---
 

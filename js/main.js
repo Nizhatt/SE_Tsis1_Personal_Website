@@ -352,50 +352,7 @@
     });
   }
 
-  /* Skier: moves along an SVG slope path as the user scrolls through #ski-scene. */
-  function initSkier() {
-    var scene = document.getElementById("ski-scene");
-    if (!scene) return;
-    var path = scene.querySelector("#ski-path");
-    var trail = scene.querySelector("#ski-trail");
-    var skier = scene.querySelector("#skier");
-    var spray = scene.querySelector("#spray");
-    if (!path || !skier) return;
-    var len = path.getTotalLength();
-    if (trail) { trail.style.strokeDasharray = len; trail.style.strokeDashoffset = len; }
-
-    var svg = scene.querySelector(".ski-svg");
-    var VB_W = 1200, VB_H = 700;
-
-    /* On narrow (portrait) screens the scene is wider than the viewport,
-       so the "camera" (viewBox) pans horizontally to follow the skier. */
-    function follow(x, y) {
-      if (!svg) return;
-      var ratio = svg.clientWidth / Math.max(1, svg.clientHeight);
-      // portrait / narrow screens: pan horizontally; very wide (landscape phone): pan vertically
-      var visibleW = Math.min(VB_W, VB_H * ratio);
-      var visibleH = Math.min(VB_H, VB_W / ratio);
-      var vx = Math.max(0, Math.min(VB_W - visibleW, x - visibleW * 0.45));
-      var vy = Math.max(0, Math.min(VB_H - visibleH, y - visibleH * 0.6));
-      svg.setAttribute("viewBox", [vx, vy, visibleW, visibleH].map(function (n) { return n.toFixed(1); }).join(" "));
-    }
-
-    function place(p) {
-      var at = Math.max(1, Math.min(len - 1, p * len));
-      var pt = path.getPointAtLength(at);
-      var ahead = path.getPointAtLength(Math.min(len, at + 1));
-      var angle = Math.atan2(ahead.y - pt.y, ahead.x - pt.x) * 180 / Math.PI;
-      // carving: lean into each turn
-      var lean = Math.sin(p * Math.PI * 6) * 10;
-      skier.setAttribute("transform", "translate(" + pt.x + " " + pt.y + ") rotate(" + angle + ") rotate(" + (-lean) + ")");
-      if (trail) trail.style.strokeDashoffset = String(len - at);
-      if (spray) spray.style.opacity = String(Math.abs(Math.cos(p * Math.PI * 6)) * 0.9);
-      follow(pt.x, pt.y);
-    }
-
-    if (reduceMotion) { place(0.55); return; }
-    onScroll(function () { place(progressOf(scene, 0.1, 1)); });
-  }
+  /* The ski scene on the Interests page lives in js/ski.js. */
 
   /* Career line on the plans page grows with scroll. */
   function initCareerLine() {
@@ -476,7 +433,6 @@
     initReveal();
     initProgressBar();
     initHeroParallax();
-    initSkier();
     initCareerLine();
     initSnow();
     initScrollLoop();

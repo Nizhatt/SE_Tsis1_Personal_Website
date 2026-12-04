@@ -292,24 +292,42 @@ main:focus { outline: none; }
 .area-is   { border-top: 3px solid #d97706; }
 .area-hum  { border-top: 3px solid #db2777; }
 
-/* Interests — scroll-driven ski scene */
-.ski-scene { position: relative; height: 260vh; }
+/* Interests — "Mountain Journey" ski scene (drawn by js/ski.js) */
+.ski-scene { position: relative; height: 560vh; background: #0b1222; }
 .ski-sticky { position: sticky; top: 64px; height: calc(100vh - 64px); overflow: hidden; }
-.ski-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.sky-top { stop-color: var(--sky-top); }
-.sky-bottom { stop-color: var(--sky-bottom); }
-.sun { fill: #ffd479; opacity: .9; }
-.slope { fill: var(--mtn-near); }
-.trees path { fill: #2f6f5e; }
-.ski-trail { stroke: var(--brand); stroke-width: 3; stroke-linecap: round; opacity: .45; stroke-dasharray: 8 6; }
-.ski { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
-.pole { stroke: var(--ink-soft); stroke-width: 2; stroke-linecap: round; }
-.leg { fill: none; stroke: #1f2a44; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
-.jacket { fill: var(--accent); }
-.arm { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-.head { fill: #f3c9a5; }
-.goggles { fill: var(--brand); }
-.spray circle { fill: #ffffff; stroke: var(--mtn-far); stroke-width: .5; }
+.ski-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ski-rim { fill: none; stroke: #ffffff; stroke-opacity: .7; stroke-width: 3; }
+.ski-snowcap { opacity: .95; }
+.ski-kicker { fill: #eef5fc; stroke: #9db7d4; stroke-width: 2; }
+.ski-track { fill: none; stroke: #7f9cc0; stroke-opacity: .55; stroke-width: 3; stroke-linecap: round; }
+.ski-spray circle { fill: #ffffff; }
+.ski-skier path, .ski-skier circle { stroke-linecap: round; stroke-linejoin: round; }
+.sk-near .sk-leg { fill: none; stroke: #0b1222; stroke-width: 9.5; }
+.sk-far .sk-leg  { fill: none; stroke: #1a2741; stroke-width: 8.5; }
+.sk-torso { fill: none; stroke: #0b1222; stroke-width: 14; }
+.sk-head { fill: #0b1222; }
+.sk-near .sk-arm { fill: none; stroke: #0b1222; stroke-width: 6; }
+.sk-far .sk-arm  { fill: none; stroke: #1a2741; stroke-width: 5.5; }
+.sk-pole { fill: none; stroke: #0b1222; stroke-width: 2; }
+.sk-far .sk-pole { stroke: #1a2741; }
+.sk-near .sk-ski { fill: none; stroke: #0b1222; stroke-width: 4; }
+.sk-far .sk-ski  { fill: none; stroke: #1a2741; stroke-width: 3.5; }
+.ski-fore path { fill: #0d1a2c; }
+.ski-fore .ski-drift { fill: #e9f1fa; }
+.ski-hud {
+  position: absolute; left: max(1.25rem, calc((100% - var(--maxw)) / 2)); bottom: 1.25rem; z-index: 2;
+  color: #fff; font-weight: 600; pointer-events: none;
+  background: rgba(11,18,34,.55); padding: .6rem .8rem .7rem; border-radius: 12px;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.ski-hud-label { margin: 0 0 .5rem; font-size: .95rem; letter-spacing: .02em; }
+.ski-hud-num { opacity: .75; font-variant-numeric: tabular-nums; margin-right: .4rem; }
+.ski-hud-bar { list-style: none; display: flex; gap: 6px; margin: 0; padding: 0; }
+.ski-hud-bar li { width: 44px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.3); overflow: hidden; position: relative; }
+.ski-hud-bar li::after { content: ""; position: absolute; inset: 0; background: #fff; transform-origin: left; transform: scaleX(var(--fill, 0)); }
+.ski-scene.is-static { height: auto; }
+.ski-scene.is-static .ski-sticky { position: relative; top: 0; height: 80vh; min-height: 420px; }
+.ski-scene.is-static .ski-hud { display: none; }
 .ski-text {
   position: relative; z-index: 2; margin-top: clamp(1rem, 4vh, 2.5rem);
   max-width: 480px; margin-left: auto; margin-right: max(1.25rem, calc((100% - var(--maxw)) / 2));
@@ -410,7 +428,9 @@ main:focus { outline: none; }
   .hero-inner { padding: 3rem 0 8rem; }
   .hero-mountains { height: 38%; }
   .brand span { max-width: 52vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ski-scene { height: 220vh; }
+  .ski-scene { height: 480vh; }
+  .ski-hud { left: 1rem; bottom: 1rem; }
+  .ski-hud-bar li { width: 34px; }
   .ski-text { margin-left: 1.25rem; padding: 1.1rem 1.2rem; font-size: .95rem; }
   .career { padding-left: 3rem; }
   .career-dot { left: -3rem; width: 2.2rem; height: 2.2rem; }

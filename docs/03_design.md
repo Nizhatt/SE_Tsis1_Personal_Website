@@ -37,7 +37,7 @@ Every page has the same header (logo, 7-item menu, ҚАЗ/РУС/ENG switcher) a
 │ © 2026 Name · Built for TSIS #01            Privacy · Back to top    │
 └──────────────────────────────────────────────────────────────────────┘
 Inner pages: H1 + lead → content in 1–2 columns of cards → footer.
-Interests: sticky full-screen scene (260 vh scroll) — text card right, skier rides the slope.
+Interests: pinned full-screen scene (560 vh scroll, 480 vh on phones) — "Mountain Journey" in 5 stages: start on the summit (15 %), descent (25 %), turns with snow spray (25 %), jump with slow motion (20 %), stop and sunset panorama (15 %); stage indicator bottom-left, text card top-right.
 ```
 
 **Mobile (≤ 520 px)**
@@ -72,7 +72,7 @@ Component diagram: [`diagrams/component-diagram.mmd`](diagrams/component-diagram
 - **Navigation:** the same 7-item menu on every page, current page marked `aria-current="page"`; on ≤ 1020 px it becomes a disclosure menu (`aria-expanded`, Escape closes).
 - **Language switching:** see the sequence diagram. Priority: `?lang=` in URL → `localStorage.lang` → browser language → Russian. `applyLanguage()` sets every `[data-i18n]` element's `textContent`, translated attributes (`data-i18n-attr`), `<title>`, meta description, `<html lang>`, the switcher's `aria-pressed`, and appends `?lang=xx` to internal links so the language survives navigation even when storage is blocked. Missing keys fall back to Russian and log a console warning (tests fail on warnings).
 - **Storage:** only `localStorage["lang"]`. No cookies, no database. The contact form builds a `mailto:` URL; nothing is stored or transmitted by the site.
-- **Animations:** one `requestAnimationFrame`-throttled scroll loop drives: progress bar, header shadow, hero parallax, skier position (SVG `getPointAtLength` + rotation along the path tangent; on portrait screens the SVG `viewBox` pans to follow the skier), career-line fill. Reveal-on-scroll uses `IntersectionObserver`. Snow is a canvas paused when off-screen. `prefers-reduced-motion` disables all of it.
+- **Animations:** one `requestAnimationFrame`-throttled scroll loop drives: progress bar, header shadow, hero parallax, career-line fill. Reveal-on-scroll uses `IntersectionObserver`. Snow is a canvas paused when off-screen. The ski scene (`js/ski.js`) has its own loop: scroll sets a target progress, the shown progress eases towards it, a camera (position, zoom, tilt) follows the skier and moves 4 parallax layers at different speeds. `prefers-reduced-motion` disables all of it (the ski scene shows one static frame).
 - **Hosting:** InfinityFree Apache; `.htaccess` forces HTTPS, sets the 404 page, security headers (CSP `default-src 'self'`), blocks dev files.
 
 ## 3.4 Design decisions
@@ -99,7 +99,7 @@ Component diagram: [`diagrams/component-diagram.mmd`](diagrams/component-diagram
 
 **DD-05 — Home page effects drawn in code (CSS/SVG/canvas) instead of photos, video or an effects library.**
 - Pros: no copyright problems with the mood-board photos; ≈ 12 KB instead of megabytes of images/video; every effect can be disabled for reduced motion and touch devices; works offline.
-- Cons: illustration is stylised, not photo-realistic; more custom code (`js/effects.js`).
+- Cons: illustration is stylised, not photo-realistic; more custom code (`js/ski.js`).
 - Performance safeguards: snow canvas capped at device-pixel-ratio 2 and fewer flakes on small screens; stars are 70–150 tiny elements; cursor and tilt only for a fine pointer (mouse).
 
 ## 3.5 Reuse and licences

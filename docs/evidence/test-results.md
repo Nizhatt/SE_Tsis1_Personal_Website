@@ -1,16 +1,16 @@
 # Automated test results
 
 - Target: local static server
-- Date: 2026-12-04T15:30:39.415Z
+- Date: 2026-12-04T16:00:16.107Z
 - Result: **17/17 passed**
 
 | ID | Test | Result | Notes |
 |---|---|---|---|
 | T-01 | All pages load (HTTP 200) in kk/ru/en without JS errors or missing translations | ✅ PASS | 21 page/language combinations |
-| T-02 | Translation dictionaries have identical keys in kk, ru and en | ✅ PASS | 162 keys × 3 languages |
+| T-02 | Translation dictionaries have identical keys in kk, ru and en | ✅ PASS | 168 keys × 3 languages |
 | T-03 | Language switcher changes <html lang>, title and text; choice persists on the next page | ✅ PASS | ru → kk → en, then navigated: lang kept |
 | T-04 | Navigation: every main page links to all 7 pages, active page marked aria-current | ✅ PASS |  |
-| T-05 | No broken internal links or missing assets | ✅ PASS | 18 unique internal URLs checked |
+| T-05 | No broken internal links or missing assets | ✅ PASS | 19 unique internal URLs checked |
 | T-06 | Responsive layout: no horizontal scrolling at 320, 360, 768, 1366 px and phone landscape 844×390 | ✅ PASS | 105 page/language/size combinations |
 | T-07 | Mobile menu: toggle sets aria-expanded, links visible, Escape closes | ✅ PASS |  |
 | T-08 | Contact form: empty submit shows translated errors and marks fields invalid | ✅ PASS | kk: "Атыңызды енгізіңіз (2–60 таңба)."; ru: "Введите имя (2–60 символов)."; en: "Please enter your name (2–60 characters)." |
