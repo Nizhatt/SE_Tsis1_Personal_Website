@@ -77,7 +77,7 @@
         fog.style.setProperty("--drift", (p * 60).toFixed(2));
       }
       caps.forEach(function (c) {
-        var show = (c.from <= 0 ? 1 : smooth(seg(p, c.from, c.from + 0.035))) * (1 - smooth(seg(p, c.to - 0.035, c.to)));
+        var show = (c.from <= 0 ? 1 : smooth(seg(p, c.from, c.from + 0.02))) * (1 - smooth(seg(p, c.to - 0.02, c.to)));   // short fades, long hold
         c.el.style.setProperty("--show", show.toFixed(3));
       });
       var d = video.duration;

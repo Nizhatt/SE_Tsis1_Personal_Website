@@ -102,13 +102,20 @@ Model: _fill in from the app's model selector_ · Dates: 04 Dec 2026 – … · 
 - **Accessibility:** far cards fade through brightness and opacity but stay in the accessibility tree, so screen readers read the whole list.
 - **Verification:** screenshots at 1440, 390 and 844×390 px and with reduced motion; keyboard check; `npm test` 17/17 (T-13 still finds 26 subjects).
 
+- **Author feedback (same day, verbatim):** «…я не могу просто пролистнуть их, мне обязательно надо до конца долистать все 26 предметов… чтобы курсор был наведен на этом параллелепипеде, где есть предметы… а если курсор был в другой стороне, чтобы человек мог просто пролистать…» → the section is no longer pinned; the wheel moves the cards only over the carousel box (which gets a faint frame on hover) and is passed to the page at the first/last card; horizontal swipe on phones.
+
 ### E-16 · Change — cinematic Projects page with KiNora screenshots (author's reference)
 - **Prompt (verbatim, voice message):** «…вкладку увлечений и вкладку проектов. Именно таким образом я хочу видеть. У тебя же есть доступ к Киноре. Так сделай это, бро.»
 - **Output used:** three new screenshots of the author's app (home banner, Films tab, Series tab), captured in the browser at 1440×810 in 9 zoomed tiles each and stitched to about 2400 px wide, saved as 1920 px and 1024 px JPEGs; the old 800 px screenshots removed. `js/kinora.js`: a pinned section like the ski scene: each screenshot slowly zooms and drifts, dark smoke between them, six captions (what KiNora is, home, films, series and episode tracker, how it is built, why there is no link). On narrow phones the screenshot is shown whole as a "screen" over a blurred copy. The "this website" card, skills and languages follow below.
 - **Content check:** only Films and Series screens; collections with anime or dramas were cropped out; no player, no link. Caption facts taken from the existing project text and from what the app's interface shows (lists, "+" button, new-episode notice).
 - **Verification:** screenshots at 1440×900, 390×844, 844×390 and with reduced motion; `npm test` 17/17.
 
-### E-17 · Review (agentic code review) → see `07_agentic_review.md`
+### E-17 · Change — captions on Interests stay longer (author feedback)
+- **Prompt (verbatim):** «…в увлечениях я хочу, чтобы текст задерживался чуть на подольше, а то он оп, и скипается…»
+- **Output used:** the ski scene is longer (820 → 1250 vh; phones 720 → 1050 vh) and the caption fades are shorter, so each caption stays fully visible about three times longer while scrolling; the KiNora scene on Projects was lengthened the same way (640 → 900 vh).
+- **Verification:** `npm test` 17/17.
+
+### E-18 · Review (agentic code review) → see `07_agentic_review.md`
 
 ---
 
