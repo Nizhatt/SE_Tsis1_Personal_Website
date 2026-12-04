@@ -1,0 +1,47 @@
+# 2. Content inventory, privacy and ethics
+
+## 2.1 Content inventory (all three languages)
+
+All text lives in `js/i18n.js` (kk / ru / en, identical keys — test T-02) and `js/subjects.js` (26 subjects × 3 languages).
+
+| # | Content item | Page | kk | ru | en | Source | Owner | Classification |
+|---|---|---|---|---|---|---|---|---|
+| C-01 | Name "Нижат Юсупжанов / Nizhat Yussupzhanov" | all | ✓ | ✓ | ✓ | Author | Author | Public |
+| C-02 | University, school (ШИТИ/SITE), programme, year, start year 2024 | Home, Education | ✓ | ✓ | ✓ | Author + KBTU transcript | Author | Public |
+| C-03 | Previous school: School No. 1 named after Khalipov, Talgar | Education | ✓ | ✓ | ✓ | Author | Author | Public |
+| C-04 | 11 years of school, graduation 2024 | Education | ✓ | ✓ | ✓ | Author | Author | Public |
+| C-05 | School marks ("4–5") | — | — | — | — | Author | Author | **Omitted** (brief forbids grades) |
+| C-06 | KBTU grades, GPA, credits, failed course | — | — | — | — | Transcript screenshots | Author | **Omitted** (brief forbids grades; failed course not listed) |
+| C-07 | Subject names + descriptions (26) | Subjects | ✓ | ✓ | ✓ | Transcript (names) + course content written by AI, checked by author | Author | Public |
+| C-08 | Paid study → state grant | — | — | — | — | Author | Author | **Omitted until the author decides** |
+| C-09 | Hobby: alpine skiing | Interests | ✓ | ✓ | ✓ | Author | Author | Public |
+| C-10 | Judo (grades 1–8) | — | — | — | — | Author | Author | **Omitted** (author's choice) |
+| C-11 | Participation in school olympiads | Interests | ✓ | ✓ | ✓ | Author | Author | Public (no invented prizes) |
+| C-12 | KiNora description + 3 screenshots | Projects | ✓ | ✓ | ✓ | Author's own app, screenshots taken 04 Dec 2026 | Author (UI); posters → rights holders | Public, **no link** |
+| C-13 | Career plan | Plans | ✓ | ✓ | ✓ | Author | Author | Public |
+| C-14 | KBTU corporate email n.yusupjanov@kbtu.kz | Contact | — | — | — | Author | Author | Public (university address, not personal) |
+| C-15 | GitHub profile URL | Contact | — | — | — | Author | Author | Public (pending) |
+| C-16 | Phone number, home address, IIN, ID/student card, documents | — | — | — | — | — | Author | **Private — never published** |
+| C-17 | Portrait photo `img/photo.jpg` | Home | alt ✓ | alt ✓ | alt ✓ | Author's own photo | Author | Public — **cropped to remove a car licence plate**, EXIF metadata stripped |
+| C-18 | Favicon / logo, mountains, skier illustration | all | — | — | — | Drawn as SVG for this site | Author (AI-assisted) | Public |
+| C-19 | Emoji icons on home cards | Home | — | — | — | System emoji fonts | OS vendor | Public, decorative (`aria-hidden`) |
+
+**External items:** none. No CDN, web fonts, analytics, maps or embedded videos are loaded.
+**Other people:** no other person is named or shown. The KiNora screenshots contain film/series posters (actors' faces) as part of the app's interface; they are not used as standalone images.
+
+## 2.2 Privacy and ethical risk assessment
+
+| Risk | What could go wrong | Assessment | Controls |
+|---|---|---|---|
+| **Oversharing** | Publishing grades, the failed course, phone, address, IIN; location clues in photos (licence plate, house); EXIF GPS data | Medium → Low after controls | Classification table above; photo cropped and re-encoded without metadata; only university email; automated check T-14 (phone/ID patterns, placeholders) and T-13 (grade-like numbers) |
+| **Copyright** | Using images from the internet; KiNora streams third-party video | Medium | Only own photo, own screenshots, own SVG; KiNora shown **without a link** and only Films/Series catalogue screens, no player; licence note in `LICENSE` |
+| **False claims** | AI inventing projects, prizes, skills or a GPA; overstating skill level | High (typical for AI) → Low | AI was instructed not to invent; unknown facts were left as `[placeholders]` and asked from the author; skills phrased as "skills from courses"; achievements limited to what the author confirmed |
+| **Bias in generated text** | Generic or boastful tone; gendered Russian forms guessed by the AI; stereotypes about universities or careers | Medium | Russian text written in neutral forms; author reviews every translation; neutral wording ("one of the best technical universities", not "the best") |
+| **Account security** | Hosting / GitHub / email account takeover; leaking passwords in the repo or AI chats | Medium | Unique passwords + 2FA on GitHub and email; InfinityFree password never written in docs, repo or AI prompts; `.gitignore`; no secrets in code (checked with `git grep -i "password\|secret\|token"`) |
+| **Visitor privacy** | Tracking visitors, storing form data | Low | No cookies/analytics; only `localStorage.lang`; mailto form (nothing stored); InfinityFree's own bot-protection cookie disclosed in the privacy statement |
+
+## 2.3 Contact method
+Public contact = KBTU corporate email (n.yusupjanov@kbtu.kz) and GitHub. The contact form does not send data anywhere; it prepares an email in the visitor's own mail app. No phone number or messenger linked to a phone number is published.
+
+## 2.4 Permissions
+No information or photographs about other people are published, so no third-party permission is needed. If a photo with friends or teammates is added later, written permission from each person must be recorded here.
