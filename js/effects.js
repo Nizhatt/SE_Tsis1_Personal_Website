@@ -49,35 +49,45 @@
     var canvas = document.getElementById("night-snow");
     if (!canvas || reduceMotion) { if (canvas) canvas.remove(); return; }
     var ctx = canvas.getContext("2d");
-    var flakes = [], w = 0, h = 0, wind = 0, lastY = window.scrollY, lift = 0;
+    var flakes = [], w = 0, h = 0;
+    /* Scroll reaction is smoothed so it never jumps:
+       - the scroll speed is low-pass filtered (vel follows the real speed slowly),
+       - flakes drift with the filtered speed (near flakes more = depth),
+       - wind follows the speed even more slowly and fades out gently,
+       - everything is scaled by the real frame time, so it looks the same at 60 and 120 Hz. */
+    var prevY = window.scrollY, vel = 0, wind = 0, last = 0;
     function resize() {
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = window.innerWidth; h = window.innerHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // keep the existing flakes (phones resize the viewport while scrolling when the address bar hides),
+      // only add or remove the difference, so the snow never "jumps"
       var n = Math.round((w * h) / (small ? 9000 : 6500));
-      flakes = [];
-      for (var i = 0; i < n; i++) {
+      if (flakes.length > n) flakes.length = n;
+      while (flakes.length < n) {
         var z = Math.random(); // depth: 0 far … 1 near
         flakes.push({ x: rand(0, w), y: rand(0, h), r: 0.6 + z * 2.4, v: 0.3 + z * 1.1, z: z, p: rand(0, 6.28) });
       }
     }
     window.addEventListener("resize", resize);
-    window.addEventListener("scroll", function () {
-      var dy = window.scrollY - lastY; lastY = window.scrollY;
-      lift += dy * 0.35;                       // flakes drift with the scroll
-      wind += Math.max(-4, Math.min(4, dy * 0.05)); // scrolling adds a gust of wind
-    }, { passive: true });
-    function frame() {
+    function ease(k, dt) { return 1 - Math.pow(1 - k, dt); } // frame-rate independent smoothing factor
+    function frame(now) {
+      var dt = last ? Math.min(3, Math.max(0.25, (now - last) / 16.667)) : 1;
+      last = now;
+      var y = window.scrollY, raw = (y - prevY) / dt; prevY = y;
+      raw = Math.max(-60, Math.min(60, raw));                 // ignore jumps (anchor links, reloads)
+      vel += (raw - vel) * ease(0.06, dt);                   // soft follow of the scroll speed
+      var targetWind = Math.max(-1.6, Math.min(1.6, vel * 0.05));
+      wind += (targetWind - wind) * ease(0.025, dt);         // wind builds up and dies down slowly
       ctx.clearRect(0, 0, w, h);
-      wind *= 0.96; lift *= 0.85;
       for (var i = 0; i < flakes.length; i++) {
         var f = flakes[i];
-        f.p += 0.012;
-        f.y += f.v - lift * (0.02 + f.z * 0.04);
-        f.x += Math.sin(f.p) * 0.35 + wind * (0.3 + f.z);
+        f.p += 0.012 * dt;
+        f.y += (f.v - vel * (0.06 + f.z * 0.16)) * dt;
+        f.x += (Math.sin(f.p) * 0.35 + wind * (0.3 + f.z)) * dt;
         if (f.y > h + 5) { f.y = -5; f.x = rand(0, w); }
-        if (f.y < -6) f.y = h + 4;
+        if (f.y < -6) { f.y = h + 4; f.x = rand(0, w); }
         if (f.x > w + 5) f.x = -5; else if (f.x < -5) f.x = w + 5;
         ctx.globalAlpha = 0.35 + f.z * 0.6;
         ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = "#fff"; ctx.fill();

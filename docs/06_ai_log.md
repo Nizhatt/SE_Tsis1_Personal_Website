@@ -71,7 +71,13 @@ Model: _fill in from the app's model selector_ · Dates: 04 Dec 2026 – … · 
 - **Output used:** Education, Subjects, Plans and Contact moved into `index.html` as sections (headings shifted one level so the page keeps one `<h1>`); menu reduced to Home / Interests / Projects on every page; hero buttons and footer privacy link point to sections; `.htaccess` 301-redirects the old URLs; cursor SVG redrawn upright with the hook on top and a larger view box so nothing is clipped.
 - **Verification:** screenshots of the full home page at 1366 px and 390 px; tests updated to the new structure (T-03, T-04, T-07, T-08, T-09, T-13 now use index.html) → `npm test` 17/17; sitemap and component diagrams re-rendered.
 
-### E-11 · Review (agentic code review) → see `07_agentic_review.md`
+### E-11 · Change — smoother snow while scrolling (author feedback)
+- **Prompt (verbatim):** «Хотелось бы, чтобы когда, получается, человек, прокручивает сайт вверх или вниз, вот этот снег, который падает, был более плавным, а то он резкий такой и не очень…»
+- **Cause:** each wheel step added a large push to the flakes at once; motion was per frame, not per time; on phones the viewport resize (address bar) re-created all flakes.
+- **Change (`js/effects.js`, initSnow):** scroll speed is low-pass filtered; wind follows it even more slowly; movement scaled by frame time (same at 60/120 Hz); big jumps (anchor links) ignored; resize keeps existing flakes.
+- **Verification:** manual wheel test in Chromium, no errors; `npm test` 17/17.
+
+### E-12 · Review (agentic code review) → see `07_agentic_review.md`
 
 ---
 
