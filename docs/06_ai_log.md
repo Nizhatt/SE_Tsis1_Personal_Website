@@ -127,7 +127,12 @@ Model: _fill in from the app's model selector_ · Dates: 04 Dec 2026 – … · 
 - **Fact check:** game facts read from `project.godot`, the run instructions and the scripts in the author's folder (read-only access); the ad-blocker card says only what the author said.
 - **Verification:** screenshots at 1440×900 and 390×844; `npm test` 17/17.
 
-### E-20 · Review (agentic code review) → see `07_agentic_review.md`
+### E-20 · Change — NoAds project card
+- **Prompt (verbatim):** «Вот, в общем-то, посмотри вот это и добавь на мой сайт в проекты…» + `NoAds.zip`.
+- **Output used:** the archive was unpacked into a scratch folder and only read (nothing built or run); a featured card for NoAds (Android, Kotlin, Jetpack Compose, local DNS "VPN", filter lists, request log, allow list, DNS choice, quick-settings tile) with the app's own icon redrawn as inline SVG.
+- **Verification:** screenshot at 1440×900; `npm test` 17/17.
+
+### E-21 · Review (agentic code review) → see `07_agentic_review.md`
 
 ---
 
