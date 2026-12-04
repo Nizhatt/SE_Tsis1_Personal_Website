@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal website — KBTU student</title>
+  <meta name="description" content="">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js" defer></script>
+  <script src="js/subjects.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top" data-page="projects">
+  <a class="skip-link" href="#main" data-i18n="common.skip">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="img/favicon.svg" alt="" width="32" height="32">
+        <span data-i18n="profile.name"></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="visually-hidden" data-i18n="common.menu">Menu</span>
+      </button>
+      <div class="menu" id="site-menu">
+        <nav data-i18n-attr="aria-label:common.menu">
+          <ul class="nav-list">
+            <li><a href="index.html" data-nav="home" data-i18n="nav.home"></a></li>
+            <li><a href="education.html" data-nav="education" data-i18n="nav.education"></a></li>
+            <li><a href="subjects.html" data-nav="subjects" data-i18n="nav.subjects"></a></li>
+            <li><a href="interests.html" data-nav="interests" data-i18n="nav.interests"></a></li>
+            <li><a href="projects.html" data-nav="projects" data-i18n="nav.projects"></a></li>
+            <li><a href="plans.html" data-nav="plans" data-i18n="nav.plans"></a></li>
+            <li><a href="contact.html" data-nav="contact" data-i18n="nav.contact"></a></li>
+          </ul>
+        </nav>
+        <div class="lang-switch" role="group" data-i18n-attr="aria-label:common.langGroup">
+          <button type="button" data-lang="kk" lang="kk" aria-pressed="false" title="Қазақша">ҚАЗ</button>
+          <button type="button" data-lang="ru" lang="ru" aria-pressed="false" title="Русский">РУС</button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">ENG</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <noscript><p class="noscript">Включите JavaScript · JavaScript-ті қосыңыз · Please enable JavaScript.</p></noscript>
+
+  <main id="main" tabindex="-1">
+    <section class="page-head">
+      <div class="container">
+        <h1 class="reveal" data-i18n="projects.title"></h1>
+        <p class="lead reveal" data-i18n="projects.intro"></p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <article class="card card-feature project-showcase reveal">
+          <div class="project-copy">
+            <h2 data-i18n="projects.p2Title"></h2>
+            <p data-i18n="projects.p2Text"></p>
+            <p class="tags" data-i18n="projects.p2Tags"></p>
+            <p class="muted small" data-i18n="projects.p2Note"></p>
+          </div>
+          <div class="gallery">
+            <figure class="shot shot-1"><img src="img/kinora-1.jpg" width="800" height="375" loading="lazy" data-i18n-attr="alt:projects.kin1Alt" alt="KiNora"></figure>
+            <figure class="shot shot-2"><img src="img/kinora-2.jpg" width="800" height="347" loading="lazy" data-i18n-attr="alt:projects.kin2Alt" alt="KiNora"></figure>
+            <figure class="shot shot-3"><img src="img/kinora-3.jpg" width="800" height="347" loading="lazy" data-i18n-attr="alt:projects.kin3Alt" alt="KiNora"></figure>
+          </div>
+        </article>
+        <article class="card reveal project-small">
+          <h2 data-i18n="projects.p1Title"></h2>
+          <p data-i18n="projects.p1Text"></p>
+          <p class="tags" data-i18n="projects.p1Tags"></p>
+        </article>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="container two-col">
+        <div class="reveal">
+          <h2 data-i18n="projects.skillsTitle"></h2>
+          <p class="muted" data-i18n="projects.skillsNote"></p>
+          <ul class="skill-list">
+            <li class="reveal" style="--d:1" data-i18n="projects.s1"></li>
+            <li class="reveal" style="--d:2" data-i18n="projects.s2"></li>
+            <li class="reveal" style="--d:3" data-i18n="projects.s3"></li>
+            <li class="reveal" style="--d:4" data-i18n="projects.s4"></li>
+            <li class="reveal" style="--d:5" data-i18n="projects.s5"></li>
+            <li class="reveal" style="--d:6" data-i18n="projects.s6"></li>
+          </ul>
+        </div>
+        <div class="reveal" style="--d:1">
+          <h2 data-i18n="projects.langTitle"></h2>
+          <ul class="pill-list">
+            <li data-i18n="projects.l1"></li>
+            <li data-i18n="projects.l2"></li>
+            <li data-i18n="projects.l3"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span data-year>2026</span> <span data-i18n="profile.name"></span>. <span data-i18n="common.footerNote"></span></p>
+      <p><a href="contact.html#privacy" data-i18n="common.footerPrivacy"></a> · <a href="#top" class="to-top" data-i18n="common.toTop"></a></p>
+    </div>
+  </footer>
+</body>
+</html>

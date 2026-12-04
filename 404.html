@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal website — KBTU student</title>
+  <meta name="description" content="">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js" defer></script>
+  <script src="js/subjects.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top" data-page="notfound">
+  <a class="skip-link" href="#main" data-i18n="common.skip">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="img/favicon.svg" alt="" width="32" height="32">
+        <span data-i18n="profile.name"></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="visually-hidden" data-i18n="common.menu">Menu</span>
+      </button>
+      <div class="menu" id="site-menu">
+        <nav data-i18n-attr="aria-label:common.menu">
+          <ul class="nav-list">
+            <li><a href="index.html" data-nav="home" data-i18n="nav.home"></a></li>
+            <li><a href="education.html" data-nav="education" data-i18n="nav.education"></a></li>
+            <li><a href="subjects.html" data-nav="subjects" data-i18n="nav.subjects"></a></li>
+            <li><a href="interests.html" data-nav="interests" data-i18n="nav.interests"></a></li>
+            <li><a href="projects.html" data-nav="projects" data-i18n="nav.projects"></a></li>
+            <li><a href="plans.html" data-nav="plans" data-i18n="nav.plans"></a></li>
+            <li><a href="contact.html" data-nav="contact" data-i18n="nav.contact"></a></li>
+          </ul>
+        </nav>
+        <div class="lang-switch" role="group" data-i18n-attr="aria-label:common.langGroup">
+          <button type="button" data-lang="kk" lang="kk" aria-pressed="false" title="Қазақша">ҚАЗ</button>
+          <button type="button" data-lang="ru" lang="ru" aria-pressed="false" title="Русский">РУС</button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">ENG</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <noscript><p class="noscript">Включите JavaScript · JavaScript-ті қосыңыз · Please enable JavaScript.</p></noscript>
+
+  <main id="main" tabindex="-1">
+    <section class="page-head notfound">
+      <div class="container narrow">
+        <p class="big-404" aria-hidden="true">404</p>
+        <h1 data-i18n="notfound.title"></h1>
+        <p class="lead" data-i18n="notfound.text"></p>
+        <p><a class="btn btn-primary" href="index.html" data-i18n="notfound.back"></a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span data-year>2026</span> <span data-i18n="profile.name"></span>. <span data-i18n="common.footerNote"></span></p>
+      <p><a href="contact.html#privacy" data-i18n="common.footerPrivacy"></a> · <a href="#top" class="to-top" data-i18n="common.toTop"></a></p>
+    </div>
+  </footer>
+</body>
+</html>

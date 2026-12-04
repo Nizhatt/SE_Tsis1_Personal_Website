@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal website — KBTU student</title>
+  <meta name="description" content="">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js" defer></script>
+  <script src="js/subjects.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top" data-page="home">
+  <a class="skip-link" href="#main" data-i18n="common.skip">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="img/favicon.svg" alt="" width="32" height="32">
+        <span data-i18n="profile.name"></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="visually-hidden" data-i18n="common.menu">Menu</span>
+      </button>
+      <div class="menu" id="site-menu">
+        <nav data-i18n-attr="aria-label:common.menu">
+          <ul class="nav-list">
+            <li><a href="index.html" data-nav="home" data-i18n="nav.home"></a></li>
+            <li><a href="education.html" data-nav="education" data-i18n="nav.education"></a></li>
+            <li><a href="subjects.html" data-nav="subjects" data-i18n="nav.subjects"></a></li>
+            <li><a href="interests.html" data-nav="interests" data-i18n="nav.interests"></a></li>
+            <li><a href="projects.html" data-nav="projects" data-i18n="nav.projects"></a></li>
+            <li><a href="plans.html" data-nav="plans" data-i18n="nav.plans"></a></li>
+            <li><a href="contact.html" data-nav="contact" data-i18n="nav.contact"></a></li>
+          </ul>
+        </nav>
+        <div class="lang-switch" role="group" data-i18n-attr="aria-label:common.langGroup">
+          <button type="button" data-lang="kk" lang="kk" aria-pressed="false" title="Қазақша">ҚАЗ</button>
+          <button type="button" data-lang="ru" lang="ru" aria-pressed="false" title="Русский">РУС</button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">ENG</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <noscript><p class="noscript">Включите JavaScript · JavaScript-ті қосыңыз · Please enable JavaScript.</p></noscript>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <canvas id="snow" class="hero-snow" aria-hidden="true"></canvas>
+      <svg class="hero-mountains" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <g data-depth="0.35"><path class="mtn-far" d="M0 300 L180 150 L300 240 L470 90 L640 250 L800 130 L980 260 L1150 110 L1300 220 L1440 160 L1440 420 L0 420Z"/></g>
+        <g data-depth="0.2"><path class="mtn-mid" d="M0 340 L220 210 L380 300 L560 180 L760 320 L930 200 L1120 320 L1290 230 L1440 300 L1440 420 L0 420Z"/>
+          <path class="mtn-snow" d="M560 180 L600 205 L585 215 L560 205 L540 220 L525 203Z M930 200 L970 225 L950 232 L930 222 L910 236 L895 222Z"/></g>
+        <g data-depth="0.08"><path class="mtn-near" d="M0 380 C240 330 420 400 720 360 C1000 325 1200 395 1440 350 L1440 420 L0 420Z"/></g>
+      </svg>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+        <p class="eyebrow hero-anim" style="--d:0" data-i18n="home.eyebrow"></p>
+        <h1 class="hero-title hero-anim" style="--d:1"><span class="hero-hello" data-i18n="home.hello"></span> <span class="hero-name" data-i18n="profile.name"></span></h1>
+        <p class="lead hero-anim" style="--d:2" data-i18n="home.lead"></p>
+        <p class="hero-cta hero-anim" style="--d:3">
+          <a class="btn btn-primary" href="education.html" data-i18n="home.ctaPrimary"></a>
+          <a class="btn btn-ghost" href="contact.html" data-i18n="home.ctaSecondary"></a>
+        </p>
+        </div>
+        <figure class="hero-photo hero-anim" style="--d:2">
+          <img src="img/photo.jpg" width="435" height="580" data-i18n-attr="alt:home.photoAlt" alt="Portrait">
+        </figure>
+      </div>
+      <a class="scroll-hint" href="#facts"><span data-i18n="home.scrollHint"></span><span class="scroll-hint-dot" aria-hidden="true"></span></a>
+    </section>
+
+    <section class="section" id="facts" aria-labelledby="facts-title">
+      <div class="container">
+        <h2 id="facts-title" class="reveal" data-i18n="home.factsTitle"></h2>
+        <dl class="facts">
+          <div class="fact reveal" style="--d:0"><dt data-i18n="home.fact1Label"></dt><dd data-i18n="home.fact1Value"></dd></div>
+          <div class="fact reveal" style="--d:1"><dt data-i18n="home.fact2Label"></dt><dd data-i18n="home.fact2Value"></dd></div>
+          <div class="fact reveal" style="--d:2"><dt data-i18n="home.fact3Label"></dt><dd data-i18n="home.fact3Value"></dd></div>
+          <div class="fact reveal" style="--d:3"><dt data-i18n="home.fact4Label"></dt><dd data-i18n="home.fact4Value"></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="map-title">
+      <div class="container">
+        <h2 id="map-title" class="reveal" data-i18n="home.mapTitle"></h2>
+        <ul class="card-grid">
+          <li class="reveal" style="--d:0"><a class="nav-card" href="education.html"><span class="nav-card-icon" aria-hidden="true">🎓</span><span class="nav-card-title" data-i18n="nav.education"></span><span class="nav-card-text" data-i18n="home.cardEducation"></span></a></li>
+          <li class="reveal" style="--d:1"><a class="nav-card" href="subjects.html"><span class="nav-card-icon" aria-hidden="true">📚</span><span class="nav-card-title" data-i18n="nav.subjects"></span><span class="nav-card-text" data-i18n="home.cardSubjects"></span></a></li>
+          <li class="reveal" style="--d:2"><a class="nav-card" href="interests.html"><span class="nav-card-icon" aria-hidden="true">⛷</span><span class="nav-card-title" data-i18n="nav.interests"></span><span class="nav-card-text" data-i18n="home.cardInterests"></span></a></li>
+          <li class="reveal" style="--d:0"><a class="nav-card" href="projects.html"><span class="nav-card-icon" aria-hidden="true">💻</span><span class="nav-card-title" data-i18n="nav.projects"></span><span class="nav-card-text" data-i18n="home.cardProjects"></span></a></li>
+          <li class="reveal" style="--d:1"><a class="nav-card" href="plans.html"><span class="nav-card-icon" aria-hidden="true">🧭</span><span class="nav-card-title" data-i18n="nav.plans"></span><span class="nav-card-text" data-i18n="home.cardPlans"></span></a></li>
+          <li class="reveal" style="--d:2"><a class="nav-card" href="contact.html"><span class="nav-card-icon" aria-hidden="true">✉</span><span class="nav-card-title" data-i18n="nav.contact"></span><span class="nav-card-text" data-i18n="home.cardContact"></span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span data-year>2026</span> <span data-i18n="profile.name"></span>. <span data-i18n="common.footerNote"></span></p>
+      <p><a href="contact.html#privacy" data-i18n="common.footerPrivacy"></a> · <a href="#top" class="to-top" data-i18n="common.toTop"></a></p>
+    </div>
+  </footer>
+</body>
+</html>

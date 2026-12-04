@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal website — KBTU student</title>
+  <meta name="description" content="">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js" defer></script>
+  <script src="js/subjects.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top" data-page="interests">
+  <a class="skip-link" href="#main" data-i18n="common.skip">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="img/favicon.svg" alt="" width="32" height="32">
+        <span data-i18n="profile.name"></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="visually-hidden" data-i18n="common.menu">Menu</span>
+      </button>
+      <div class="menu" id="site-menu">
+        <nav data-i18n-attr="aria-label:common.menu">
+          <ul class="nav-list">
+            <li><a href="index.html" data-nav="home" data-i18n="nav.home"></a></li>
+            <li><a href="education.html" data-nav="education" data-i18n="nav.education"></a></li>
+            <li><a href="subjects.html" data-nav="subjects" data-i18n="nav.subjects"></a></li>
+            <li><a href="interests.html" data-nav="interests" data-i18n="nav.interests"></a></li>
+            <li><a href="projects.html" data-nav="projects" data-i18n="nav.projects"></a></li>
+            <li><a href="plans.html" data-nav="plans" data-i18n="nav.plans"></a></li>
+            <li><a href="contact.html" data-nav="contact" data-i18n="nav.contact"></a></li>
+          </ul>
+        </nav>
+        <div class="lang-switch" role="group" data-i18n-attr="aria-label:common.langGroup">
+          <button type="button" data-lang="kk" lang="kk" aria-pressed="false" title="Қазақша">ҚАЗ</button>
+          <button type="button" data-lang="ru" lang="ru" aria-pressed="false" title="Русский">РУС</button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">ENG</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <noscript><p class="noscript">Включите JavaScript · JavaScript-ті қосыңыз · Please enable JavaScript.</p></noscript>
+
+  <main id="main" tabindex="-1">
+    <section class="page-head">
+      <div class="container">
+        <h1 class="reveal" data-i18n="interests.title"></h1>
+        <p class="lead reveal" data-i18n="interests.intro"></p>
+      </div>
+    </section>
+    <section class="ski-scene" id="ski-scene" aria-labelledby="ski-title">
+      <div class="ski-sticky">
+        <div class="container ski-text">
+          <h2 id="ski-title" data-i18n="interests.skiTitle"></h2>
+          <p data-i18n="interests.skiText1"></p>
+          <p data-i18n="interests.skiText2"></p>
+          <p class="ski-hint" aria-hidden="true" data-i18n="interests.skiScroll"></p>
+        </div>
+        <svg class="ski-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" role="img" aria-labelledby="ski-svg-title">
+          <title id="ski-svg-title">Skier descending a snowy slope (illustration)</title>
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky-top"/><stop offset="1" class="sky-bottom"/></linearGradient>
+          </defs>
+          <rect width="1200" height="700" fill="url(#sky)"/>
+          <circle cx="980" cy="110" r="46" class="sun"/>
+          <path class="mtn-far" d="M0 330 L160 200 L290 280 L450 140 L610 300 L780 170 L960 290 L1100 190 L1200 250 L1200 700 L0 700Z"/>
+          <path class="mtn-snow" d="M450 140 L500 180 L478 190 L452 175 L428 195 L405 178Z M780 170 L828 205 L806 213 L782 200 L760 216 L738 203Z"/>
+          <path class="slope" d="M0 260 C300 300 600 380 1200 470 L1200 700 L0 700Z"/>
+          <g class="trees" aria-hidden="true">
+            <path d="M1050 520 l22 -60 l22 60z M1090 540 l18 -50 l18 50z M120 330 l18 -48 l18 48z M80 340 l14 -40 l14 40z M640 610 l20 -54 l20 54z"/>
+          </g>
+          <path id="ski-path" fill="none" stroke="none" d="M60 300 C 220 300, 260 360, 380 380 S 560 360, 640 420 S 760 500, 880 500 S 1040 520, 1160 600"/>
+          <path id="ski-trail" class="ski-trail" fill="none" d="M60 300 C 220 300, 260 360, 380 380 S 560 360, 640 420 S 760 500, 880 500 S 1040 520, 1160 600"/>
+          <g id="skier" transform="translate(60 300)">
+            <g transform="translate(0 -4) scale(1.7)">
+              <g id="spray" class="spray"><circle cx="-26" cy="-2" r="4"/><circle cx="-34" cy="-8" r="3"/><circle cx="-40" cy="-1" r="2.5"/><circle cx="-30" cy="-14" r="2"/></g>
+              <line class="ski" x1="-26" y1="0" x2="30" y2="0"/>
+              <line class="pole" x1="6" y1="-34" x2="-14" y2="-2"/>
+              <path class="leg" d="M-4 -2 L2 -18 L-6 -30"/>
+              <path class="leg" d="M8 -2 L10 -18 L-2 -30"/>
+              <path class="jacket" d="M-10 -30 Q-8 -50 4 -52 Q14 -46 10 -30 Z"/>
+              <path class="arm" d="M4 -46 L14 -36 L8 -32"/>
+              <circle class="head" cx="8" cy="-60" r="7"/>
+              <path class="goggles" d="M9 -62 h8 v4 h-8z"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container two-col">
+        <article class="card reveal">
+          <h2 data-i18n="interests.achTitle"></h2>
+          <p data-i18n="interests.achText"></p>
+        </article>
+        <article class="card reveal" style="--d:1">
+          <h2 data-i18n="interests.extraTitle"></h2>
+          <p data-i18n="interests.extraText"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span data-year>2026</span> <span data-i18n="profile.name"></span>. <span data-i18n="common.footerNote"></span></p>
+      <p><a href="contact.html#privacy" data-i18n="common.footerPrivacy"></a> · <a href="#top" class="to-top" data-i18n="common.toTop"></a></p>
+    </div>
+  </footer>
+</body>
+</html>

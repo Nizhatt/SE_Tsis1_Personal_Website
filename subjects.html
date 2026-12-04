@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal website — KBTU student</title>
+  <meta name="description" content="">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js" defer></script>
+  <script src="js/subjects.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top" data-page="subjects">
+  <a class="skip-link" href="#main" data-i18n="common.skip">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="img/favicon.svg" alt="" width="32" height="32">
+        <span data-i18n="profile.name"></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="visually-hidden" data-i18n="common.menu">Menu</span>
+      </button>
+      <div class="menu" id="site-menu">
+        <nav data-i18n-attr="aria-label:common.menu">
+          <ul class="nav-list">
+            <li><a href="index.html" data-nav="home" data-i18n="nav.home"></a></li>
+            <li><a href="education.html" data-nav="education" data-i18n="nav.education"></a></li>
+            <li><a href="subjects.html" data-nav="subjects" data-i18n="nav.subjects"></a></li>
+            <li><a href="interests.html" data-nav="interests" data-i18n="nav.interests"></a></li>
+            <li><a href="projects.html" data-nav="projects" data-i18n="nav.projects"></a></li>
+            <li><a href="plans.html" data-nav="plans" data-i18n="nav.plans"></a></li>
+            <li><a href="contact.html" data-nav="contact" data-i18n="nav.contact"></a></li>
+          </ul>
+        </nav>
+        <div class="lang-switch" role="group" data-i18n-attr="aria-label:common.langGroup">
+          <button type="button" data-lang="kk" lang="kk" aria-pressed="false" title="Қазақша">ҚАЗ</button>
+          <button type="button" data-lang="ru" lang="ru" aria-pressed="false" title="Русский">РУС</button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">ENG</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <noscript><p class="noscript">Включите JavaScript · JavaScript-ті қосыңыз · Please enable JavaScript.</p></noscript>
+
+  <main id="main" tabindex="-1">
+    <section class="page-head">
+      <div class="container">
+        <h1 class="reveal" data-i18n="subjects.title"></h1>
+        <p class="lead reveal" data-i18n="subjects.intro"></p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="filter reveal" role="group" data-i18n-attr="aria-label:subjects.filterLabel">
+          <button type="button" data-filter="all" aria-pressed="true" data-i18n="subjects.all"></button>
+          <button type="button" data-filter="prog" aria-pressed="false" data-i18n="subjects.area_prog"></button>
+          <button type="button" data-filter="math" aria-pressed="false" data-i18n="subjects.area_math"></button>
+          <button type="button" data-filter="sys" aria-pressed="false" data-i18n="subjects.area_sys"></button>
+          <button type="button" data-filter="is" aria-pressed="false" data-i18n="subjects.area_is"></button>
+          <button type="button" data-filter="hum" aria-pressed="false" data-i18n="subjects.area_hum"></button>
+        </div>
+        <p id="subjects-count" class="count" role="status" aria-live="polite"></p>
+        <div id="subjects-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span data-year>2026</span> <span data-i18n="profile.name"></span>. <span data-i18n="common.footerNote"></span></p>
+      <p><a href="contact.html#privacy" data-i18n="common.footerPrivacy"></a> · <a href="#top" class="to-top" data-i18n="common.toTop"></a></p>
+    </div>
+  </footer>
+</body>
+</html>
