@@ -271,15 +271,21 @@ main:focus { outline: none; }
 }
 .filter button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .count { color: var(--ink-soft); font-size: .9rem; }
-.term { margin-top: 2.5rem; }
-.term-title { font-size: 1.15rem; color: var(--brand); border-bottom: 1px solid var(--line); padding-bottom: .5rem; }
-.subject-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-.subject-card {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.2rem;
-  animation: pop .45s var(--ease) both;
+/* subjects: card base (also the reduced-motion grid); the 3D carousel is in section 13 */
+.sf-track { list-style: none; padding: 0; margin: 0; }
+.subject-card { list-style: none; }
+.subject-flow .subject-card { border-top: 0; }
+.subject-flow .area-prog { --area: #6f9bff; } .subject-flow .area-math { --area: #b89bff; } .subject-flow .area-sys { --area: #5fe0cf; } .subject-flow .area-is { --area: #ffc46b; } .subject-flow .area-hum { --area: #ff8fc0; }
+.subject-flow .sf-icon { color: var(--area, var(--brand)); }
+.sf-card {
+  height: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.3rem 1.35rem 1.2rem;
+  display: flex; flex-direction: column; gap: .45rem;
 }
-.subject-card h3 { margin: .5rem 0 .4rem; }
-.subject-card p { margin: 0; font-size: .95rem; color: var(--ink-soft); }
+.sf-card h3 { margin: 0; font-size: 1.2rem; line-height: 1.25; }
+.sf-desc { margin: 0; font-size: .95rem; color: var(--ink-soft); flex: 1; }
+.sf-kicker { margin: 0; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); }
+.sf-tags { margin: .3rem 0 0; }
+.sf-icon { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; color: var(--brand); background: rgba(143, 208, 255, .1); border: 1px solid rgba(143, 208, 255, .22); }
 .tag, .badge-progress {
   display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
   padding: .2rem .55rem; border-radius: 999px; margin-right: .35rem;
@@ -789,3 +795,83 @@ body:not([data-page="home"]) .fx-flake { filter: drop-shadow(0 0 1.5px rgba(20, 
 
 /* falling snow drawn above the content (Interests: snow over the video) */
 .night-snow.is-front { z-index: 3; }
+
+/* ───────────── 13. subjects carousel (home, #subject-flow) ───────────── */
+.subject-flow { position: relative; }
+.subject-flow.is-flow { height: calc(var(--n, 26) * 26vh + 100vh); }
+.subject-flow .sf-sticky { padding: 1rem 0 2rem; }
+.subject-flow.is-flow .sf-sticky {
+  position: sticky; top: 64px; height: calc(100vh - 64px); padding: 1rem 0; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.sf-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; }
+.sf-top .filter { margin: 0; }
+.sf-top .count { margin: 0; }
+.subject-flow.is-flow .sf-stage { position: relative; flex: 1; min-height: 0; perspective: 1300px; outline: none; }
+.subject-flow.is-flow .sf-stage:focus-visible { box-shadow: inset 0 0 0 2px var(--brand); border-radius: 18px; }
+.subject-flow.is-flow .sf-track { position: absolute; inset: 0; transform-style: preserve-3d; }
+.subject-flow.is-flow .subject-card {
+  position: absolute; left: 50%; top: 50%; width: min(360px, 74vw); height: min(330px, calc(100% - 1.5rem));
+  transform-style: preserve-3d; will-change: transform; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.subject-flow.is-flow .subject-card.is-active { cursor: default; }
+.subject-flow.is-flow .sf-card {
+  /* --focus: 1 in the centre … 0 one place away; --dim: distance from the centre (0 … 2.5) */
+  filter: brightness(calc(1 - var(--dim, 0) * .3)) blur(calc(min(var(--dim, 0), 1.5) * 1.6px)) saturate(calc(1 - var(--dim, 0) * .2));
+  background: linear-gradient(160deg, rgba(30, 58, 100, .92), rgba(10, 22, 44, .94));
+  border-color: rgba(143, 208, 255, calc(.16 + var(--focus, 0) * .6));
+  box-shadow:
+    0 30px 60px -30px rgba(0, 0, 0, .9),
+    0 0 calc(var(--focus, 0) * 34px) calc(var(--focus, 0) * 2px) rgba(80, 180, 255, calc(var(--focus, 0) * .55)),
+    inset 0 0 calc(var(--focus, 0) * 22px) rgba(120, 200, 255, calc(var(--focus, 0) * .18));
+  overflow: hidden; position: relative;
+}
+.subject-flow.is-flow .sf-card::before { /* a cold light sweeping over the active card */
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--focus, 0);
+  background: radial-gradient(90% 60% at 50% -10%, rgba(158, 231, 255, .22), transparent 70%);
+}
+.subject-flow.is-flow .subject-card.is-jump .sf-card { animation: sf-jump .7s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes sf-jump {
+  0% { transform: translateY(0) scale(.97); }
+  35% { transform: translateY(-16px) scale(1.02); }
+  65% { transform: translateY(3px) scale(.995); }
+  100% { transform: translateY(0) scale(1); }
+}
+.subject-flow.is-flow .sf-card h3 { font-size: 1.3rem; }
+.sf-controls { display: none; }
+.subject-flow.is-flow .sf-controls { display: flex; align-items: center; justify-content: center; gap: 1.2rem; padding-top: .3rem; }
+.sf-btn {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  color: var(--ink); background: rgba(255, 255, 255, .06); border: 1px solid var(--line);
+  transition: background .2s, border-color .2s;
+}
+.sf-btn:hover { background: rgba(143, 208, 255, .16); border-color: rgba(143, 208, 255, .45); }
+.sf-pos { margin: 0; min-width: 11rem; text-align: center; font-variant-numeric: tabular-nums; color: var(--ink-soft); font-size: .85rem; }
+.sf-now { font-size: 1.6rem; font-weight: 200; color: var(--ink); margin-right: .3rem; }
+.sf-term { display: block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); }
+/* reduced motion: a plain grid */
+.subject-flow.is-static .sf-track, .subject-flow:not(.is-flow) .sf-track {
+  display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); padding: 1rem 0;
+  width: min(1120px, 100% - 2.5rem); margin: 0 auto;
+}
+@media (max-width: 520px) {
+  .subject-flow.is-flow { height: calc(var(--n, 26) * 22vh + 100vh); }
+  .subject-flow.is-flow .subject-card { height: min(330px, calc(100% - 1rem)); }
+  .subject-flow.is-flow .sf-card { padding: 1.1rem 1.1rem 1rem; }
+  .sf-top .filter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; padding-bottom: .2rem; }
+  .sf-top .filter button { flex: none; }
+}
+@media (max-height: 520px) {
+  .sf-top .count { display: none; }
+  .subject-flow.is-flow .sf-card .sf-desc { font-size: .85rem; }
+  .subject-flow.is-flow .sf-card .sf-icon, .subject-flow.is-flow .sf-card .sf-tags { display: none; }
+  .subject-flow.is-flow .sf-sticky { padding: .5rem 0; }
+  .subject-flow.is-flow .sf-card { padding: .8rem 1rem; gap: .3rem; }
+  .subject-flow.is-flow .sf-card h3 { font-size: 1.05rem; }
+  .subject-flow.is-flow .subject-card { width: min(420px, 60vw); }
+  .sf-top .filter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+  .sf-top .filter button { flex: none; }
+  .sf-btn { width: 36px; height: 36px; }
+  .sf-now { font-size: 1.2rem; }
+}

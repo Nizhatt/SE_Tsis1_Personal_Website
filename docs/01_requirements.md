@@ -34,7 +34,7 @@ Course: Software Engineering — TSIS #01 · Deadline: 06 Dec 2026 23:59
 | FR-02 | Every page shall provide a language switcher for Kazakh, Russian and English that changes all visible text, the page title, meta description and `<html lang>` without leaving the current page. | Must |
 | FR-03 | The selected language shall be kept when the visitor moves to another page and when the page is reloaded or shared (URL `?lang=` + localStorage). | Must |
 | FR-04 | The Education section of the home page shall describe KBTU, the School of IT and Engineering, the Information Systems programme, and the previous school (name, city) with school achievements. | Must |
-| FR-05 | The Subjects section of the home page shall list completed and current subjects grouped by semester, each with an accurate one-sentence description, and shall allow filtering by area. Grades shall not be shown. | Must |
+| FR-05 | The Subjects section of the home page shall list completed and current subjects in semester order (each card names its semester), each with an accurate one-sentence description, shown as a scroll-driven 3D carousel (keyboard, buttons and swipe also work; a plain grid with reduced motion), and shall allow filtering by area. Grades shall not be shown. | Must |
 | FR-06 | The Interests page shall present the hobby (alpine skiing) as a scroll-driven ski video (scrolling moves the video forwards/backwards, no sound); captions about the history of skiing and the author's own start in skiing shall appear one after another during the descent. (Achievements and extracurricular blocks were removed by the author's decision on 04 Dec 2026, see §1.6.) | Must |
 | FR-07 | The Projects page shall present at least one project with evidence (screenshots) and a list of skills from courses. | Must |
 | FR-08 | The Plans section of the home page shall show the career plan (internship → junior → middle → senior → team lead) as a step sequence. | Must |
@@ -72,7 +72,7 @@ Course: Software Engineering — TSIS #01 · Deadline: 06 Dec 2026 23:59
 - **AC-06** Given a 360 px wide screen, when I open any page, then there is no horizontal scrolling and the menu opens from a button. *(NFR-01, FR-12)*
 
 **US-04 — Visitor checks studies.** As a visitor, I want to see which subjects were studied and what they cover so that I understand the student's knowledge.
-- **AC-07** Given I open Subjects, when it loads, then I see 26 subjects grouped by semester with descriptions, current ones marked "In progress", and no grades. *(FR-05, NFR-04)*
+- **AC-07** Given I open Subjects, when it loads, then I see 26 subjects in semester order with descriptions, current ones marked "In progress", and no grades. *(FR-05, NFR-04)*
 - **AC-08** Given I click the "Mathematics" filter, when the list updates, then only mathematics subjects are shown and the counter changes. *(FR-05)*
 
 **US-05 — Recruiter wants to contact.** As a recruiter, I want to contact the student without exposing their private data so that I can offer an internship.

@@ -90,7 +90,19 @@ Model: _fill in from the app's model selector_ · Dates: 04 Dec 2026 – … · 
 - **Copyright:** the clips come from other people's YouTube videos; one shows the credit "Snow by Flux". Source links requested from the author (C-23 placeholder).
 - **Verification:** screenshots at 1366 px and 390 px (video time 0 → 4.1 → 8.2 → 13.0 s with scroll); T-16 now checks that the video time follows the scroll and that the video is muted; `npm test` 17/17.
 
-### E-14 · Review (agentic code review) → see `07_agentic_review.md`
+### E-14 · Change — cinematic Interests page, better video, night theme on every page (author feedback)
+- **Prompt (verbatim, voice message):** «…а ты не можешь улучшить качество видео? … Мне не нравится результат. Все появляется в одном месте. Нету снежинок. … гирлянда есть … когда с увлечений на главную … нету гирлянды. Видео плохого качества … мало текста…» and later a reference screen recording of another site («вот именно вот так я хочу свой сайт видеть, особенно вкладку увлечений»).
+- **Output used:** video re-encoded from the source at 1024 px (VP9 crf 24 / H.264 crf 19, about 7 MB) and 768 px for phones; 8 longer captions placed left, right and centre with different entrance motions, a split title, fog between chapters and a progress ring; snow in front of the video; the night theme (and its header line) on all pages.
+- **Originality:** the reference was used only for the general idea (pinned video, captions appearing over it); layout, typography, texts and code are our own.
+- **Verification:** screenshots at 1440, 390 and 844×390 px; `npm test` 17/17.
+
+### E-15 · Change — subjects as a 3D carousel (author's sketch)
+- **Prompt:** two screenshots from the author describing a "Cover Flow / 3D carousel": subjects in a row, scrolling moves them across the centre, the centre card jumps a little, grows, gets a blue glow and becomes sharp, neighbours stay small and dim.
+- **Output used:** `js/subject-flow.js` + CSS section 13: a pinned section; scroll progress → position along the row with a short dwell at each card; centre card scaled, sharp, blue edge glow and a spring "jump"; neighbours turned away (rotateY), blurred and darkened. Arrow buttons, ←/→/Home/End on the focused carousel, click on a side card, touch swipe; the filter still works (the section gets shorter). Icons per area drawn as simple SVG lines. Reduced motion: ordinary grid.
+- **Accessibility:** far cards fade through brightness and opacity but stay in the accessibility tree, so screen readers read the whole list.
+- **Verification:** screenshots at 1440, 390 and 844×390 px and with reduced motion; keyboard check; `npm test` 17/17 (T-13 still finds 26 subjects).
+
+### E-16 · Review (agentic code review) → see `07_agentic_review.md`
 
 ---
 

@@ -62,7 +62,7 @@ Interests: pinned full-screen scene (560 vh scroll, 480 vh on phones) — "Mount
 ├────────────────────────┤
 │ footer                 │
 └────────────────────────┘
-Subjects: filter chips wrap; cards 1 per row.  Projects: screenshots swipe horizontally.
+Subjects: 3D carousel, one card in the centre (74 vw wide), swipe left/right; filter chips scroll sideways.  Projects: screenshots swipe horizontally.
 ```
 
 ## 3.3 Architecture

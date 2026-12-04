@@ -11,6 +11,7 @@
   <script src="js/i18n.js" defer></script>
   <script src="js/subjects.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/subject-flow.js" defer></script>
   <script src="js/effects.js" defer></script>
 </head>
 <body id="top" class="night" data-page="home">
@@ -160,18 +161,27 @@
         <p class="lead reveal" data-i18n="subjects.intro"></p>
       </div>
     </section>
-    <section class="section">
-      <div class="container">
-        <div class="filter reveal" role="group" data-i18n-attr="aria-label:subjects.filterLabel">
-          <button type="button" data-filter="all" aria-pressed="true" data-i18n="subjects.all"></button>
-          <button type="button" data-filter="prog" aria-pressed="false" data-i18n="subjects.area_prog"></button>
-          <button type="button" data-filter="math" aria-pressed="false" data-i18n="subjects.area_math"></button>
-          <button type="button" data-filter="sys" aria-pressed="false" data-i18n="subjects.area_sys"></button>
-          <button type="button" data-filter="is" aria-pressed="false" data-i18n="subjects.area_is"></button>
-          <button type="button" data-filter="hum" aria-pressed="false" data-i18n="subjects.area_hum"></button>
+    <section class="subject-flow" id="subject-flow" aria-labelledby="subjects-title">
+      <div class="sf-sticky">
+        <div class="container sf-top">
+          <div class="filter" role="group" data-i18n-attr="aria-label:subjects.filterLabel">
+            <button type="button" data-filter="all" aria-pressed="true" data-i18n="subjects.all"></button>
+            <button type="button" data-filter="prog" aria-pressed="false" data-i18n="subjects.area_prog"></button>
+            <button type="button" data-filter="math" aria-pressed="false" data-i18n="subjects.area_math"></button>
+            <button type="button" data-filter="sys" aria-pressed="false" data-i18n="subjects.area_sys"></button>
+            <button type="button" data-filter="is" aria-pressed="false" data-i18n="subjects.area_is"></button>
+            <button type="button" data-filter="hum" aria-pressed="false" data-i18n="subjects.area_hum"></button>
+          </div>
+          <p id="subjects-count" class="count" role="status" aria-live="polite"></p>
         </div>
-        <p id="subjects-count" class="count" role="status" aria-live="polite"></p>
-        <div id="subjects-list"></div>
+        <div class="sf-stage" tabindex="0" role="region" aria-roledescription="carousel" data-i18n-attr="aria-label:subjects.carouselLabel">
+          <ul id="subjects-list" class="sf-track"></ul>
+        </div>
+        <div class="sf-controls">
+          <button type="button" class="sf-btn sf-prev" data-i18n-attr="aria-label:subjects.prev"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <p class="sf-pos" aria-hidden="true"><span class="sf-now">01</span><span class="sf-of">/ 26</span><span class="sf-term"></span></p>
+          <button type="button" class="sf-btn sf-next" data-i18n-attr="aria-label:subjects.next"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
       </div>
     </section>
 

@@ -136,6 +136,15 @@
 
   var subjectFilter = "all";
 
+  /* one small line icon per area (drawn here, no external icon set) */
+  var AREA_ICON = {
+    prog: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/>',
+    math: '<path d="M18 5H6l6 7-6 7h12"/>',
+    sys: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+    is: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+    hum: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>'
+  };
+
   function renderSubjects() {
     var root = document.getElementById("subjects-list");
     if (!root || !window.SUBJECTS) return;
@@ -143,45 +152,49 @@
     var terms = ["f24", "s25", "f25", "s26", "f26"];
     var shown = 0;
     terms.forEach(function (term) {
-      var items = window.SUBJECTS.filter(function (s) {
-        return s.term === term && (subjectFilter === "all" || s.area === subjectFilter);
-      });
-      if (!items.length) return;
-      var section = document.createElement("section");
-      section.className = "term reveal is-visible";
-      var h = document.createElement("h2");
-      h.className = "term-title";
-      h.textContent = t("subjects.term_" + term);
-      section.appendChild(h);
-      var ul = document.createElement("ul");
-      ul.className = "subject-grid";
-      items.forEach(function (s) {
+      window.SUBJECTS.forEach(function (s) {
+        if (s.term !== term || (subjectFilter !== "all" && s.area !== subjectFilter)) return;
         var li = document.createElement("li");
-        li.className = "subject-card area-" + s.area;
-        var title = document.createElement("h3");
-        title.textContent = s.name[currentLang];
-        var p = document.createElement("p");
-        p.textContent = s.desc[currentLang];
+        li.className = "subject-card area-" + s.area + (s.status === "progress" ? " is-progress" : "");
+        var inner = document.createElement("div");
+        inner.className = "sf-card";
+        var icon = document.createElement("span");
+        icon.className = "sf-icon";
+        icon.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + AREA_ICON[s.area] + "</svg>";
+        var kicker = document.createElement("p");
+        kicker.className = "sf-kicker";
+        kicker.textContent = t("subjects.term_" + term);
+        var tags = document.createElement("p");
+        tags.className = "sf-tags";
         var tag = document.createElement("span");
         tag.className = "tag";
         tag.textContent = t("subjects.area_" + s.area);
-        li.appendChild(tag);
+        tags.appendChild(tag);
         if (s.status === "progress") {
           var badge = document.createElement("span");
           badge.className = "badge-progress";
           badge.textContent = t("common.inProgress");
-          li.appendChild(badge);
+          tags.appendChild(badge);
         }
-        li.appendChild(title);
-        li.appendChild(p);
-        ul.appendChild(li);
+        var title = document.createElement("h3");
+        title.textContent = s.name[currentLang];
+        var p = document.createElement("p");
+        p.className = "sf-desc";
+        p.textContent = s.desc[currentLang];
+        inner.appendChild(icon);
+        inner.appendChild(kicker);
+        inner.appendChild(title);
+        inner.appendChild(p);
+        inner.appendChild(tags);
+        li.appendChild(inner);
+        li.setAttribute("data-term", t("subjects.term_" + term));
+        root.appendChild(li);
         shown++;
       });
-      section.appendChild(ul);
-      root.appendChild(section);
     });
     var count = document.getElementById("subjects-count");
     if (count) count.textContent = t("subjects.count", { n: shown });
+    document.dispatchEvent(new CustomEvent("site:subjects"));
   }
 
   function initSubjectFilter() {

@@ -105,7 +105,10 @@ window.I18N = {
       term_s25: "Көктем 2025 · 1-курс",
       term_f25: "Күз 2025 · 2-курс",
       term_s26: "Көктем 2026 · 2-курс",
-      term_f26: "Күз 2026 · 3-курс"
+      term_f26: "Күз 2026 · 3-курс",
+      carouselLabel: "Пәндер каруселі",
+      prev: "Алдыңғы пән",
+      next: "Келесі пән"
     },
     interests: {
       title: "Қызығушылықтар",
@@ -306,7 +309,10 @@ window.I18N = {
       term_s25: "Весна 2025 · 1 курс",
       term_f25: "Осень 2025 · 2 курс",
       term_s26: "Весна 2026 · 2 курс",
-      term_f26: "Осень 2026 · 3 курс"
+      term_f26: "Осень 2026 · 3 курс",
+      carouselLabel: "Карусель предметов",
+      prev: "Предыдущий предмет",
+      next: "Следующий предмет"
     },
     interests: {
       title: "Увлечения",
@@ -507,7 +513,10 @@ window.I18N = {
       term_s25: "Spring 2025 · Year 1",
       term_f25: "Fall 2025 · Year 2",
       term_s26: "Spring 2026 · Year 2",
-      term_f26: "Fall 2026 · Year 3"
+      term_f26: "Fall 2026 · Year 3",
+      carouselLabel: "Subjects carousel",
+      prev: "Previous subject",
+      next: "Next subject"
     },
     interests: {
       title: "Interests",
