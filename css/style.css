@@ -912,7 +912,7 @@ body:not([data-page="home"]) .fx-flake { filter: drop-shadow(0 0 1.5px rgba(20, 
   color: #c9c3b8; background: rgba(255, 255, 255, .06); border-radius: 7px; padding: .2rem .8rem;
 }
 .kin-screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0d0c0b; }
-.kin-layer { position: absolute; inset: 0; margin: 0; opacity: 0; will-change: opacity; }
+.kin-layer { position: absolute; inset: 0; margin: 0; opacity: 0; will-change: opacity, transform; transform: scale(calc(1 + (1 - var(--vis, 1)) * .05)); }
 .kin-layer.is-1 { opacity: 1; }
 .kin-shot {
   width: 100%; height: 100%; object-fit: cover; object-position: 0 0; display: block;
@@ -1002,3 +1002,37 @@ body:not([data-page="home"]) .fx-flake { filter: drop-shadow(0 0 1.5px rgba(20, 
 .kin-scene.is-static .kin-layer { position: static; opacity: 1; }
 .kin-scene.is-static .kin-shot { height: auto; transform: none; }
 .kin-scene.is-static .kin-shine { display: none; }
+/* KiNora features: appear (rise, grow, sharpen) every time they scroll into view and leave again when
+   they scroll out (class "reveal-replay", js/main.js); uses translate/scale so the hover tilt still works */
+.js .kin-rv {
+  opacity: 0; translate: 0 46px; scale: .93; filter: blur(10px);
+  transition: opacity .9s var(--ease), translate .9s var(--ease), scale .9s var(--ease), filter .9s var(--ease), transform .35s var(--ease), box-shadow .35s, border-color .35s;
+  transition-delay: calc(var(--d, 0) * 110ms);
+}
+.js .kin-rv.is-visible { opacity: 1; translate: 0 0; scale: 1; filter: none; }
+.js .kin-feature.kin-rv.is-visible:hover { transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .js .kin-rv { opacity: 1; translate: none; scale: none; filter: none; } }
+.project-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem; }
+.project-pair .project-small { margin: 0; }
+@media (max-width: 700px) { .project-pair { grid-template-columns: 1fr; } }
+/* the game: a featured card with its icon */
+.game-card {
+  display: grid; grid-template-columns: 200px 1fr; gap: 1.8rem; align-items: center; margin-bottom: 1rem;
+  padding: 1.6rem; border-radius: 22px; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, rgba(46, 92, 70, .35), rgba(255, 255, 255, .03) 55%), rgba(10, 16, 28, .6);
+  border: 1px solid rgba(120, 220, 170, .22);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+.game-card::after { /* a slow red alarm light in the corner */
+  content: ""; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 60, 50, .35), transparent); animation: game-alarm 3.2s ease-in-out infinite;
+}
+@keyframes game-alarm { 50% { opacity: .25; } }
+.game-art img { width: 100%; height: auto; display: block; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .6)); transition: transform .6s var(--ease); }
+.game-card:hover .game-art img { transform: rotate(-8deg) scale(1.05); }
+.game-copy h3 { margin: 0 0 .5rem; font-size: 1.35rem; }
+.game-copy p { color: var(--ink-soft); margin: 0 0 .9rem; }
+.game-chips { list-style: none; padding: 0; margin: 0 0 .9rem; display: flex; flex-wrap: wrap; gap: .45rem; }
+.game-chips li { font-size: .82rem; padding: .3rem .75rem; border-radius: 999px; color: #d8f5e6; background: rgba(120, 220, 170, .1); border: 1px solid rgba(120, 220, 170, .28); }
+@media (max-width: 640px) { .game-card { grid-template-columns: 1fr; text-align: left; } .game-art { width: 120px; } }
+@media (prefers-reduced-motion: reduce) { .game-card::after { animation: none; } }

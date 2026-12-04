@@ -121,7 +121,13 @@ Model: _fill in from the app's model selector_ · Dates: 04 Dec 2026 – … · 
 - **Content check:** numbers and features only restate facts already in the project text or visible in the app's interface; no invented usage statistics.
 - **Verification:** screenshots at 1440×900 and 390×844; wheel tests in Playwright (continuous trackpad-like stream, overshoot at the first card, new gesture at the edge); `npm test` 17/17.
 
-### E-19 · Review (agentic code review) → see `07_agentic_review.md`
+### E-19 · Change — smoother KiNora, replaying animations, two more projects (author feedback)
+- **Prompt (verbatim, voice messages):** «…карточки или скриншоты … не плавно перелистываются, а очень так резко… снизу, что умеет Кинора, вот оно один раз появилось так красиво, и все… я хочу, чтобы было так всегда… ад-блокер для Киноры, отдельно создавался… игра "Предатель в бункере"…» and «…он не в разработке, он, по идее, уже играбельный… открой, посмотри сам папку и дай свой фидбэк.»
+- **Output used:** wider cross-fades, softer scroll easing and a window that glides to its side; the KiNora features, numbers and the cards below now animate in and out every time they enter or leave the screen (class `reveal-replay`), the numbers count up again. A featured card for the game (description from its project folder: Godot 4, 3–8 players, roles, sabotage, voting, five nights, version 0.9) and a short card for the ad blocker.
+- **Fact check:** game facts read from `project.godot`, the run instructions and the scripts in the author's folder (read-only access); the ad-blocker card says only what the author said.
+- **Verification:** screenshots at 1440×900 and 390×844; `npm test` 17/17.
+
+### E-20 · Review (agentic code review) → see `07_agentic_review.md`
 
 ---
 

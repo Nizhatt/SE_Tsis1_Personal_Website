@@ -301,16 +301,19 @@
   /* ───────────── 4. scroll animations ───────────── */
 
   function initReveal() {
-    var els = document.querySelectorAll(".reveal");
+    var els = document.querySelectorAll(".reveal, .reveal-replay");
     if (reduceMotion || !("IntersectionObserver" in window)) {
       els.forEach(function (el) { el.classList.add("is-visible"); });
       return;
     }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
+        var replay = entry.target.classList.contains("reveal-replay");   // animates every time, both ways
         if (entry.isIntersecting) {
           entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
+          if (!replay) io.unobserve(entry.target);
+        } else if (replay) {
+          entry.target.classList.remove("is-visible");
         }
       });
     }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });

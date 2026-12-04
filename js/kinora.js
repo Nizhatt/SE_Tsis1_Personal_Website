@@ -35,7 +35,7 @@
       c.dir = c.el.classList.contains("pos-left") ? 1 : c.el.classList.contains("pos-right") ? -1 : 0;
     });
     var portrait = window.matchMedia("(max-aspect-ratio: 4/5)");
-    var F = 0.035;                                           // half-width of a cross-fade
+    var F = 0.06;                                            // half-width of a cross-fade (wide = soft)
 
     function target() {
       var rect = scene.getBoundingClientRect();
@@ -56,12 +56,13 @@
         l.style.opacity = vis.toFixed(3);
         l.style.visibility = vis > 0.001 ? "visible" : "hidden";
         l.style.setProperty("--k", t.toFixed(4));
+        l.style.setProperty("--vis", vis.toFixed(3));
         if (ambs[i]) ambs[i].style.opacity = vis.toFixed(3);
       });
       if (fog) {
         var f = 0;
         cuts.forEach(function (m) { f = Math.max(f, 1 - Math.abs(p - m) / 0.05); });
-        fog.style.setProperty("--fog", (0.75 * smooth(f)).toFixed(3));
+        fog.style.setProperty("--fog", (0.5 * smooth(f)).toFixed(3));
         fog.style.setProperty("--drift", (p * 60).toFixed(2));
       }
       var dim = 0;
@@ -73,7 +74,8 @@
       if (win) {
         var side = 0;
         caps.forEach(function (c) { side += c.dir * parseFloat(c.el.style.getPropertyValue("--show") || 0); });
-        side = clamp(side, -1, 1);
+        sideT = clamp(side, -1, 1);
+        side = sideV;
         var intro = smooth(seg(p, 0, 0.1));                  // the window rises from lying tilted back to upright
         var narrow = portrait.matches;
         var wx = narrow ? 0 : side * 18;                     // vw
@@ -93,13 +95,14 @@
       }
     }
 
-    var pt = target(), pv = pt, running = false, last = 0;
+    var pt = target(), pv = pt, running = false, last = 0, sideT = 0, sideV = 0;
     function frame(now) {
       var dt = last ? clamp((now - last) / 16.67, 0.5, 8) : 1; last = now;
       var diff = pt - pv;
-      pv = Math.abs(diff) < 0.0003 ? pt : pv + diff * (1 - Math.pow(1 - 0.14, dt));
+      pv = Math.abs(diff) < 0.0002 ? pt : pv + diff * (1 - Math.pow(1 - 0.08, dt));
+      sideV += (sideT - sideV) * (1 - Math.pow(1 - 0.05, dt));   // the window glides to its side
       render(pv);
-      if (pv !== pt) requestAnimationFrame(frame);
+      if (pv !== pt || Math.abs(sideT - sideV) > 0.002) requestAnimationFrame(frame);
       else { running = false; last = 0; }
     }
     function kick() {
@@ -111,22 +114,25 @@
     render(pv);
   }
 
-  /* numbers under the scene count up once when they come into view */
+  /* numbers under the scene count up every time they come into view (and reset when they leave) */
   function initCount() {
     var nums = [].slice.call(document.querySelectorAll(".kin-num[data-count]"));
     if (!nums.length || reduceMotion || !("IntersectionObserver" in window)) return;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        var el = e.target, to = parseInt(el.getAttribute("data-count"), 10), t0 = performance.now();
+        var el = e.target, to = parseInt(el.getAttribute("data-count"), 10);
+        el.__run = (el.__run || 0) + 1;
+        var run = el.__run;
+        if (!e.isIntersecting) { el.textContent = "0"; return; }
+        var t0 = performance.now();
         (function step(t) {
-          var k = Math.min(1, (t - t0) / 1100);
+          if (run !== el.__run) return;                      // a newer enter/leave took over
+          var k = Math.min(1, (t - t0) / 1200);
           el.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3))));
           if (k < 1) requestAnimationFrame(step);
         })(t0);
       });
-    }, { threshold: 0.6 });
+    }, { threshold: 0.5 });
     nums.forEach(function (n) { n.textContent = "0"; io.observe(n); });
   }
   document.addEventListener("DOMContentLoaded", initCount);
