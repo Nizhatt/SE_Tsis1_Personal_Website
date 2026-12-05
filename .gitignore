@@ -3,3 +3,8 @@ node_modules/
 Thumbs.db
 *.log
 release/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+# Local AI tooling (skills, browser automation output)
+.claude/
+.playwright/

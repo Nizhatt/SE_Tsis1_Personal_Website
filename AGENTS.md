@@ -17,6 +17,9 @@ Out of scope: login/authentication, databases, server-side code, analytics, paid
 - Header/footer markup is repeated in each page on purpose (works without a build step); when you change it, change **all 8 pages**.
 - CSS: one file, use the custom properties in `:root`; mobile breakpoints at 1020 / 820 / 520 px.
 - Any new animation must respect `prefers-reduced-motion`.
+- Day/night theme: `js/theme.js` sets `html[data-theme="day"|"night"]` (default night). Any new dark-styled component needs a `[data-theme="day"]` override at the end of `css/style.css`; the video scenes and the code editor stay dark on purpose.
+- Scene skip buttons use `window.siteFastForward(target, {busy})` from `js/main.js` (eased scroll through the scene); do not replace it with an instant jump.
+- Script and style tags carry a cache tag (`?v=…`); bump it on all pages after changing CSS/JS so browsers fetch the new files.
 - No new dependencies or external CDNs without updating `docs/03_design.md` (reuse + licence table).
 - Commits: small, imperative messages (`feat: …`, `fix: …`, `docs: …`, `test: …`).
 
