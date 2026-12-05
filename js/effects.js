@@ -51,6 +51,7 @@
     var canvas = document.getElementById("night-snow");
     if (!canvas || reduceMotion) { if (canvas) canvas.remove(); return; }
     var ctx = canvas.getContext("2d");
+    var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
     var flakes = [], w = 0, h = 0;
     /* Scroll reaction is smoothed so it never jumps:
        - the scroll speed is low-pass filtered (vel follows the real speed slowly),
@@ -64,7 +65,8 @@
     readColor();
     document.addEventListener("themechange", readColor);
     function resize() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // round flakes do not need a sharp 3x canvas: 1.5x on phones halves the pixels to clear and draw each frame
+      var dpr = Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2);
       w = window.innerWidth; h = window.innerHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -251,7 +253,18 @@
     requestAnimationFrame(frame);
   }
 
+  /* the hero sky (aurora, stars, mist, sparkles) keeps animating forever; once it is scrolled
+     out of view those animations only cost frames, so they are paused until it comes back */
+  function initPauseHero() {
+    var hero = document.querySelector(".hero-night");
+    if (!hero || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (es) {
+      hero.classList.toggle("is-offscreen", !es[0].isIntersecting);
+    }).observe(hero);
+  }
+
   function init() {
+    initPauseHero();
     initStars();
     initSparkles();
     initSnow();

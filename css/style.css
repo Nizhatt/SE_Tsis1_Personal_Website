@@ -1382,3 +1382,44 @@ body.night::-webkit-scrollbar-thumb:hover { background: #3b5a86; }
 [data-theme="day"] .game-chips li { color: #14532d; background: rgba(30, 142, 90, .08); border-color: rgba(30, 142, 90, .28); }
 [data-theme="day"] .game-art img { filter: drop-shadow(0 14px 22px rgba(20, 50, 100, .35)); }
 [data-theme="day"] .kin-ficon { color: #b45309; background: rgba(180, 83, 9, .08); border-color: rgba(180, 83, 9, .25); }
+
+/* ───────────── 16. smoothness on phones and touch screens ─────────────
+   Filters and animated shadow radii are repainted on every frame; on a phone that costs
+   most of the frame budget. Touch screens get the same look through opacity overlays. */
+.subject-flow.is-flow .sf-card::after { /* darkening of the side cards (replaces the brightness filter on touch screens) */
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: #050b1a; opacity: 0;
+}
+@media (hover: none), (pointer: coarse), (max-width: 820px) {
+  .subject-flow.is-flow .sf-card {
+    filter: none;
+    box-shadow: 0 24px 40px -28px rgba(0, 0, 0, .9);
+  }
+  .subject-flow.is-flow .sf-card::after { opacity: calc(min(var(--dim, 0), 2) * .28); }
+  .subject-flow.is-flow .subject-card.is-active .sf-card { box-shadow: 0 24px 40px -28px rgba(0, 0, 0, .9), 0 0 26px rgba(80, 180, 255, .4); }
+  [data-theme="day"] .subject-flow.is-flow .sf-card { box-shadow: 0 20px 34px -26px rgba(20, 50, 100, .45); }
+  [data-theme="day"] .subject-flow.is-flow .sf-card::after { background: #eef5fc; }
+  .subject-flow.is-flow .sf-track { -webkit-mask-image: none; mask-image: none; }
+}
+/* captions move and fade every frame: keep them on their own layer so the big text shadow is not repainted */
+.ski-cap { will-change: transform, opacity; }
+.hero-night.is-offscreen *, .hero-night.is-offscreen *::before, .hero-night.is-offscreen *::after { animation-play-state: paused !important; }
+@media (hover: none), (pointer: coarse) {
+  /* phones: lighter blur on the moving aurora and mist (same look at this size, far less GPU work) */
+  .aurora-band { filter: blur(5px); }
+  .mist { filter: blur(6px); }
+}
+@media (hover: none), (pointer: coarse) {
+  /* the name entrance without the per-letter blur: animating a blur filter on gradient text repaints
+     every letter on every frame, which stalls phones for seconds while the page loads */
+  .nf-letter { animation-name: letter-in-lite; }
+  @keyframes letter-in-lite {
+    from { opacity: 0; transform: translateY(.45em) rotate(6deg); }
+    to   { opacity: 1; transform: none; }
+  }
+}
+@media (hover: none), (pointer: coarse), (max-width: 820px) {
+  /* without the blur the cards behind would show through the glass: make the cards solid */
+  .subject-flow.is-flow .sf-card { background: linear-gradient(160deg, #1e3a64, #0a162c); }
+  [data-theme="day"] .subject-flow.is-flow .sf-card { background: linear-gradient(160deg, #ffffff, #e8f2fd); }
+}

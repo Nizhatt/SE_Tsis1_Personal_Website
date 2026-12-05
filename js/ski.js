@@ -48,7 +48,9 @@
        The whole file is downloaded once and played from memory (blob URL): seeking is then instant
        and also works on simple local servers that do not support HTTP range requests. */
     var size = Math.min(window.innerWidth, window.innerHeight * 16 / 9) <= 700 ? "768" : "1024";
-    var webm = video.canPlayType('video/webm; codecs="vp9"');
+    /* phones: H.264 (MP4) is decoded in hardware, so scrubbing by scroll stays smooth; VP9 often is not */
+    var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    var webm = !coarse && video.canPlayType('video/webm; codecs="vp9"');
     var url = "video/ski-" + size + (webm ? ".webm" : ".mp4");
     video.muted = true;
     if (window.fetch && window.URL && URL.createObjectURL) {

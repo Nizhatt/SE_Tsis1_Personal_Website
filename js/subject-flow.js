@@ -23,11 +23,16 @@
   var pt = 0, pv = 0, running = false, last = 0, active = -1;
   var now, of, term;
 
+  /* the card geometry is measured once (and again on resize), never inside the animation frame:
+     reading offsetWidth right after writing styles forces a full layout every frame (jank on phones) */
+  var geo = null;
   function layout() {
+    if (geo) return geo;
     var w = stage.clientWidth;
     var cw = cards.length ? cards[0].offsetWidth : 300;
     var step1 = Math.min(cw * 0.78, w * 0.3), stepN = Math.min(cw * 0.42, w * 0.13);
-    return { step1: step1, stepN: stepN };
+    geo = { step1: step1, stepN: stepN };
+    return geo;
   }
 
   function render(pos) {
@@ -40,10 +45,14 @@
       var scale = 1 + 0.1 * Math.max(0, 1 - a);
       var focus = Math.max(0, 1 - a);                 // 1 in the centre, 0 one place away
       var far = a > 3.2;
+      if (far && c.__far) return;                      // already hidden far away: nothing to update
+      c.__far = far;
       c.style.transform = "translate(-50%, -50%) translateX(" + x.toFixed(1) + "px) translateZ(" + z.toFixed(1) + "px) rotateY(" + rot.toFixed(2) + "deg) scale(" + scale.toFixed(3) + ")";
-      c.style.zIndex = String(100 - Math.round(a * 10));
-      c.style.setProperty("--focus", focus.toFixed(3));
-      c.style.setProperty("--dim", Math.min(a, 2.5).toFixed(3));
+      var zi = String(100 - Math.round(a * 10));
+      if (c.__zi !== zi) { c.style.zIndex = zi; c.__zi = zi; }
+      var fv = focus.toFixed(2), dv = Math.min(a, 2.5).toFixed(2);   // 2 decimals: fewer style recalcs
+      if (c.__fv !== fv) { c.style.setProperty("--focus", fv); c.__fv = fv; }
+      if (c.__dv !== dv) { c.style.setProperty("--dim", dv); c.__dv = dv; }
       /* far cards fade out through brightness (see CSS) and are then made transparent; they stay
          in the accessibility tree, so a screen reader still reads the whole list */
       c.style.opacity = far ? "0" : "1";
@@ -86,6 +95,7 @@
     cards = [].slice.call(scene.querySelectorAll(".subject-card"));
     n = cards.length;
     active = -1;
+    geo = null;
     cards.forEach(function (c, i) {
       c.addEventListener("click", function () { if (i !== active) go(i); });
     });
@@ -168,7 +178,7 @@
       mode = "";
     }, { passive: true });
 
-    window.addEventListener("resize", function () { render(pv); });
+    window.addEventListener("resize", function () { geo = null; cards.forEach(function (c) { c.__far = null; }); render(pv); });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
