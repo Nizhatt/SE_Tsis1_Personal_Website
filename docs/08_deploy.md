@@ -1,6 +1,6 @@
 # 8. Deployment and launch (InfinityFree)
 
-> Status: **not deployed yet** — the author first reviews the local version (`start-local.bat`), then deploys once.
+> Status: **deployed** to https://nizhat.wuaze.com/ on 05.12.2026.
 
 ## 8.1 Steps
 1. Create a free account at infinityfree.com (do not buy anything). Use a unique password + store it in a password manager. Never write it in this repo or in AI chats.
@@ -25,10 +25,10 @@
 ## 8.2 Launch record
 | Item | Value |
 |---|---|
-| Public URL (HTTPS) | |
+| Public URL (HTTPS) | https://nizhat.wuaze.com/ |
 | Hosting | InfinityFree free plan, free subdomain |
-| Launch date | |
-| Final commit | |
+| Launch date | 05.12.2026 |
+| Final commit | 67880ae |
 | Release tag / archive | `v1.0` / `release/tsis1-v1.0.zip` |
 | Deployed test result | |
 
