@@ -30,13 +30,12 @@
       return { el: c, from: parseFloat(c.getAttribute("data-from")), to: parseFloat(c.getAttribute("data-to")) };
     });
 
-    /* "Skip the animation": jump straight past the pinned scene (no smooth scroll through it) */
+    /* "Skip the animation": fast-forward through the pinned scene (see siteFastForward in main.js) */
     var skip = scene.querySelector(".kin-skip");
     var after = skip && document.getElementById(skip.getAttribute("href").slice(1));
     if (skip && after) skip.addEventListener("click", function (e) {
       e.preventDefault();
-      window.scrollTo({ top: after.getBoundingClientRect().top + window.pageYOffset - 70, behavior: "instant" });
-      after.focus({ preventScroll: true });
+      window.siteFastForward(after, { busy: function () { return !!video.src && video.seeking; } });
     });
 
     if (reduceMotion) {

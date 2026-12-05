@@ -256,7 +256,7 @@ main:focus { outline: none; }
 .skill-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
 .skill-list li {
   padding: .8rem 1rem; background: var(--surface); border: 1px solid var(--line);
-  border-left: 4px solid var(--accent); border-radius: 12px;
+  border-radius: 12px;
 }
 .pill-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 .pill-list li { padding: .5rem 1rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-weight: 600; }
@@ -1212,3 +1212,173 @@ body:not([data-page="home"]) .fx-flake { filter: drop-shadow(0 0 1.5px rgba(20, 
 .proj-jump a { padding: .4rem .9rem; border-radius: 999px; text-decoration: none; color: var(--ink); border: 1px solid rgba(111, 155, 255, .35); background: rgba(10, 16, 28, .55); transition: background .3s, border-color .3s; }
 .proj-jump a:hover, .proj-jump a:focus-visible { background: rgba(26, 79, 214, .4); border-color: var(--brand); }
 @media (max-width: 860px) { .hub-list { grid-template-columns: 1fr; } }
+
+/* ───────────── 14. polish pass (browser surfaces, press feedback, details) ───────────── */
+/* browser surfaces in the site's palette instead of the defaults */
+body.night ::selection { background: rgba(111, 155, 255, .45); color: #fff; }
+body.night { caret-color: #8fd0ff; scrollbar-color: #2b4468 #0b1320; }
+body.night::-webkit-scrollbar { width: 10px; }
+body.night::-webkit-scrollbar-track { background: #0b1320; }
+body.night::-webkit-scrollbar-thumb { background: #2b4468; border-radius: 10px; border: 2px solid #0b1320; }
+body.night::-webkit-scrollbar-thumb:hover { background: #3b5a86; }
+
+/* press feedback: controls give way slightly under the finger or cursor */
+.btn, .sf-btn, .kin-skip, .lang-switch button, .filter button, .proj-jump a, .nav-toggle {
+  -webkit-tap-highlight-color: transparent;
+}
+.sf-btn, .lang-switch button, .filter button, .nav-toggle { transition-property: background, border-color, color, transform; transition-duration: .2s; transition-timing-function: var(--ease); }
+.btn:active, .hero-night .btn:active, .kin-skip:active { transform: translateY(0) scale(.97); transition-duration: .08s; }
+.sf-btn:active, .lang-switch button:active, .filter button:active, .proj-jump a:active, .nav-toggle:active { transform: scale(.95); transition-duration: .08s; }
+
+/* skills: a full tinted border instead of a stripe down one side */
+.skill-list li { border-color: rgba(255, 138, 99, .32); background: linear-gradient(90deg, rgba(255, 138, 99, .08), transparent 60%), var(--surface); }
+
+/* home hero: the "scroll down" label sits on the snow under the mouse icon, where it can be read */
+.hero-night .scroll-hint { flex-direction: column-reverse; gap: .2rem; bottom: .35rem; font-size: .75rem; letter-spacing: .02em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .hero-night .btn:active, .kin-skip:active, .sf-btn:active, .lang-switch button:active, .filter button:active, .proj-jump a:active, .nav-toggle:active { transform: none; }
+}
+
+/* ───────────── 15. day theme (js/theme.js sets html[data-theme="day"]) ─────────────
+   Same winter world in daylight: pale sky, sun instead of aurora, white frosted glass.
+   The cinematic video scenes (ski, KiNora) stay dark on purpose. */
+.night-snow { color: #fff; }
+
+/* toggle button in the menu */
+.theme-toggle {
+  display: inline-grid; place-items: center; width: 38px; height: 38px; padding: 0; cursor: pointer;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  transition: background .2s var(--ease), border-color .2s, color .2s, transform .2s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.theme-toggle:hover { border-color: var(--brand); color: var(--brand); }
+.theme-toggle:active { transform: scale(.92); transition-duration: .08s; }
+.theme-toggle .ti { grid-area: 1 / 1; transition: opacity .3s var(--ease), transform .45s var(--ease); }
+.theme-toggle .ti-sun { opacity: 0; transform: rotate(-90deg) scale(.5); }
+[data-theme="day"] .theme-toggle .ti-sun { opacity: 1; transform: none; }
+[data-theme="day"] .theme-toggle .ti-moon { opacity: 0; transform: rotate(90deg) scale(.5); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+@media (max-width: 820px) { .theme-toggle { align-self: flex-start; } }
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle .ti, .theme-toggle { transition: none; }
+  .theme-toggle:active { transform: none; }
+}
+
+/* tokens */
+[data-theme="day"] body.night {
+  --bg: #eef5fc;
+  --bg-alt: #e2edf8;
+  --surface: rgba(255, 255, 255, .72);
+  --ink: #0e1b2c;
+  --ink-soft: #3e5068;
+  --line: rgba(30, 70, 130, .16);
+  --brand: #1a4fd6;
+  --brand-ink: #ffffff;
+  --ice: #1a5fae;
+  --shadow: 0 14px 34px -18px rgba(20, 50, 100, .35);
+  background: radial-gradient(120% 60% at 50% 0%, #ffffff 0%, #e6f0fb 55%, #dbe8f6 100%) fixed, #eef5fc;
+  color-scheme: light;
+}
+[data-theme="day"] body.night ::selection { background: rgba(26, 79, 214, .22); color: inherit; }
+[data-theme="day"] body.night { caret-color: #1a4fd6; scrollbar-color: #a9c1df #e6f0fb; }
+[data-theme="day"] body.night::-webkit-scrollbar-track { background: #e6f0fb; }
+[data-theme="day"] body.night::-webkit-scrollbar-thumb { background: #a9c1df; border-color: #e6f0fb; }
+[data-theme="day"] .night-snow { color: #8fb0d6; }
+[data-theme="day"] .night-snow.is-front { color: #fff; }
+[data-theme="day"] .fx-flake { filter: drop-shadow(0 0 1.5px rgba(20, 60, 140, .95)) drop-shadow(0 0 4px rgba(40, 90, 180, .6)); }
+
+/* header + menu */
+[data-theme="day"] body.night .site-header { background: rgba(255, 255, 255, .7); }
+[data-theme="day"] body.night .site-header.is-scrolled { border-bottom-color: rgba(30, 70, 130, .14); }
+[data-theme="day"] body.night .lang-switch { background: rgba(255, 255, 255, .6); }
+[data-theme="day"] body.night .nav-list a[aria-current="page"] { background: rgba(26, 79, 214, .1); color: #0e1b2c; box-shadow: inset 0 0 0 1px rgba(26, 79, 214, .3); }
+[data-theme="day"] body.night .nav-list a:hover, [data-theme="day"] body.night .nav-list a:focus-visible { color: #8a4b00; background: rgba(255, 190, 80, .14); text-shadow: none; }
+[data-theme="day"] body.night .nav-toggle { background: rgba(255, 255, 255, .6); }
+[data-theme="day"] body.night .section-alt { background: linear-gradient(180deg, transparent, rgba(190, 215, 245, .35) 40%, transparent); }
+
+/* home hero: daylight sky, sun glow, mountains in daylight */
+[data-theme="day"] .hero-night { background: linear-gradient(180deg, #7fb6ec 0%, #a9d0f5 40%, #d4e8fb 75%, #eaf4fd 100%); }
+[data-theme="day"] .hero-night .stars, [data-theme="day"] .hero-night .aurora { opacity: 0; }
+[data-theme="day"] .night-sky::before {
+  content: ""; position: absolute; right: 12%; top: 8%; width: 160px; height: 160px; border-radius: 50%;
+  background: radial-gradient(circle, #fffdf3 0 30%, rgba(255, 244, 200, .7) 45%, rgba(255, 240, 190, 0) 72%);
+  filter: blur(1px);
+}
+[data-theme="day"] .hero-night .mtn-layer { filter: brightness(2.6) saturate(.75) hue-rotate(-6deg); }
+[data-theme="day"] .hero-night .layer-near { filter: brightness(2.1) saturate(.8); }
+[data-theme="day"] .hero-night .mist { opacity: .9; }
+[data-theme="day"] .hero-night .lead { text-shadow: 0 1px 10px rgba(255, 255, 255, .9); }
+[data-theme="day"] .hero-night .eyebrow { color: #0f3f86; background: rgba(255, 255, 255, .6); border-color: rgba(26, 79, 214, .25); }
+[data-theme="day"] .hero-name, [data-theme="day"] .nf-letter { background-image: linear-gradient(90deg, #1a4fd6 0%, #6b46c9 45%, #d9480f 100%); }
+[data-theme="day"] .name-fx .hero-name-fx { filter: drop-shadow(0 0 14px rgba(255, 255, 255, .7)); }
+[data-theme="day"] .hero-night .btn, [data-theme="day"] body.night .btn-glass {
+  color: #0e1b2c; background: rgba(255, 255, 255, .55); border-color: rgba(26, 79, 214, .3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 8px 24px -14px rgba(20, 50, 100, .5);
+}
+[data-theme="day"] .hero-night .btn-primary { background: linear-gradient(135deg, rgba(26, 79, 214, .9), rgba(107, 70, 201, .85)); color: #fff; border-color: transparent; }
+[data-theme="day"] .hero-night .btn:hover, [data-theme="day"] .hero-night .btn:focus-visible { border-color: #1a4fd6; box-shadow: 0 0 0 1px rgba(26, 79, 214, .35), 0 12px 28px -14px rgba(26, 79, 214, .6); }
+
+/* glass cards become white frosted glass */
+[data-theme="day"] body.night .fact, [data-theme="day"] body.night .nav-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, .6));
+  border-color: rgba(30, 70, 130, .14);
+  box-shadow: inset 0 1px 0 #fff, 0 18px 36px -24px rgba(20, 50, 100, .45);
+}
+[data-theme="day"] body.night .fact:hover, [data-theme="day"] body.night .nav-card:hover, [data-theme="day"] body.night .nav-card:focus-visible {
+  border-color: rgba(26, 79, 214, .45); box-shadow: 0 0 0 1px rgba(26, 79, 214, .15), 0 26px 44px -24px rgba(20, 50, 100, .5);
+}
+[data-theme="day"] body.night .fact::before, [data-theme="day"] body.night .nav-card::before { background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(26, 79, 214, .1), transparent 60%); }
+[data-theme="day"] body.night .fact dd, [data-theme="day"] body.night .nav-card-title { color: #0e1b2c; }
+[data-theme="day"] .skill-list li { background: linear-gradient(90deg, rgba(255, 138, 99, .12), transparent 60%), var(--surface); }
+
+/* day: home subjects carousel */
+[data-theme="day"] .subject-flow.is-flow .sf-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, .96), rgba(232, 242, 253, .95));
+  border-color: rgba(26, 79, 214, calc(.14 + var(--focus, 0) * .45));
+  box-shadow: 0 30px 50px -30px rgba(20, 50, 100, .45), 0 0 calc(var(--focus, 0) * 30px) rgba(26, 79, 214, calc(var(--focus, 0) * .22));
+}
+[data-theme="day"] .subject-flow.is-flow .sf-card::before { background: radial-gradient(90% 60% at 50% -10%, rgba(26, 79, 214, .1), transparent 70%); }
+
+/* day: vibe coding (interests) and the home "beyond study" tiles that reuse its cards.
+   The editor window itself stays dark: it is a code editor. */
+[data-theme="day"] .vibe-card {
+  background: linear-gradient(150deg, rgba(26, 79, 214, .08), rgba(255, 255, 255, .85) 60%), rgba(255, 255, 255, .7);
+  border-color: rgba(26, 79, 214, .18); box-shadow: 0 24px 44px -30px rgba(20, 50, 100, .5), inset 0 1px 0 #fff;
+}
+[data-theme="day"] .vibe-card:hover, [data-theme="day"] .vibe-card:focus-visible { border-color: rgba(26, 79, 214, .5); box-shadow: 0 30px 50px -28px rgba(20, 50, 100, .55), 0 0 0 1px rgba(26, 79, 214, .15); }
+[data-theme="day"] .vibe-card::before { background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(26, 79, 214, .1), transparent 60%); }
+[data-theme="day"] .hub-ico { color: #1a4fd6; text-shadow: none; }
+[data-theme="day"] .vibe-tag { color: #9a4a00; border-color: rgba(194, 65, 12, .35); }
+[data-theme="day"] .vibe-marquee li { background: rgba(255, 255, 255, .75); border-color: rgba(26, 79, 214, .22); }
+[data-theme="day"] .vibe-steps li { background: rgba(255, 255, 255, .7); border-color: rgba(26, 79, 214, .14); }
+[data-theme="day"] .vibe-step-n { background: rgba(26, 79, 214, .08); }
+[data-theme="day"] .vibe-steps li.is-on { background: rgba(26, 79, 214, .1); box-shadow: 0 0 20px -6px rgba(26, 79, 214, .45); }
+[data-theme="day"] .vibe-steps li.is-on .vibe-step-n { color: #fff; }
+[data-theme="day"] .vibe-steps li.is-done .vibe-step-n, [data-theme="day"] .vibe.is-static .vibe-step-n, [data-theme="day"] .vibe:not(.is-live) .vibe-step-n { color: #1b7f4b; background: rgba(27, 127, 75, .12); }
+[data-theme="day"] .vibe-title { text-shadow: none; }
+[data-theme="day"] .vibe-num { color: #1a4fd6; text-shadow: none; }
+[data-theme="day"] .vibe-bar-track { background: rgba(26, 79, 214, .1); }
+[data-theme="day"] .vibe-bar-fill { box-shadow: none; }
+[data-theme="day"] .vibe-bits span { color: rgba(26, 79, 214, .14); }
+
+/* day: dark-by-design areas (video scenes, the code editor) keep the night colours inside */
+[data-theme="day"] .ski-scene, [data-theme="day"] .vibe-panes, [data-theme="day"] .vibe-bar {
+  --ink: #eaf3ff; --ink-soft: #b4c6de; --line: rgba(190, 220, 255, .16); --brand: #8fd0ff; --brand-ink: #04111f; --surface: rgba(255, 255, 255, .06);
+  color: var(--ink);
+}
+[data-theme="day"] .kin-skip { color: #eaf3ff; }
+
+/* day: projects page */
+[data-theme="day"] .proj-jump a { background: rgba(255, 255, 255, .75); border-color: rgba(26, 79, 214, .25); }
+[data-theme="day"] .proj-jump a:hover, [data-theme="day"] .proj-jump a:focus-visible { background: rgba(26, 79, 214, .12); }
+[data-theme="day"] .game-card { background: linear-gradient(135deg, rgba(46, 92, 70, .14), rgba(255, 255, 255, .7) 55%), rgba(255, 255, 255, .7); border-color: rgba(30, 120, 80, .22); box-shadow: 0 26px 50px -30px rgba(20, 50, 100, .5), inset 0 1px 0 #fff; }
+[data-theme="day"] .noads-card { background: linear-gradient(135deg, rgba(30, 142, 90, .14), rgba(255, 255, 255, .7) 55%), rgba(255, 255, 255, .7); }
+[data-theme="day"] .kin-num { color: #b45309; text-shadow: none; }
+[data-theme="day"] .kin-stats li { border-top-color: rgba(180, 83, 9, .3); }
+[data-theme="day"] .kin-extra .kin-more-title::before { border-color: #b45309; }
+[data-theme="day"] .kin-feature { background: linear-gradient(150deg, rgba(255, 255, 255, .92), rgba(255, 248, 238, .75)); border-color: rgba(180, 83, 9, .16); box-shadow: inset 0 1px 0 #fff, 0 18px 36px -24px rgba(20, 50, 100, .45); }
+[data-theme="day"] .kin-feature:hover { border-color: rgba(180, 83, 9, .4); box-shadow: 0 26px 44px -24px rgba(20, 50, 100, .5); }
+[data-theme="day"] .game-chips li { color: #14532d; background: rgba(30, 142, 90, .08); border-color: rgba(30, 142, 90, .28); }
+[data-theme="day"] .game-art img { filter: drop-shadow(0 14px 22px rgba(20, 50, 100, .35)); }
+[data-theme="day"] .kin-ficon { color: #b45309; background: rgba(180, 83, 9, .08); border-color: rgba(180, 83, 9, .25); }

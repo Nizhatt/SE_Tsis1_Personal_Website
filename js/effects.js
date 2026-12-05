@@ -58,6 +58,11 @@
        - wind follows the speed even more slowly and fades out gently,
        - everything is scaled by the real frame time, so it looks the same at 60 and 120 Hz. */
     var prevY = window.scrollY, vel = 0, wind = 0, last = 0;
+    /* flake colour follows the theme: white at night, soft steel blue by day (white is invisible on a light sky) */
+    var flakeColor = "#fff";
+    function readColor() { flakeColor = getComputedStyle(canvas).color || "#fff"; }
+    readColor();
+    document.addEventListener("themechange", readColor);
     function resize() {
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = window.innerWidth; h = window.innerHeight;
@@ -92,13 +97,21 @@
         if (f.y < -6) { f.y = h + 4; f.x = rand(0, w); }
         if (f.x > w + 5) f.x = -5; else if (f.x < -5) f.x = w + 5;
         ctx.globalAlpha = 0.35 + f.z * 0.6;
-        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = "#fff"; ctx.fill();
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = flakeColor; ctx.fill();
       }
       ctx.globalAlpha = 1;
       requestAnimationFrame(frame);
     }
     resize();
     requestAnimationFrame(frame);
+    /* Interests/Projects: the snow falls in front of the video scene only;
+       below it the flakes go back behind the cards so they never cross the text */
+    var scene = document.querySelector(".ski-scene");
+    if (canvas.classList.contains("is-front") && scene && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        canvas.classList.toggle("is-front", es[0].isIntersecting);
+      }, { rootMargin: "0px 0px -35% 0px" }).observe(scene);
+    }
   }
 
   /* 4. Name entrance: each letter rises out of a blur, gradient stays continuous */

@@ -8,11 +8,12 @@
   <meta name="description" content="">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/i18n.js" defer></script>
-  <script src="js/subjects.js" defer></script>
-  <script src="js/main.js" defer></script>
-  <script src="js/effects.js" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=1205d">
+  <script src="js/theme.js?v=1205d"></script>
+  <script src="js/i18n.js?v=1205d" defer></script>
+  <script src="js/subjects.js?v=1205d" defer></script>
+  <script src="js/main.js?v=1205d" defer></script>
+  <script src="js/effects.js?v=1205d" defer></script>
 </head>
 <body id="top" class="night" data-page="notfound">
   <a class="skip-link" href="#main" data-i18n="common.skip">Skip to main content</a>
@@ -40,6 +41,10 @@
           <button type="button" data-lang="ru" lang="ru" aria-pressed="false" title="Русский">РУС</button>
           <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">ENG</button>
         </div>
+        <button type="button" class="theme-toggle" aria-pressed="false" data-i18n-attr="aria-label:common.themeDay;title:common.themeDay">
+          <svg class="ti ti-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <svg class="ti ti-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
       </div>
     </div>
   </header>

@@ -13,6 +13,44 @@
   var DEFAULT_LANG = "ru";
   var STORAGE_KEY = "lang";
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* "Skip the animation" helper (used by ski.js and kinora.js): instead of teleporting,
+     fast-forward through the pinned scene like a video on fast-forward. The speed is the same
+     for every scene (about 0.13 s per screen height), so each chapter is seen for a moment.
+     opts.busy(): while it returns true (the video is still seeking) the clock waits, so the
+     picture never falls behind the scroll. Wheel, touch or a key hands control back.
+     With reduced motion it is an instant jump. */
+  window.siteFastForward = function (target, opts) {
+    opts = opts || {};
+    var y = Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - 70);
+    function finish() { target.focus({ preventScroll: true }); }
+    var start = window.pageYOffset, dist = y - start;
+    if (reduceMotion || Math.abs(dist) < 2) { window.scrollTo({ top: y, behavior: "instant" }); finish(); return; }
+    var dur = Math.min(2000, Math.max(800, Math.abs(dist) / window.innerHeight * 130));
+    var elapsed = 0, last = null, wall = 0, stopped = false;
+    var root = document.documentElement, prevBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";                    // CSS smooth scrolling would fight the frames
+    var events = ["wheel", "touchstart", "keydown", "mousedown"];
+    function stop() { stopped = true; cleanup(); }
+    function cleanup() {
+      root.style.scrollBehavior = prevBehavior;
+      events.forEach(function (ev) { window.removeEventListener(ev, stop, { passive: true }); });
+    }
+    events.forEach(function (ev) { window.addEventListener(ev, stop, { passive: true }); });
+    // gentle ease-in-out: a short run-up, a steady middle, a soft stop
+    function ease(t) { return -(Math.cos(Math.PI * t) - 1) / 2; }
+    function step(now) {
+      if (stopped) return;
+      var dt = last === null ? 0 : Math.min(50, now - last);
+      last = now; wall += dt;
+      // wait for the picture to catch up, but at most 15% longer than planned
+      if (!(opts.busy && opts.busy()) || wall > dur * 1.15) elapsed += dt;
+      var k = Math.min(1, elapsed / dur);
+      window.scrollTo(0, start + dist * ease(k));
+      if (k < 1) requestAnimationFrame(step); else { cleanup(); finish(); }
+    }
+    requestAnimationFrame(step);
+  };
   var currentLang = DEFAULT_LANG;
 
   /* ───────────── 1. i18n ───────────── */
