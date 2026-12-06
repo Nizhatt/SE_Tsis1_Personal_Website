@@ -28,9 +28,9 @@
 | Public URL (HTTPS) | https://nizhat.wuaze.com/ |
 | Hosting | InfinityFree free plan, free subdomain |
 | Launch date | 05.12.2026 |
-| Final commit | 67880ae |
-| Release tag / archive | `v1.0` / `release/tsis1-v1.0.zip` |
-| Deployed test result | |
+| Final commit | v1.0 = 67880ae (first launch); final = the commit tagged `v1.1` (Alpine Winter redesign + evidence, 06.12.2026) |
+| Release tag / archive | `v1.0`, `v1.1` / `release/htdocs-upload.zip` |
+| Deployed test result | 17/17 on https://nizhat.wuaze.com (06.12.2026) → `evidence/test-results-deployed.md`; screenshots kk/ru/en, desktop + mobile → `evidence/screenshots/deployed-*.png` |
 
 ## 8.3 Known hosting limitations
 - InfinityFree free plan: daily hit limits, possible short "security check" page (sets a technical cookie), no `mail()`, occasional slow first response.

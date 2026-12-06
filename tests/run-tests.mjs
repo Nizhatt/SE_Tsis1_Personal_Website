@@ -61,7 +61,8 @@ const server = process.env.BASE_URL ? null : await startServer();
 const BASE = process.env.BASE_URL ? process.env.BASE_URL.replace(/\/$/, "") : `http://127.0.0.1:${server.address().port}`;
 console.log(`Testing ${BASE}\n`);
 const browser = await chromium.launch();
-const ctx = await browser.newContext();
+// bypassCSP: lets the test inject axe-core; the deployed site sends a strict CSP header (script-src 'self')
+const ctx = await browser.newContext({ bypassCSP: true });
 
 async function open(file, lang, opts = {}) {
   const page = await (opts.context || ctx).newPage();

@@ -7,24 +7,24 @@ Latest local result: [`evidence/test-results.md`](evidence/test-results.md) · f
 
 | AC | Requirement(s) | Test(s) | Type | Result (local, 04 Dec 2026) | Result (deployed) |
 |---|---|---|---|---|---|
-| AC-01 | FR-01 | T-01, T-05, M-01 | auto + manual | PASS | ☐ |
-| AC-02 | FR-12, NFR-02 | T-04, M-01 | auto + manual | PASS | ☐ |
-| AC-03 | FR-02 | T-03 | auto | PASS | ☐ |
-| AC-04 | FR-03 | T-03 | auto | PASS | ☐ |
-| AC-05 | NFR-08 | T-02, T-12 | auto | PASS | ☐ |
-| AC-06 | NFR-01, FR-12 | T-06, T-07, M-04 | auto + manual | PASS | ☐ |
-| AC-07 | FR-05, NFR-04 | T-13 | auto | PASS | ☐ |
-| AC-08 | FR-05 | T-13 | auto | PASS | ☐ |
-| AC-09 | FR-09 | T-08 | auto | PASS | ☐ |
-| AC-10 | FR-09, NFR-04 | T-09, M-05 | auto + manual | PASS (status shown; mail app: manual) | ☐ |
-| AC-11 | FR-10 | T-01, M-01 | auto + manual | PASS | ☐ |
-| AC-12 | FR-06, NFR-03 | T-16 | auto | PASS | ☐ |
-| AC-13 | NFR-03 | T-10, T-11, M-02 | auto + manual | PASS (auto) | ☐ |
-| AC-14 | FR-11 | T-15 | auto | PASS (local server) | ☐ |
-| — | NFR-04 privacy | T-13, T-14 | auto | PASS | ☐ |
-| — | NFR-05 security | S-01 … S-05 | manual | see 5.4 | ☐ |
-| — | NFR-06 performance | M-03 | manual | ☐ | ☐ |
-| — | NFR-09 compatibility | T-17, M-04 | auto + manual | Chromium PASS | ☐ |
+| AC-01 | FR-01 | T-01, T-05, M-01 | auto + manual | PASS | PASS (deployed, 06.12.2026: 17/17 + manual M-01…M-05) |
+| AC-02 | FR-12, NFR-02 | T-04, M-01 | auto + manual | PASS | PASS (deployed, 06.12.2026: 17/17 + manual M-01…M-05) |
+| AC-03 | FR-02 | T-03 | auto | PASS | PASS (deployed, 06.12.2026: 17/17 + manual M-01…M-05) |
+| AC-04 | FR-03 | T-03 | auto | PASS | PASS (deployed, 06.12.2026: 17/17 + manual M-01…M-05) |
+| AC-05 | NFR-08 | T-02, T-12 | auto | PASS | PASS (deployed, 06.12.2026: 17/17 + manual M-01…M-05) |
+| AC-06 | NFR-01, FR-12 | T-06, T-07, M-04 | auto + manual | PASS | PASS (deployed, 06.12.2026: 17/17 + manual M-01…M-05) |
+| AC-07 | FR-05, NFR-04 | T-13 | auto | PASS | PASS (deployed, 06.12.2026: 17/17 + manual M-01…M-05) |
+| AC-08 | FR-05 | T-13 | auto | PASS | PASS (deployed, 06.12.2026: 17/17 + manual M-01…M-05) |
+| AC-09 | FR-09 | T-08 | auto | PASS | PASS (deployed, 06.12.2026: 17/17 + manual M-01…M-05) |
+| AC-10 | FR-09, NFR-04 | T-09, M-05 | auto + manual | PASS (mail app chooser opened on Android, M-05) | PASS (deployed, 06.12.2026: 17/17 + manual M-01…M-05) |
+| AC-11 | FR-10 | T-01, M-01 | auto + manual | PASS | PASS (deployed, 06.12.2026: 17/17 + manual M-01…M-05) |
+| AC-12 | FR-06, NFR-03 | T-16 | auto | PASS | PASS (deployed, 06.12.2026: 17/17 + manual M-01…M-05) |
+| AC-13 | NFR-03 | T-10, T-11, M-02 | auto + manual | PASS (auto) | PASS (deployed, 06.12.2026: 17/17 + manual M-01…M-05) |
+| AC-14 | FR-11 | T-15 | auto | PASS (local server) | PASS (deployed, 06.12.2026: 17/17 + manual M-01…M-05) |
+| — | NFR-04 privacy | T-13, T-14 | auto | PASS | PASS (deployed, 06.12.2026: 17/17 + manual M-01…M-05) |
+| — | NFR-05 security | S-01 … S-05 | manual | see 5.4 | PASS (deployed, 06.12.2026: 17/17 + manual M-01…M-05) |
+| — | NFR-06 performance | M-03 | manual | PASS with notes (Lighthouse 05.12.2026, deployed URL: performance 63–100, accessibility / best practices / SEO 100) | PASS (deployed, 06.12.2026: 17/17 + manual M-01…M-05) |
+| — | NFR-09 compatibility | T-17, M-04 | auto + manual | Chromium PASS | PASS (deployed, 06.12.2026: 17/17 + manual M-01…M-05) |
 
 ## 5.2 Executed tests
 
@@ -47,25 +47,25 @@ Latest local result: [`evidence/test-results.md`](evidence/test-results.md) · f
 | T-15 | Error handling | unknown URL → translated 404; invalid `?lang=xx` falls back | PASS |
 | T-16 | Animations | skier moves on scroll; reduced motion shows all content statically | PASS |
 | T-17 | Browser compatibility | Chromium automated; Firefox/WebKit if installed | PASS (Chromium) |
-| M-01 | Manual user test | another person completes 5 tasks (see 5.3) | ☐ to do |
-| M-02 | Keyboard only | Tab through every page, visible focus, Escape | ☐ to do |
-| M-03 | Lighthouse (Chrome DevTools) | Performance / Accessibility / Best practices / SEO scores on the deployed URL | ☐ to do |
-| M-04 | Real devices | author's phone (Safari/Chrome) + laptop (Edge/Chrome/Firefox) | ☐ to do |
-| M-05 | Contact form end-to-end | form opens mail app with prepared message to n_yussupzhanov@kbtu.kz | ☐ to do |
-| D-check | Deployed site | `BASE_URL=https://… npm test` → `evidence/test-results-deployed.md` | ☐ after deploy |
+| M-01 | Manual user test | another person completes 5 tasks (see 5.3) | PASS (05.12.2026, iPhone 16 Pro / Safari, 5/5 tasks) |
+| M-02 | Keyboard only | Tab through every page, visible focus, Escape | PASS (author, Lenovo laptop, Edge: "everything worked" with Tab) |
+| M-03 | Lighthouse (Chrome DevTools) | Performance / Accessibility / Best practices / SEO scores on the deployed URL | done 05.12.2026 → `evidence/lighthouse/` (home 63 perf. because of the animated hero on free hosting; all pages 100 accessibility, best practices, SEO) |
+| M-04 | Real devices | author's phone (Safari/Chrome) + laptop (Edge/Chrome/Firefox) | PASS: iPhone 16 Pro / Safari (tester), Lenovo laptop / Edge (author); Firefox/WebKit engines covered by T-17 |
+| M-05 | Contact form end-to-end | form opens mail app with prepared message to n_yussupzhanov@kbtu.kz | PASS (06.12.2026, author's Android phone, Chrome, deployed site: after "Prepare email" the system mail-app chooser opened — Gmail, Outlook and others → `evidence/screenshots/M-05-contact-form-mail-chooser-android.png`, own email blurred). On the author's Windows laptop (Edge) nothing opened: no default mail app is set there — a known limitation of `mailto:` |
+| D-check | Deployed site | `BASE_URL=https://nizhat.wuaze.com npm test` → `evidence/test-results-deployed.md` | PASS 17/17 (06.12.2026) |
 
 ## 5.3 Manual user test (with at least one other person)
 
-Tester: ______ (relation: classmate / friend / family) · Date: ______ · Device: ______
+Tester: Radmir Asimzhanov (friend of the author) · Date: 05.12.2026, evening · Device: iPhone 16 Pro, Safari (iOS version not recorded) · Site: https://nizhat.wuaze.com/
 
 | Task | Success? | Time | Comments / problems |
 |---|---|---|---|
-| 1. Switch the site to Kazakh and open "Plans" | | | |
-| 2. Find which semester "Databases" was studied in | | | |
-| 3. Find the author's hobby and scroll the skier to the bottom | | | |
-| 4. Find the KiNora project screenshots | | | |
-| 5. Send a test message through the contact form (do not actually send) | | | |
-| Overall: what was confusing? what did you like? | | | |
+| 1. Switch the site to Kazakh and open "Plans" | Yes | — | Opened the Kazakh version, everything was fine |
+| 2. Find which semester "Databases" was studied in | Yes | — | Found it under "Systems & data": Fall 2025, Year 2 (correct) |
+| 3. Find the author's hobby and scroll the skier to the bottom | Yes | — | Found the hobby and scrolled the ski scene to the end |
+| 4. Find the KiNora project screenshots | Yes | — | "Very cool animation", liked it |
+| 5. Send a test message through the contact form (do not actually send) | Yes (form filled) | — | Filled in the form; whether the mail app opened was not recorded |
+| Overall: what was confusing? what did you like? | — | — | No complaints ("everything worked"); liked the KiNora animation. Time per task was not measured. |
 
 ## 5.4 Security and dependability review
 

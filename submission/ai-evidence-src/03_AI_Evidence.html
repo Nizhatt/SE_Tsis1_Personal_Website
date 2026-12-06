@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru" xml:lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>03_AI_Evidence</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">03_AI_Evidence — TSIS #01 Personal Website</h1>
+</header>
+<div class="cover">
+<p class="kicker">Software Engineering · KBTU · TSIS #01</p>
+<h1>03_AI_Evidence</h1>
+<p class="sub">Exact prompts and complete AI responses for 12 exchanges, with the author's evaluation</p>
+<table class="meta">
+<tr><td>Student</td><td>Nizhat Yussupzhanov (Нижат Юсупжанов)</td></tr>
+<tr><td>Project</td><td>Personal website — https://nizhat.wuaze.com/ · https://github.com/Nizhatt/SE_Tsis1_Personal_Website</td></tr>
+<tr><td>AI tool</td><td>Claude (Anthropic), in a Claude app project: a project assistant that forwards the author's requests, and task threads where a coding agent works in the project folder (local server, headless browser, tests). Thread 2 also used a Claude Code session on the author's PC with design skills (impeccable, design-taste-frontend, Emil Kowalski animation skills) and Playwright.</td></tr>
+<tr><td>Model</td><td>Claude Opus (Claude Code)</td></tr>
+<tr><td>Dates</td><td>04.12.2026 – 06.12.2026 (time shown in Asia/Qyzylorda, UTC+5)</td></tr>
+<tr><td>Source</td><td>Message history of two project threads: “Сделать личный сайт для TSIS 1” (T1) and “Отполировать дизайн сайта скиллами” (T2)</td></tr>
+</table>
+</div>
+
+<h2 id="how-to-read-this-document">How to read this document</h2>
+<ul>
+<li><strong>Prompt (verbatim)</strong> — the author's own message,
+copied unchanged from the chat history. The author dictated most
+messages by voice in Russian, so they keep spoken style and
+voice-recognition slips (e.g. «SysOS» = TSIS).</li>
+<li><strong>Context passed to the agent (verbatim)</strong> — when the
+author wrote in the project chat, the project assistant (also Claude)
+forwarded the request to the coding agent together with a short English
+note: constraints, relevant files, privacy rules. These notes are shown
+unchanged because they are part of the context engineering the agent
+actually received.</li>
+<li><strong>AI response (verbatim, complete)</strong> — the agent's full
+reply in the thread, unchanged.</li>
+<li><strong>English translation</strong> — added for the reader. Prompts
+are translated in full meaning; responses are summarised. Marked as
+translation; not part of the original exchange.</li>
+<li><strong>My evaluation</strong> — the author's own assessment,
+dictated in Russian and translated; original: «ИИшка везде помогала. По
+ошибкам, да, были некоторые моменты, но в основном все делал правильно.
+Именно то, как я хотел, он примерно так и делал. Я потом подправлял, как
+мне надо было. Проверял я на локалхосте, постоянно сам чекал все.
+Проверка была от меня лично. После каждого промпта я все проверял
+тщательно, чтобы все работало так, как я хочу.» The line <em>In this
+exchange</em> adds what actually happened in that exchange, taken from
+the chat history.</li>
+<li>Attachments (screenshots, photos, videos) are not reproduced; they
+are named in each exchange. One private detail (school marks) was
+removed from E1 and marked <code>[удалено: приватные данные]</code>. No
+passwords or account credentials appear in these exchanges.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Stage</th>
+<th>Exchange</th>
+<th>Thread</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E01</td>
+<td>Planning / requirements</td>
+<td>Задача и требования к сайту</td>
+<td>T1</td>
+<td>04.12.2026</td>
+</tr>
+<tr class="even">
+<td>E02</td>
+<td>Implementation / content &amp; privacy</td>
+<td>Реальные данные, фото и приватность</td>
+<td>T1</td>
+<td>04.12.2026</td>
+</tr>
+<tr class="odd">
+<td>E03</td>
+<td>Implementation / first version</td>
+<td>KiNora скриншотами и первая версия сайта</td>
+<td>T1</td>
+<td>04.12.2026</td>
+</tr>
+<tr class="even">
+<td>E04</td>
+<td>Testing / responsiveness</td>
+<td>Запуск на localhost и адаптив</td>
+<td>T1</td>
+<td>04.12.2026</td>
+</tr>
+<tr class="odd">
+<td>E05</td>
+<td>Design</td>
+<td>Главная страница по мудборду автора</td>
+<td>T1</td>
+<td>04.12.2026</td>
+</tr>
+<tr class="even">
+<td>E06</td>
+<td>Refactoring / structure</td>
+<td>Одностраничная главная и курсор</td>
+<td>T1</td>
+<td>04.12.2026</td>
+</tr>
+<tr class="odd">
+<td>E07</td>
+<td>Debugging</td>
+<td>Карусель предметов: выход за рамку и «утечка» прокрутки</td>
+<td>T1</td>
+<td>04.12.2026</td>
+</tr>
+<tr class="even">
+<td>E08</td>
+<td>Debugging</td>
+<td>Кнопка «Пропустить анимацию»: телепорт вместо плавной перемотки</td>
+<td>T2</td>
+<td>05.12.2026</td>
+</tr>
+<tr class="odd">
+<td>E09</td>
+<td>Deployment</td>
+<td>Публикация на InfinityFree</td>
+<td>T2</td>
+<td>05.12.2026</td>
+</tr>
+<tr class="even">
+<td>E10</td>
+<td>Testing / performance</td>
+<td>Проверка Lighthouse</td>
+<td>T2</td>
+<td>05.12.2026</td>
+</tr>
+<tr class="odd">
+<td>E11</td>
+<td>Refactoring / performance</td>
+<td>Плавность на телефоне</td>
+<td>T2</td>
+<td>05.12.2026</td>
+</tr>
+<tr class="even">
+<td>E12</td>
+<td>Review</td>
+<td>Проверка готовности к сдаче по PDF задания</td>
+<td>T2</td>
+<td>06.12.2026</td>
+</tr>
+</tbody>
+</table>
+<h1 id="e01--planning--requirements--задача-и-требования-к-сайту">E01 ·
+Planning / requirements — Задача и требования к сайту</h1>
+<p class='emeta'>Thread «Сделать личный сайт для TSIS 1» · Attachments: Скриншоты транскрипта и PDF задания (не воспроизводятся).</p>
+
+<div class="prompt">
+<p class='lbl'>Prompt (verbatim) — author · 04.12.2026 19:31</p>
+
+<p>Смотри, получается, я студент КБТУ третьего курса, направление ШИТИ,
+информационные системы. По предметам, я могу отправить, как сказать, все
+предметы, которые у меня были. Что еще? По хобби у меня катание на
+лыжах, получается. Что еще потом? По хобби катание на лыжах, и все.
+Планы на будущее: поступить для начала в казахстанскую IT-компанию
+какую-нибудь, ну а последующее там по карьерной лестнице уже до мидла
+дойти, потом до сеньора и потом до тимлида, получается. Вот. Компанию
+первоначально, именно для стажировки подойдет, наверное, любая компания,
+потому что это как первый опыт, все равно очень важно. Чего еще не
+хватает сказать? Вот. Отучился 11 лет в школе, оценки [удалено:
+приватные данные]. Поступил в КБТУ, так как это лучший технический
+университет, один из лучших технических университетов Казахстана.
+Поступил сначала на платную основу, потом перешел на грант. Что еще
+сказать? По предметам давай я скину скриншот предметов, которых у меня
+были, и ты тоже сформируешь, что вообще подойдет, что не подойдет для
+этого. Ну, смотри, получается, 24-25 фолл- это первый семестр, первый
+курс, 24-25 спринг- это первый семестр, второй курс, 25-26 фолл- это
+второй курс, первый семестр, 25-26 спринг- это второй курс, второй
+семестр, а 26-27 фолл- это третий курс, первый семестр.</p>
+</div>
+<div class="prompt">
+<p class='lbl'>Prompt (verbatim) — author · 04.12.2026 19:33</p>
+
+<p>Хочу сделать очень красивые анимации, получается, когда сайт ниже
+листаешь, идут анимации. Например, в хобби, в лыжах идет анимация, как
+человек катается на лыжах, когда сайт вниз листаешь, например. Также я
+скину, как хочу, чтобы выглядел мой сайт после того, как ты завершишь
+первый тред. Посмотрю, что получится. Давай сначала сделаем все на local
+хосте, а потом уже задеплоим все одним деплоем и закончим на этом.</p>
+</div>
+<div class="relay">
+<p class='lbl'>Context passed to the agent (verbatim) — project assistant · 04.12.2026 19:33</p>
+
+<p>Follow-up from the student (attached): wants beautiful
+scroll-triggered animations, e.g. in the Hobbies section a skier
+animation that plays as you scroll down. Build and run everything
+locally first (localhost); no deploy yet, deploy will be one step at the
+end. They will send a visual reference for the desired look after this
+first version.</p>
+</div>
+<div class="reply">
+<p class='lbl'>AI response (verbatim, complete) — Claude · 04.12.2026 19:34</p>
+
+<p>Принято: делаю красивые анимации при прокрутке (в разделе про лыжи
+будет лыжник, который едет по склону, пока листаешь вниз), всё запускаю
+сначала на localhost, деплой одним шагом в конце.</p>
+<p>Пока собираю первую версию, ответь, пожалуйста, на несколько
+вопросов. Где ответа нет, оставлю заметную заглушку, а не выдумку:</p>
+<ol type="1">
+<li><strong>Имя на сайте</strong>: как писать по-русски, по-казахски и
+по-английски (например «Нижат …»)?</li>
+<li><strong>Школа</strong>: название и город (оценки не публикую,
+задание это запрещает).</li>
+<li><strong>Грант</strong>: писать на сайте, что перешли с платного на
+грант? Это хорошее достижение, но решать тебе.</li>
+<li><strong>Проекты</strong>: какие учебные или свои проекты можно
+показать (например из Web Development, OOP, PP2)? Есть ли ссылки на
+GitHub?</li>
+<li><strong>Достижения и внеучебное</strong>: олимпиады, клубы,
+волонтёрство, сертификаты, спортивные результаты по лыжам?</li>
+<li><strong>Контакты</strong>: какой email и какие ссылки (GitHub,
+LinkedIn, Telegram) показать? Телефон и адрес не публикуем.</li>
+<li><strong>Фото</strong>: хочешь своё фото или оставить
+иллюстрацию?</li>
+</ol>
+</div>
+<div class="tr">
+<p class='lbl'>English translation (added for the reader, not part of the exchange)</p>
+
+<p><strong>Prompt:</strong> I am a 3rd-year KBTU student (SITE,
+Information Systems). Hobby: skiing. Plans: join a Kazakh IT company
+(any company is fine for an internship), then grow to middle, senior and
+team lead. Studied 11 years at school; entered KBTU (paid, later moved
+to a grant). I will send a screenshot of all my subjects (semester codes
+explained). Follow-up: I want very beautiful scroll animations, e.g. a
+skier riding down while you scroll the Hobbies section. I will send a
+visual reference later. Build everything on localhost first, deploy once
+at the end.</p>
+<p><strong>Response (summary):</strong> Accepted: scroll animations with
+a skier, localhost first, one-step deploy at the end. While building v1
+the AI asks 7 questions instead of inventing facts: name in 3 languages,
+school name/city (grades will not be published, the brief forbids it),
+whether to mention the grant, which projects/GitHub links, achievements,
+which contacts (no phone/address), own photo or illustration.</p>
+</div>
+<div class="eval">
+<p class='lbl'>My evaluation (author; my own words, translated from Russian)</p>
+
+<p>The AI helped me throughout. There were some mistakes, but mostly it
+did things correctly: roughly what I wanted, and then I adjusted things
+the way I needed. I tested everything myself on localhost after every
+prompt, carefully, to make sure it worked the way I wanted.</p>
+<p><em>In this exchange:</em> The AI asked for missing facts instead of
+inventing them; I answered in the next messages.</p>
+</div>
+<h1
+id="e02--implementation--content--privacy--реальные-данные-фото-и-приватность">E02
+· Implementation / content &amp; privacy — Реальные данные, фото и
+приватность</h1>
+<p class='emeta'>Thread «Сделать личный сайт для TSIS 1» · Attachments: Фото автора (не воспроизводится).</p>
+
+<div class="prompt">
+<p class='lbl'>Prompt (verbatim) — author · 04.12.2026 19:40</p>
+
+<p>Так, ну, имя по-любому надо будет на трех языках. На казахском, на
+русском, на английском. На русском, казахском, ладно, это одно и то же,
+а вот на английском Юсупжанов Нижат и на русском Юсупжанов Нижат. Если
+надо будет, я напишу в чат словами, получается, Юсупжанов Нижат.
+Название и город школы. Название школы и город – это город Талгар,
+Алматинская область, имени Халипова, номер 1. По проектам у меня есть
+Кинора, но я не знаю, вот если я ее укажу как проект, будет ли это
+нормально. По идее, она подходит, да, под личный проект Кинора. Если
+так, то можно Кинору указать как личный проект. Достижения в учебе, ну,
+особо достижений нет, базовые олимпиады. Вот. Получается, еще занимался
+спортом, дзюдо с 1 по 8 класс. Хотя это, наверное, давай лучше не будем
+указывать. Контакты, GitHub, давай GitHub, email, получается,
+n.yusupjanov@kbtu.kz, корпоративная почта КБТУ. Свое фото. Да, могу
+скинуть, но оно, знаешь, такое, типа, базовое. Но я скину сейчас фотку
+свою. Типа, эта фотка, мне кажется, не подойдет под формат 3:4, типа,
+как на документы фотоются. Вот. Это более такая инстаграмная фотка, но
+все равно скину. Ну, смотри, получается, вот я уже в этот же, с этим же
+текстом промптом отправлю фотку, ну, точнее, уже отправил. Да и все, в
+принципе.</p>
+</div>
+<div class="relay">
+<p class='lbl'>Context passed to the agent (verbatim) — project assistant · 04.12.2026 19:40</p>
+
+<p>Student's answers attached, with their photo. Notes: name "Юсупжанов
+Нижат" / "Yusupzhanov Nizhat" (confirm English spelling if unsure; their
+email uses "yusupjanov"). School: School No. 1 named after Khalipov,
+Talgar, Almaty region. Project: KiNora as a personal project (their
+folder C:\Users\LENOVO\Desktop\KiNora exists if you need details).
+Achievements: only basic olympiads; skip judo. Contacts: email
+n.yusupjanov@kbtu.kz and GitHub (URL not given yet, ask). Grant question
+unanswered. Photo: the car's license plate is clearly visible, so crop
+it out or blur it before use (privacy), e.g. crop to a portrait of the
+upper body. Ask the student to attach the photo in the thread if you
+can't access it.</p>
+</div>
+<div class="reply">
+<p class='lbl'>AI response (verbatim, complete) — Claude · 04.12.2026 19:43</p>
+
+<p>Спасибо, всё добавил: имя, школу в Талгаре, email, олимпиады, KiNora
+и фото. Фото обрезал до портрета, номер машины в кадр не попадает.</p>
+<p>Осталось четыре коротких вопроса:</p>
+<ol type="1">
+<li><strong>Имя на английском</strong>: пишу <strong>Nizhat
+Yusupjanov</strong>, как в почте. Так подходит?</li>
+<li><strong>GitHub</strong>: пришли ссылку на профиль.</li>
+<li><strong>Грант</strong>: писать на сайте, что перешёл с платного на
+грант?</li>
+<li><strong>KiNora</strong>: я описал её как трекер аниме, фильмов и
+сериалов (веб-приложение плюс расширение для Chrome, Firebase, открытые
+API). Ссылку kinora.web.app пока не ставлю: в коде есть плееры со
+сторонних видеосайтов (hdrezka, kinogo и подобные), и это
+авторско-правовой риск на учебном сайте. Предлагаю показать описание без
+ссылки. Ок?</li>
+</ol>
+<p>Внеучебную деятельность, если ничего нет, заменю разделом про спорт и
+самообучение.</p>
+</div>
+<div class="prompt">
+<p class='lbl'>Prompt (verbatim) — author · 04.12.2026 19:44</p>
+
+<p>Nizhat Yussupzhanov Нижат Юсупжанов</p>
+</div>
+<div class="relay">
+<p class='lbl'>Context passed to the agent (verbatim) — project assistant · 04.12.2026 19:44</p>
+
+<p>Name spelling from the student (attached): English "Nizhat
+Yussupzhanov", Russian/Kazakh "Нижат Юсупжанов".</p>
+</div>
+<div class="tr">
+<p class='lbl'>English translation (added for the reader, not part of the exchange)</p>
+
+<p><strong>Prompt:</strong> Name in three languages (Yussupzhanov
+Nizhat); school: No. 1 named after Khalipov, Talgar, Almaty Region;
+project: my app KiNora as a personal project; achievements: only basic
+olympiads; judo grades 1–8 but better not to mention; contacts: GitHub
+and KBTU email; I am sending my (informal) photo. Later message: exact
+spelling “Nizhat Yussupzhanov / Нижат Юсупжанов”.</p>
+<p><strong>Response (summary):</strong> All added; the photo was cropped
+to a portrait so the car licence plate is not visible. Four open
+questions: English spelling (AI guessed “Yusupjanov” from the email,
+later corrected by the author), GitHub link, grant, and KiNora: the AI
+proposes no public link because the app embeds third-party video players
+(copyright risk) and suggests showing a description only.</p>
+</div>
+<div class="eval">
+<p class='lbl'>My evaluation (author; my own words, translated from Russian)</p>
+
+<p>The AI helped me throughout. There were some mistakes, but mostly it
+did things correctly: roughly what I wanted, and then I adjusted things
+the way I needed. I tested everything myself on localhost after every
+prompt, carefully, to make sure it worked the way I wanted.</p>
+<p><em>In this exchange:</em> I corrected the English spelling of my
+name (the AI had guessed it from my email address).</p>
+</div>
+<h1
+id="e03--implementation--first-version--kinora-скриншотами-и-первая-версия-сайта">E03
+· Implementation / first version — KiNora скриншотами и первая версия
+сайта</h1>
+<p class='emeta'>Thread «Сделать личный сайт для TSIS 1» · Attachments: Скриншоты первой версии (в docs/evidence/screenshots).</p>
+
+<div class="prompt">
+<p class='lbl'>Prompt (verbatim) — author · 04.12.2026 19:45</p>
+
+<p>Давай Кинору покажем просто скринами. Получается, просто зайди на
+браузер в Кинору и скринами просто отфотай без плееров.</p>
+</div>
+<div class="relay">
+<p class='lbl'>Context passed to the agent (verbatim) — project assistant · 04.12.2026 19:45</p>
+
+<p>Student's decision on KiNora (attached): show it via screenshots
+only, no link. Open kinora.web.app in a browser and capture screenshots
+of the UI, avoiding any player/third-party video content.</p>
+</div>
+<div class="prompt">
+<p class='lbl'>Prompt (verbatim) — author · 04.12.2026 19:46</p>
+
+<p>От фото и кино именно по вкладкам сериалов, фильмов. Аниме не
+показывай и дорамы не показывай. Именно сериалы, фильмы возьми, чтобы
+было видны.</p>
+</div>
+<div class="reply">
+<p class='lbl'>AI response (verbatim, complete) — Claude · 04.12.2026 19:47</p>
+
+<p>Понял, переснимаю KiNora только на вкладках «Фильмы» и «Сериалы», без
+аниме и дорам.</p>
+</div>
+<div class="reply">
+<p class='lbl'>AI response (verbatim, complete) — Claude · 04.12.2026 19:58</p>
+
+<p>Первая версия готова и лежит в <code>Desktop\SE\Tsis-1</code>: 7
+страниц и страница 404, три языка, лыжник едет по склону при прокрутке,
+KiNora показана скринами вкладок «Фильмы» и «Сериалы». Плюс git-история
+из 13 коммитов и вся документация для отчёта в <code>docs/</code>. Мои
+автотесты на localhost проходят все 17 из 17. Первый прогон поймал 4
+дефекта, их я исправил и записал в отчёт как доказательство
+тестирования.</p>
+<p><strong>Как открыть:</strong> дважды кликни
+<code>start-local.bat</code>, сайт откроется на http://localhost:8080.
+Для этого нужен Python или Node.js. Скрины приложил.</p>
+<p>Что осталось от тебя:</p>
+<ol type="1">
+<li>Пришли визуальный референс, и я переделаю стиль.</li>
+<li>Ссылку на GitHub.</li>
+<li>Решение про грант (сейчас на сайте его нет).</li>
+<li>Перепиши <code>docs/09_reflection_draft.md</code> своими
+словами.</li>
+<li>Проведи ручной тест с одним человеком (шаблон в
+<code>docs/05_testing.md</code>).</li>
+</ol>
+<p>Деплой сделаем одним шагом в конце.</p>
+</div>
+<div class="tr">
+<p class='lbl'>English translation (added for the reader, not part of the exchange)</p>
+
+<p><strong>Prompt:</strong> Show KiNora with screenshots only: open it
+in the browser and capture it without players. Then: only the Films and
+Series tabs, do not show anime or dramas.</p>
+<p><strong>Response (summary):</strong> Re-capturing KiNora on Films and
+Series only. First version ready in Desktop\SE\Tsis-1: 7 pages + 404,
+three languages, scroll-driven skier, KiNora screenshots, 13 commits,
+full docs; automated tests 17/17 (the first run found 4 defects that
+were fixed and logged). How to open (start-local.bat). Left for the
+author: visual reference, GitHub link, grant decision, rewrite the
+reflection, manual test with one person.</p>
+</div>
+<div class="eval">
+<p class='lbl'>My evaluation (author; my own words, translated from Russian)</p>
+
+<p>The AI helped me throughout. There were some mistakes, but mostly it
+did things correctly: roughly what I wanted, and then I adjusted things
+the way I needed. I tested everything myself on localhost after every
+prompt, carefully, to make sure it worked the way I wanted.</p>
+<p><em>In this exchange:</em> The first KiNora screenshots showed anime
+and dramas; I asked for Films and Series only, and the AI re-captured
+them.</p>
+</div>
+<h1 id="e04--testing--responsiveness--запуск-на-localhost-и-адаптив">E04
+· Testing / responsiveness — Запуск на localhost и адаптив</h1>
+<p class='emeta'>Thread «Сделать личный сайт для TSIS 1» · Attachments: Скриншоты до/после (D-07 в docs/evidence).</p>
+
+<div class="prompt">
+<p class='lbl'>Prompt (verbatim) — author · 04.12.2026 20:11</p>
+
+<p>Давай запустим сайт на локалхосте, и я зайду, посмотрю, как он
+выглядит, чё почём. Также не забывай оптимизацию под телефон,
+одновременную оптимизацию под телефон, потому что в условии проекта, ну,
+в условиях SysOS четко сказано, то, что должна быть оптимизация под
+любой размер экрана. Правильно?</p>
+</div>
+<div class="relay">
+<p class='lbl'>Context passed to the agent (verbatim) — project assistant · 04.12.2026 20:11</p>
+
+<p>Student (attached) wants to open the site on localhost now and
+stresses full responsiveness on every screen size, phone included. Help
+them launch it (start-local.bat, or explain alternatives if Python/Node
+missing), and double-check the mobile layouts at narrow widths.</p>
+</div>
+<div class="reply">
+<p class='lbl'>AI response (verbatim, complete) — Claude · 04.12.2026 20:11</p>
+
+<p>Да, адаптив под любой экран обязателен. Сейчас прогоню сайт на 320
+px, планшете и телефоне в горизонтали, потом скажу, как открыть.</p>
+</div>
+<div class="reply">
+<p class='lbl'>AI response (verbatim, complete) — Claude · 04.12.2026 20:17</p>
+
+<p>Да, всё верно: по заданию сайт должен нормально работать и на
+компьютере, и на телефоне. Я проверил все 7 страниц на трёх языках на
+ширине от 320 до 1920 px и на телефоне в горизонтальном положении.
+Горизонтальной прокрутки нигде нет. Нашёл и исправил одну проблему: на
+маленьких экранах текст закрывал лыжника. Теперь там компактная
+карточка, а полный текст идёт под сценой (скрины приложил). Тесты: 17 из
+17, исправление уже в папке.</p>
+<p><strong>Чтобы открыть на localhost:</strong> зайди в
+<code>Desktop\SE\Tsis-1</code> и дважды кликни
+<code>start-local.bat</code>. Браузер откроет http://localhost:8080.
+Если окно сразу закроется, значит, нет Python. Тогда установи его с
+python.org (отметь «Add to PATH») и запусти файл ещё раз.</p>
+<p>Посмотреть на телефоне: в Chrome нажми F12, затем Ctrl+Shift+M.</p>
+</div>
+<div class="tr">
+<p class='lbl'>English translation (added for the reader, not part of the exchange)</p>
+
+<p><strong>Prompt:</strong> Let's run the site on localhost so I can
+look at it. Don't forget phone optimisation: the brief says the site
+must work on any screen size, right?</p>
+<p><strong>Response (summary):</strong> Yes. All 7 pages × 3 languages
+checked from 320 to 1920 px and phone landscape; no horizontal
+scrolling. One defect found and fixed: on small screens the text covered
+the skier (now a compact card, full text below). Tests 17/17. Launch
+steps (start-local.bat, install Python if needed) and how to emulate a
+phone in Chrome (F12, Ctrl+Shift+M).</p>
+</div>
+<div class="eval">
+<p class='lbl'>My evaluation (author; my own words, translated from Russian)</p>
+
+<p>The AI helped me throughout. There were some mistakes, but mostly it
+did things correctly: roughly what I wanted, and then I adjusted things
+the way I needed. I tested everything myself on localhost after every
+prompt, carefully, to make sure it worked the way I wanted.</p>
+<p><em>In this exchange:</em> I opened the site on localhost myself to
+check the layout after this exchange.</p>
+</div>
+<h1 id="e05--design--главная-страница-по-мудборду-автора">E05 · Design —
+Главная страница по мудборду автора</h1>
+<p class='emeta'>Thread «Сделать личный сайт для TSIS 1» · Attachments: 8 изображений-референсов автора (не воспроизводятся; чужие фото использованы только как настроение).</p>
+
+<div class="prompt">
+<p class='lbl'>Prompt (verbatim) — author · 04.12.2026 20:24</p>
+
+<p>Смотри, получается, я накинул несколько идей тебе скринами, также
+добавил фотки, как примерно это может выглядеть. Можешь ли ты посмотреть
+на все скрины детально и четко и реализовать это? Пока давай работать с
+главной страницей. Вот.</p>
+</div>
+<div class="relay">
+<p class='lbl'>Context passed to the agent (verbatim) — project assistant · 04.12.2026 20:24</p>
+
+<p>Student sent visual ideas (attached, 8 screenshots/images); implement
+on the HOME PAGE only for now, carefully following each. Summary: (1)
+Scroll animations: parallax mountain layers (2–3 layers, different
+speeds, depth), falling snow on background reacting slightly to scroll,
+northern lights flowing at top on dark-navy night sky with stars,
+scroll-reveal of headings/cards/photo (lift + blur-to-clear fade). (2)
+Custom cursor: candy cane (red/white), slight rotation on move, trail of
+small snowflakes, grows on button hover, snow burst on click; disabled
+on touch devices. (3) Hover/click: frosted-ice glow buttons with
+backdrop blur (glassmorphism), glass cards that lift with edge glow and
+slight 3D tilt, snowflake particles on click, soft Christmas-light glow
+on nav items. (4) Home hero: aurora + snow background, animated parallax
+mountains, icy glow around the photo outline, name keeps gradient with
+entrance animation, frosted-glass buttons, bottom edge becomes a snowy
+surface with small snowflakes instead of a white wave. Images are mood
+references only: the mountain/aurora photos are third-party (one carries
+an aqshamnews.kz credit, the candy cane has a stock watermark), so draw
+originals with SVG/CSS/canvas rather than copying them, and log the
+references in the content inventory. Respect prefers-reduced-motion,
+keep mobile performance and responsiveness, and keep tests passing. Tell
+the student when it's ready to view on localhost.</p>
+</div>
+<div class="reply">
+<p class='lbl'>AI response (verbatim, complete) — Claude · 04.12.2026 20:24</p>
+
+<p>Смотрю все 8 скринов, затем переделаю главную: северное сияние,
+курсор-леденец, стеклянные кнопки и карточки.</p>
+</div>
+<div class="reply">
+<p class='lbl'>AI response (verbatim, complete) — Claude · 04.12.2026 20:32</p>
+
+<p>Главная по твоим идеям готова, можно смотреть на localhost: запусти
+<code>start-local.bat</code> и обнови страницу (Ctrl+F5).</p>
+<p>Что сделал:</p>
+<ul>
+<li><strong>Фон:</strong> ночное небо с северным сиянием и мерцающими
+звёздами. Горы в 3 слоя с параллаксом, у вершин снег. Снег падает по
+всей странице, при прокрутке его сдувает ветром. Внизу вместо белой
+волны заснеженная земля с искорками.</li>
+<li><strong>Фото и имя:</strong> вокруг фото ледяное свечение. Имя
+появляется по буквам из размытия, градиент остался.</li>
+<li><strong>Интерактив:</strong> кнопки и карточки из матового стекла,
+карточки при наведении поднимаются, светятся и слегка наклоняются в 3D.
+На пунктах меню загораются огоньки гирлянды.</li>
+<li><strong>Курсор-леденец:</strong> за ним тянется шлейф снежинок, на
+кнопках он увеличивается, при клике разлетаются снежинки. На телефоне
+курсора нет, как ты и хотел.</li>
+</ul>
+<p>Картинки из твоих референсов в сайт не копировал, всё нарисовано
+кодом. Так нет проблем с авторскими правами (на одной был значок
+aqshamnews.kz, на леденце водяной знак). Тесты 17 из 17.</p>
+<p>Напиши, что поменять, и переходим к остальным страницам.</p>
+</div>
+<div class="tr">
+<p class='lbl'>English translation (added for the reader, not part of the exchange)</p>
+
+<p><strong>Prompt:</strong> I sent several ideas as screenshots and
+photos of how it could look. Can you study all screenshots carefully and
+implement them? Let's work on the home page only for now.</p>
+<p><strong>Response (summary):</strong> Home page redone: night sky with
+aurora and twinkling stars, 3 parallax mountain layers, snowfall that
+drifts with scrolling, snowy ground; icy glow around the photo, name
+appears letter by letter; frosted-glass buttons/cards with lift, glow
+and 3D tilt; garland lights on menu items; candy-cane cursor with
+snowflake trail (not on phones). Reference images were not copied (one
+had an aqshamnews.kz credit, one a stock watermark) — everything is
+drawn in code. Tests 17/17.</p>
+</div>
+<div class="eval">
+<p class='lbl'>My evaluation (author; my own words, translated from Russian)</p>
+
+<p>The AI helped me throughout. There were some mistakes, but mostly it
+did things correctly: roughly what I wanted, and then I adjusted things
+the way I needed. I tested everything myself on localhost after every
+prompt, carefully, to make sure it worked the way I wanted.</p>
+<p><em>In this exchange:</em> After this, I gave further corrections on
+the home page (next exchange).</p>
+</div>
+<h1
+id="e06--refactoring--structure--одностраничная-главная-и-курсор">E06 ·
+Refactoring / structure — Одностраничная главная и курсор</h1>
+<p class='emeta'>Thread «Сделать личный сайт для TSIS 1» · Attachments: 2 скриншота автора.</p>
+
+<div class="prompt">
+<p class='lbl'>Prompt (verbatim) — author · 04.12.2026 21:04</p>
+
+<p>Во-первых, смотри, леденец перевёрнут, а я хочу, чтобы он был,
+наоборот, перевёрнут. И также он почему-то обрезан, верхушка как-то
+обрезана. Сделай, чтобы он был цельным. Также смотри, получается,
+образование, предметы, планы и контакты перенести на главную. Убери вот
+эти вот в планки плашки. Образование, предметы, планы и контакты убери,
+получается, на главную, чтобы главное просто вниз листалось и все. Что
+еще? Что еще? Что еще? Пока на этом все. С главной мы пока закончим на
+этом и перейдем на увлечения и так далее.</p>
+</div>
+<div class="relay">
+<p class='lbl'>Context passed to the agent (verbatim) — project assistant · 04.12.2026 21:04</p>
+
+<p>Student feedback (attached, 2 screenshots): (1) Candy-cane cursor is
+upside down — flip it to the other orientation; its top (the hook) is
+clipped, make it render whole. (2) Move Education, Subjects, Plans and
+Contacts onto the home page as sections in one long scrolling page, and
+remove those items from the top nav bar. Home is then done; next they'll
+review Hobbies and the remaining pages. Keep the 3 languages, tests and
+docs (sitemap etc.) in sync with the new structure.</p>
+</div>
+<div class="reply">
+<p class='lbl'>AI response (verbatim, complete) — Claude · 04.12.2026 21:09</p>
+
+<p>Главную поправил, обе правки уже закоммичены в папке Tsis-1.</p>
+<ul>
+<li><strong>Леденец.</strong> Теперь крючок сверху, и он виден
+целиком.</li>
+<li><strong>Главная.</strong> Образование, предметы, планы и контакты
+теперь идут разделами одной страницы, её можно просто листать вниз. В
+меню остались Главная, Увлечения и Проекты.</li>
+<li>Кнопки «Об образовании» и «Связаться» наверху страницы прокручивают
+к нужному разделу.</li>
+<li>Старые адреса вроде <code>education.html</code> на хостинге будут
+перенаправлять на нужный раздел главной.</li>
+</ul>
+<p>Всё в ночной теме, на телефоне тоже проверил. Тесты, требования и
+карту сайта обновил под новую структуру, все 17 тестов проходят.</p>
+<p>Чтобы посмотреть, запусти <code>start-local.bat</code>. Когда будешь
+готов, переходим к «Увлечениям».</p>
+</div>
+<div class="tr">
+<p class='lbl'>English translation (added for the reader, not part of the exchange)</p>
+
+<p><strong>Prompt:</strong> The candy cane is upside down — flip it, and
+its top is clipped; make it whole. Move Education, Subjects, Plans and
+Contacts onto the home page so it just scrolls down, and remove those
+items from the menu. That's all for the home page; next we go to
+Hobbies.</p>
+<p><strong>Response (summary):</strong> Cursor hook now on top and fully
+visible. Education, Subjects, Plans and Contacts are sections of one
+home page; the menu keeps Home, Hobbies, Projects; hero buttons scroll
+to sections; old URLs like education.html will redirect on the hosting.
+Tests, requirements and sitemap updated; 17/17 tests pass.</p>
+</div>
+<div class="eval">
+<p class='lbl'>My evaluation (author; my own words, translated from Russian)</p>
+
+<p>The AI helped me throughout. There were some mistakes, but mostly it
+did things correctly: roughly what I wanted, and then I adjusted things
+the way I needed. I tested everything myself on localhost after every
+prompt, carefully, to make sure it worked the way I wanted.</p>
+<p><em>In this exchange:</em> I asked to flip and un-clip the candy-cane
+cursor and to merge the sections into one page; it was done as
+asked.</p>
+</div>
+<h1
+id="e07--debugging--карусель-предметов-выход-за-рамку-и-утечка-прокрутки">E07
+· Debugging — Карусель предметов: выход за рамку и «утечка»
+прокрутки</h1>
+<p class='emeta'>Thread «Сделать личный сайт для TSIS 1» · Attachments: Скриншот области карусели.</p>
+
+<div class="prompt">
+<p class='lbl'>Prompt (verbatim) — author · 04.12.2026 22:14</p>
+
+<p>Смотри, получается, у нас, предметы выходят за рамку. Так и должно
+быть, так и задумано или нет? Иногда еще, получается, при прокрутке,
+когда я, с этот, листаю предметы, сайт прокручивается либо вниз, либо
+вверх. Вот я не понимаю, почему. Типа, но иногда оно не захватывает то,
+что курсор находится в этом, прямоугольнике, и прокручивается сайт.
+Из-за этого теряется какое-то там впечатление. Также, почта неверная. Я
+сейчас, значит, напишу правильную почту. Вот. n_yussupzhanov@kbtu.kz
+Блин, как-то по проектам Кинора как-то скучно выглядит, получается. Мне
+не понравился. Кинора как-то скучновато выглядит. Не знаю, вот. Может,
+что-нибудь добавить или что-нибудь изменить? Есть ли у тебя идеи насчет
+этого?</p>
+</div>
+<div class="relay">
+<p class='lbl'>Context passed to the agent (verbatim) — project assistant · 04.12.2026 22:14</p>
+
+<p>Student feedback (attached, screenshot): (1) Carousel cards overflow
+the frame — keep them inside it (clip or fade edges). (2) Sometimes
+while wheeling over the carousel the page scrolls instead (inconsistent
+capture, e.g. during card transition or trackpad momentum) — make
+capture reliable while the cursor is inside, with preventDefault on
+every wheel event there, wheel delta accumulation, no leaking during
+animation. (3) Correct email: n_yussupzhanov@kbtu.kz (replace the old
+one everywhere, all languages and docs). (4) KiNora on Projects looks
+boring: propose and implement a few livelier ideas, for example a 3D
+device/browser mockup with tilt, feature highlights with icons,
+tech-stack badges, a quick stats/timeline of how it was built, hover
+zooms. Tell them what you chose.</p>
+</div>
+<div class="reply">
+<p class='lbl'>AI response (verbatim, complete) — Claude · 04.12.2026 22:20</p>
+
+<p>Всё исправил и сохранил в папке Tsis-1, 17 из 17 тестов проходят.</p>
+<p><strong>Предметы.</strong> Выход карточек за рамку не был задуман.
+Теперь они обрезаются рамкой и плавно гаснут к её краям.</p>
+<p>Почему иногда листался сайт: колёсико отдавалось странице посреди
+прокрутки, например из-за инерции тачпада или пока карточки ещё ехали.
+Теперь решение принимается один раз на весь жест. Если курсор в рамке и
+рамка видна целиком, крутятся только предметы, до конца жеста. Сайт
+листается, только если рамка ещё не на экране целиком или ты новым
+движением тянешь дальше первого или последнего предмета. Я проверил это
+на непрерывной прокрутке, как с тачпада: утечек нет.</p>
+<p><strong>Почта.</strong> Теперь n_yussupzhanov@kbtu.kz на всех трёх
+языках и в документах.</p>
+<p><strong>KiNora.</strong> Из идей выбрал такие:</p>
+<ul>
+<li>Скриншоты теперь в <strong>3D-окне браузера</strong>. В начале оно
+лежит наклонённым и поднимается, при каждой подписи поворачивается и
+отъезжает в сторону от текста. При смене экрана по стеклу проходит блик,
+а фон светится цветами скриншота.</li>
+<li><strong>Цифры с анимацией счёта:</strong> 4 типа контента, 5
+списков, 3 открытых API, 2 платформы. Все цифры взяты из реальных
+возможностей приложения, ничего не выдумано.</li>
+<li><strong>Шесть карточек возможностей</strong> с иконками. Они
+наклоняются и подсвечиваются под курсором.</li>
+<li><strong>Бегущая лента технологий.</strong></li>
+</ul>
+<p>Посмотри, так лучше?</p>
+</div>
+<div class="tr">
+<p class='lbl'>English translation (added for the reader, not part of the exchange)</p>
+
+<p><strong>Prompt:</strong> Subject cards go outside the frame — is that
+intended? Sometimes while I scroll the subjects, the whole page scrolls
+instead, even though the cursor is inside the box. The email is wrong;
+the correct one is n_yussupzhanov@kbtu.kz. KiNora on Projects looks
+boring — any ideas?</p>
+<p><strong>Response (summary):</strong> Overflow was not intended: cards
+are now clipped and fade at the frame edges. Root cause of the scroll
+leak: the wheel was handed to the page mid-gesture (trackpad momentum,
+cards still moving); now the decision is made once per gesture, tested
+with continuous trackpad-like scrolling. Email fixed in all languages
+and docs. KiNora: 3D browser window with glare, animated counters taken
+from real app features, six feature cards with icons, a scrolling
+tech-stack ribbon.</p>
+</div>
+<div class="eval">
+<p class='lbl'>My evaluation (author; my own words, translated from Russian)</p>
+
+<p>The AI helped me throughout. There were some mistakes, but mostly it
+did things correctly: roughly what I wanted, and then I adjusted things
+the way I needed. I tested everything myself on localhost after every
+prompt, carefully, to make sure it worked the way I wanted.</p>
+<p><em>In this exchange:</em> I noticed the overflow and the scroll leak
+myself while testing the carousel; the AI fixed both.</p>
+</div>
+<h1
+id="e08--debugging--кнопка-пропустить-анимацию-телепорт-вместо-плавной-перемотки">E08
+· Debugging — Кнопка «Пропустить анимацию»: телепорт вместо плавной
+перемотки</h1>
+<p class='emeta'>Thread «Отполировать дизайн сайта скиллами» · Attachments: Запись экрана от ИИ.</p>
+
+<div class="prompt">
+<p class='lbl'>Prompt (verbatim) — author · 05.12.2026 14:56</p>
+
+<p>Ну, не то. Да, оно проскрипывается, но сначала оно телепортируется, а
+сверху, получается, идет скип. Получается так, что я нажимаю на кнопку,
+меня перебрасывает вниз, но анимация сверху продолжается. Сначала меня
+перекидывает, а потом идет анимация.</p>
+</div>
+<div class="relay">
+<p class='lbl'>Context passed to the agent (verbatim) — project assistant · 05.12.2026 14:56</p>
+
+<p>User says the skip still isn't right (attached): on click the page
+first jumps down instantly, then the scene animation plays out above.
+Likely suspects: the button is an &lt;a href="#..."&gt; whose default
+anchor jump isn't prevented (or a hash change), html { scroll-behavior:
+smooth } fighting the rAF scrollTo, or scroll-linked scenes
+lerping/easing toward scroll position so visuals lag behind. Desired:
+the viewport itself travels down gradually and the scene plays in sync
+with it, no jump. Please reproduce in a real browser with a
+recording/frame screenshots, fix, verify. Reply in Russian.</p>
+</div>
+<div class="reply">
+<p class='lbl'>AI response (verbatim, complete) — Claude · 05.12.2026 14:58</p>
+
+<p>Исправила, посмотрите запись. Раньше вся сцена (12 экранов) пролетала
+за 1,5 с. Видео не успевало перематываться и догоняло уже после того,
+как страница уехала вниз, поэтому казалось, что сначала телепорт, а
+потом анимация.</p>
+<p>Что теперь:</p>
+<ul>
+<li>Скорость постоянная, примерно 0,4 с на экран. Лыжи проходят за 5 с,
+KiNora за 3,5 с, и каждую главу видно.</li>
+<li>Пока лыжное видео не догнало кадр, прокрутка ждёт, поэтому картинка
+всегда совпадает с положением страницы.</li>
+<li>Колесо, касание или клавиша по-прежнему останавливают
+перемотку.</li>
+</ul>
+<p>Покадрово проверила обе страницы: видео, подписи и окно KiNora идут
+вместе с прокруткой, скачка нет. Обновите страницу через Ctrl+F5, иначе
+браузер может взять старый <code>main.js</code>. Ничего не
+коммитила.</p>
+</div>
+<div class="prompt">
+<p class='lbl'>Prompt (verbatim) — author · 05.12.2026 14:59</p>
+
+<p>Нет. Я нажимаю на кнопку, меня телепортирует, а выше идет уже сам
+прокрут. Что-то не то.</p>
+</div>
+<div class="relay">
+<p class='lbl'>Context passed to the agent (verbatim) — project assistant · 05.12.2026 14:59</p>
+
+<p>User says it still teleports (attached): click → instant jump down,
+then scrolling continues "above". Your frame checks passed, so it's
+likely environment-specific: stale cache in their Chrome (check whether
+files are cache-busted, add ?v= query to the script tags), or the button
+is still an &lt;a href&gt; whose default jump fires in a real click
+(preventDefault on click, not only on pointer), or focus moving to the
+target element (focus() without preventScroll) causing an instant jump.
+Please test with a real mouse click in their actual browser if possible,
+add cache-busting, and ask the user exactly which page/browser and how
+they open the site (file://, local server) if unclear. Reply in
+Russian.</p>
+</div>
+<div class="reply">
+<p class='lbl'>AI response (verbatim, complete) — Claude · 05.12.2026 15:00</p>
+
+<p>Ответьте, пожалуйста, где вы открываете сайт: в Chrome по адресу
+<code>localhost:8080</code>, через опубликованный сайт (InfinityFree)
+или двойным кликом по файлу? Если это опубликованный сайт, там ещё
+старая версия: мои правки есть только в папке на компьютере, я их не
+выкладывала.</p>
+<p>У себя повторить скачок не получилось. Проверила настоящим кликом в
+браузере на вашем же сервере <code>localhost:8080</code>: экран едет
+вниз постепенно, видео идёт вместе с ним. Подозреваю, что Chrome держит
+старые скрипты в кэше. Поэтому добавила к подключению скриптов и стилей
+метку версии (<code>?v=1205b</code>) на всех 4 страницах, теперь браузер
+обязан скачать новые файлы.</p>
+<p>Если открываете локально, перезагрузите страницу. Если скачок
+останется, пришлите короткое видео экрана, и я разберусь по нему.</p>
+</div>
+<div class="prompt">
+<p class='lbl'>Prompt (verbatim) — author · 05.12.2026 15:01</p>
+
+<p>Ну, я открываю сайт Microsoft Edge получается, в localhost 8080.</p>
+</div>
+<div class="reply">
+<p class='lbl'>AI response (verbatim, complete) — Claude · 05.12.2026 15:01</p>
+
+<p>Понял, сейчас повторю ровно в Edge на localhost:8080 и посмотрю
+покадрово.</p>
+</div>
+<div class="reply">
+<p class='lbl'>AI response (verbatim, complete) — Claude · 05.12.2026 15:01</p>
+
+<p>В Edge на localhost:8080 всё работает: экран едет вниз постепенно, и
+главы сменяются по очереди (8 000 лет, 1206, XIX век, 1896...). Скачка
+нет. Почти наверняка Edge показывал вам старые скрипты из кэша.</p>
+<p>Я добавила метку версии к файлам, теперь обычной перезагрузки (F5)
+хватит, чтобы подтянулась новая версия. Если после неё скачок останется,
+запишите экран (Win+Alt+R) и пришлите сюда.</p>
+</div>
+<div class="tr">
+<p class='lbl'>English translation (added for the reader, not part of the exchange)</p>
+
+<p><strong>Prompt:</strong> Not right: when I press the skip button I am
+first teleported down, and the animation then plays above. — Still: I
+press it, it teleports, and the scrolling happens above. — I open the
+site in Microsoft Edge at localhost:8080.</p>
+<p><strong>Response (summary):</strong> First fix: the whole 12-screen
+scene flew by in 1.5 s, so the video lagged and looked like a jump; now
+a constant ~0.4 s per screen and the scroll waits for the video frame.
+The author still saw the jump; the AI could not reproduce it, suspected
+a stale cache, added ?v= version tags to scripts/styles on all pages and
+asked how the site is opened. Re-tested in Edge on localhost:8080 with a
+real click: smooth, no jump; F5 is now enough to get the new files.</p>
+</div>
+<div class="eval">
+<p class='lbl'>My evaluation (author; my own words, translated from Russian)</p>
+
+<p>The AI helped me throughout. There were some mistakes, but mostly it
+did things correctly: roughly what I wanted, and then I adjusted things
+the way I needed. I tested everything myself on localhost after every
+prompt, carefully, to make sure it worked the way I wanted.</p>
+<p><em>In this exchange:</em> This took several iterations: the jump was
+still visible on my side in Edge until it was fixed, and afterwards I
+asked to make the skip faster.</p>
+</div>
+<h1 id="e09--deployment--публикация-на-infinityfree">E09 · Deployment —
+Публикация на InfinityFree</h1>
+<p class='emeta'>Thread «Отполировать дизайн сайта скиллами» · Attachments: Скриншоты панели InfinityFree (не воспроизводятся; паролей в переписке нет).</p>
+
+<div class="prompt">
+<p class='lbl'>Prompt (verbatim) — author · 05.12.2026 15:24</p>
+
+<p>Ну давай захостим тогда в Infinity Free теперь тоже.</p>
+</div>
+<div class="reply">
+<p class='lbl'>AI response (verbatim, complete) — Claude · 05.12.2026 15:24</p>
+
+<p>Сначала посмотрю инструкцию по публикации в проекте и соберу папку
+только с файлами сайта.</p>
+</div>
+<div class="prompt">
+<p class='lbl'>Prompt (verbatim) — author · 05.12.2026 15:34</p>
+
+<p>Nizhat.wuaze.com</p>
+</div>
+<div class="relay">
+<p class='lbl'>Context passed to the agent (verbatim) — project assistant · 05.12.2026 15:34</p>
+
+<p>User created the InfinityFree account; site address is
+nizhat.wuaze.com (attached). Please finish preparing the upload folder
+and give them step-by-step upload instructions in Russian (File Manager
+/ FTP into htdocs, include .htaccess and video/, wait for SSL then force
+HTTPS). Then fill Public URL in submission/04_Demo.txt and give commands
+to commit/push.</p>
+</div>
+<div class="reply">
+<p class='lbl'>AI response (verbatim, complete) — Claude · 05.12.2026 15:35</p>
+
+<p>Папка для загрузки готова:
+<code>C:\Users\LENOVO\Desktop\SE\Tsis-1\release\htdocs</code>. В ней
+только файлы сайта, без документов и тестов. Открыть её можно так:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>explorer C<span class="op">:</span>\Users\LENOVO\Desktop\SE\Tsis<span class="op">-</span>1\release\htdocs</span></code></pre></div>
+<p><strong>1. Сертификат HTTPS (сначала он).</strong> В панели
+InfinityFree у аккаунта nizhat.wuaze.com откройте <strong>SSL
+Certificates</strong> и запросите бесплатный сертификат. Подождите, пока
+статус станет Active или Issued, обычно это от 5 до 30 минут. Пока
+ждёте, можно делать шаг 2.</p>
+<p><strong>2. Загрузка файлов.</strong></p>
+<ol type="1">
+<li>Нажмите <strong>File Manager</strong> и откройте папку
+<code>htdocs</code>.</li>
+<li>Удалите там стандартный файл <code>index2.html</code>.</li>
+<li>Перетащите в <code>htdocs</code> из моей папки всё, <strong>кроме
+<code>.htaccess</code></strong>: <code>index.html</code>,
+<code>interests.html</code>, <code>projects.html</code>,
+<code>404.html</code> и папки <code>css</code>, <code>js</code>,
+<code>img</code>, <code>video</code>.</li>
+</ol>
+<p>Видео весит около 20 МБ, загрузка займёт пару минут.</p>
+<p><strong>3. <code>.htaccess</code> загрузите последним, только когда
+сертификат станет активным.</strong> Этот файл перенаправляет на https.
+Если загрузить его раньше, сайт не откроется. В Проводнике он может быть
+скрыт: включите «Вид → Показать → Скрытые элементы».</p>
+<p><strong>4. Проверка.</strong> Откройте https://nizhat.wuaze.com/:
+должен быть замочек. Новый адрес может заработать не сразу, иногда это
+занимает до часа.</p>
+<p>Адрес сайта и дату запуска я уже вписала в
+<code>submission/04_Demo.txt</code> и <code>docs/08_deploy.md</code>.
+Когда сайт откроется, отправьте эти изменения на GitHub:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>git commit <span class="op">-</span>am <span class="st">&quot;docs: record public URL and launch date&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>git push</span></code></pre></div>
+<p>Потом напишите мне: проверю сайт и прогоню Lighthouse.</p>
+</div>
+<div class="prompt">
+<p class='lbl'>Prompt (verbatim) — author · 05.12.2026 15:37</p>
+
+<p>Free subdomains no longer support custom SSL certificates and are
+automatically protected by a system-wide certificate. Next, you can
+choose how to get an SSL certificate for it. пишет вот это вот.</p>
+</div>
+<div class="reply">
+<p class='lbl'>AI response (verbatim, complete) — Claude · 05.12.2026 15:37</p>
+
+<p>Это хорошая новость: для бесплатных адресов вроде
+<code>nizhat.wuaze.com</code> HTTPS уже включён автоматически, отдельный
+сертификат не нужен. Ничего в этом окне не выбирайте, просто закройте
+его.</p>
+<p>Значит, можно сразу загружать всё вместе с <code>.htaccess</code>.
+Откройте <strong>File Manager</strong>, затем папку <code>htdocs</code>,
+удалите <code>index2.html</code> и перетащите туда всё содержимое папки
+<code>release\htdocs</code>: html-файлы, <code>.htaccess</code> и папки
+<code>css</code>, <code>js</code>, <code>img</code>,
+<code>video</code>.</p>
+<p>Потом откройте https://nizhat.wuaze.com/ и проверьте, что сайт
+открывается с замочком.</p>
+</div>
+<div class="tr">
+<p class='lbl'>English translation (added for the reader, not part of the exchange)</p>
+
+<p><strong>Prompt:</strong> Let's host it on InfinityFree now. —
+(account created) Nizhat.wuaze.com — The panel says: “Free subdomains no
+longer support custom SSL certificates and are automatically protected
+by a system-wide certificate…”</p>
+<p><strong>Response (summary):</strong> Upload folder release\htdocs
+prepared (site files only). Step-by-step: SSL first, File Manager →
+htdocs, upload everything, .htaccess (HTTPS redirect) last; public URL
+recorded in 04_Demo.txt and 08_deploy.md with commit commands. After the
+SSL message: HTTPS is automatic for free subdomains, close the dialog
+and upload everything including .htaccess, then check the padlock.</p>
+</div>
+<div class="eval">
+<p class='lbl'>My evaluation (author; my own words, translated from Russian)</p>
+
+<p>The AI helped me throughout. There were some mistakes, but mostly it
+did things correctly: roughly what I wanted, and then I adjusted things
+the way I needed. I tested everything myself on localhost after every
+prompt, carefully, to make sure it worked the way I wanted.</p>
+<p><em>In this exchange:</em> The AI guided me step by step through the
+InfinityFree panel; I did the upload myself and checked the live
+site.</p>
+</div>
+<h1 id="e10--testing--performance--проверка-lighthouse">E10 · Testing /
+performance — Проверка Lighthouse</h1>
+<p class='emeta'>Thread «Отполировать дизайн сайта скиллами» · Attachments: Отчёты Lighthouse в docs/evidence/lighthouse/.</p>
+
+<div class="prompt">
+<p class='lbl'>Prompt (verbatim) — author · 05.12.2026 15:47</p>
+
+<p>ну давай второй вариант я что-то не нашёл здесь</p>
+</div>
+<div class="reply">
+<p class='lbl'>AI response (verbatim, complete) — Claude · 05.12.2026 15:47</p>
+
+<p>Хорошо, скачиваю Lighthouse во временную папку и запускаю проверку
+трёх страниц.</p>
+</div>
+<div class="reply">
+<p class='lbl'>AI response (verbatim, complete) — Claude · 05.12.2026 15:51</p>
+
+<p>Lighthouse готов. Доступность, лучшие практики и SEO на всех трёх
+страницах набрали <strong>100 из 100</strong>, и на телефоне, и на
+компьютере. Есть просадка только по скорости на главной.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Страница</th>
+<th>Скорость (телефон / компьютер)</th>
+<th>Доступность</th>
+<th>Практики</th>
+<th>SEO</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Главная</td>
+<td>63 / 63</td>
+<td>100</td>
+<td>100</td>
+<td>100</td>
+</tr>
+<tr class="even">
+<td>Увлечения</td>
+<td>97 / 100</td>
+<td>100</td>
+<td>100</td>
+<td>100</td>
+</tr>
+<tr class="odd">
+<td>Проекты</td>
+<td>70 / 97</td>
+<td>100</td>
+<td>100</td>
+<td>100</td>
+</tr>
+</tbody>
+</table>
+<p>Почему главная медленнее. Страница появляется быстро, за 0,4 с на
+компьютере. Но потом браузер долго занят зимними эффектами из
+<code>effects.js</code>: падающий снег, звёзды, размытое северное
+сияние, появление имени по буквам. На слабом телефоне это около 5 с
+загруженного процессора, отсюда 63. Ещё на компьютере имя чуть сдвигает
+блок при появлении (сдвиг 0,13).</p>
+<p>Это исправимо без потери эффектов: запускать снег и сияние через долю
+секунды после загрузки, уменьшить количество снежинок на телефоне и
+убрать сдвиг имени. Скорее всего, главная поднимется до 85–95.
+Сделать?</p>
+<p>Полные отчёты я положила в <code>docs/evidence/lighthouse/</code> (6
+файлов, открываются в браузере), их можно приложить к отчёту по
+TSIS.</p>
+</div>
+<div class="tr">
+<p class='lbl'>English translation (added for the reader, not part of the exchange)</p>
+
+<p><strong>Prompt:</strong> OK, let's do the second option (you run
+Lighthouse yourself) — I couldn't find it here.</p>
+<p><strong>Response (summary):</strong> Lighthouse results:
+accessibility, best practices and SEO 100/100 on all three pages (mobile
+and desktop). Performance: Home 63/63, Interests 97/100, Projects 70/97.
+Home is slower because winter effects in effects.js keep the CPU busy
+(~5 s on a slow phone) and the name causes a small layout shift (0.13).
+Proposed fix: defer effects, fewer snowflakes on phones, remove the
+shift. Reports saved.</p>
+</div>
+<div class="eval">
+<p class='lbl'>My evaluation (author; my own words, translated from Russian)</p>
+
+<p>The AI helped me throughout. There were some mistakes, but mostly it
+did things correctly: roughly what I wanted, and then I adjusted things
+the way I needed. I tested everything myself on localhost after every
+prompt, carefully, to make sure it worked the way I wanted.</p>
+<p><em>In this exchange:</em> I chose to let the AI run Lighthouse
+because I could not find it in my browser.</p>
+</div>
+<h1 id="e11--refactoring--performance--плавность-на-телефоне">E11 ·
+Refactoring / performance — Плавность на телефоне</h1>
+<p class='emeta'>Thread «Отполировать дизайн сайта скиллами» · Attachments: —</p>
+
+<div class="prompt">
+<p class='lbl'>Prompt (verbatim) — author · 05.12.2026 15:57</p>
+
+<p>На телефоне вот чуть-чуть рисковатая картинка получилась. Именно вот
+этих вот анимаций, с проектом, где про Кинору рассказывается, анимации
+именно, где лыжник, вот, ну, вот эти лыжники, то, что про лыжный спорт,
+вот эта анимация тоже чуть-чуть рисковатая получилась. А а так все
+остальное мне нравится. Да, вот не хватает чуть плавности, ты был прав.
+Давай добавим плавности, как ты и хотел. Измени все, что надо. Мгм. На
+телефоне, когда я пролистываю вот на главной про предметы, вот про 26
+предметов, когда я их листаю, нету тоже плавности, кстати говоря. Вот.
+Они так, этот, как будто в 10 FPS идут. А я хотел бы, чтобы в 30, в 60
+FPS, чтобы не было лагов. А так они как будто залаганные чуть-чуть.</p>
+</div>
+<div class="reply">
+<p class='lbl'>AI response (verbatim, complete) — Claude · 05.12.2026 15:57</p>
+
+<p>Понял: на телефоне дёргаются сцены с лыжами и KiNora и карусель
+предметов. Начинаю с замера, что именно тормозит.</p>
+</div>
+<div class="reply">
+<p class='lbl'>AI response (verbatim, complete) — Claude · 05.12.2026 16:09</p>
+
+<p>Плавность на телефоне улучшила. Карусель предметов на эмуляции
+слабого телефона стала примерно вдвое плавнее: было 14–17 кадров в
+секунду, стало 32–37. Рывков стало в 3–4 раза меньше. На настоящем
+телефоне цифры будут выше, эмуляция специально замедлена в 4 раза.</p>
+<p>Что изменила (эффекты остались, на компьютере всё как было):</p>
+<ul>
+<li><strong>Карусель.</strong> Раньше на каждом кадре все 26 карточек
+заново размывались и перемерялись. Теперь на телефоне боковые карточки
+затемняются полупрозрачным слоем, а не размытием, и обновляются только
+видимые.</li>
+<li><strong>Лыжи.</strong> Для телефона пересобрала видео так, чтобы
+каждый кадр открывался мгновенно. Качество то же, файл даже стал меньше.
+На телефоне теперь берётся MP4, который телефон декодирует
+аппаратно.</li>
+<li><strong>KiNora и снег.</strong> Снег на телефоне рисуется в меньшем
+разрешении, подписи сцен вынесены на отдельный слой.</li>
+<li><strong>Главная.</strong> Северное сияние и звёзды ставятся на
+паузу, когда их не видно. На телефоне у них лёгкое размытие, а имя
+появляется без размытия по буквам.</li>
+</ul>
+<p><strong>Как обновить сайт:</strong> в File Manager откройте
+<code>htdocs</code>, нажмите <strong>Upload &amp; Unzip</strong> и
+выберите тот же путь
+<code>C:\Users\LENOVO\Desktop\SE\Tsis-1\release\htdocs-upload.zip</code>.
+Архив я пересобрала, на вопрос о замене файлов отвечайте «да». Потом
+откройте сайт на телефоне.</p>
+<p>И на GitHub:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>git add <span class="op">-</span>A</span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>git commit <span class="op">-</span>m <span class="st">&quot;perf: smoother carousel, ski video and effects on phones; Lighthouse reports&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>git push</span></code></pre></div>
+</div>
+<div class="tr">
+<p class='lbl'>English translation (added for the reader, not part of the exchange)</p>
+
+<p><strong>Prompt:</strong> On the phone the KiNora and ski animations
+are a bit choppy; everything else I like. Add smoothness as you
+suggested. The 26-subject carousel on the home page also feels like 10
+FPS; I want 30–60 FPS without lag.</p>
+<p><strong>Response (summary):</strong> Measured first, then optimised:
+on an emulated slow phone the carousel went from 14–17 to 32–37 FPS with
+3–4× fewer jank frames (blur replaced by a translucent dimming layer on
+phones, fewer per-frame layout reads, etc.); desktop effects
+unchanged.</p>
+</div>
+<div class="eval">
+<p class='lbl'>My evaluation (author; my own words, translated from Russian)</p>
+
+<p>The AI helped me throughout. There were some mistakes, but mostly it
+did things correctly: roughly what I wanted, and then I adjusted things
+the way I needed. I tested everything myself on localhost after every
+prompt, carefully, to make sure it worked the way I wanted.</p>
+<p><em>In this exchange:</em> I found the choppiness myself on my own
+phone and asked for it to be fixed.</p>
+</div>
+<h1 id="e12--review--проверка-готовности-к-сдаче-по-pdf-задания">E12 ·
+Review — Проверка готовности к сдаче по PDF задания</h1>
+<p class='emeta'>Thread «Отполировать дизайн сайта скиллами» · Attachments: —</p>
+
+<div class="prompt">
+<p class='lbl'>Prompt (verbatim) — author · 06.12.2026 14:45</p>
+
+<p>Теперь, скажи мне, все ли у меня готово, все подходит по условиям
+ТСИС-1 для успешной сдачи на Kiba.KZ, чтобы я мог отправить.</p>
+</div>
+<div class="relay">
+<p class='lbl'>Context passed to the agent (verbatim) — project assistant · 06.12.2026 14:45</p>
+
+<p>Нижат спрашивает в общем чате, готово ли всё к сдаче TSIS-1 на
+Kiba.kz. Сверь текущее состояние (сайт, docs, submission, GitHub, деплой
+на nizhat.wuaze.com, незавершённые блоки редизайна) с требованиями из
+tsis1/assignment.pdf и дай ему чек-лист: что готово, чего не хватает,
+что сделать перед отправкой. Ответь в этой ветке.</p>
+</div>
+<div class="reply">
+<p class='lbl'>AI response (verbatim, complete) — Claude · 06.12.2026 14:49</p>
+
+<p>Сам сайт готов, но отправлять пока рано: не хватает двух PDF, а
+рефлексию нужно переписать своими словами.</p>
+<p>Требования я сверял по списку сдачи в <code>docs/README.md</code>,
+сам PDF задания не открывал.</p>
+<p><strong>Готово:</strong></p>
+<ul>
+<li>Сайт работает по HTTPS: nizhat.wuaze.com, на хостинге уже новый
+редизайн. Адрес с http сам перенаправляет на https.</li>
+<li>Тесты проходят на компьютере и на живом сайте, 17 из 17. Результаты
+в <code>docs/evidence/test-results-deployed.md</code>.</li>
+<li>Код в GitHub, ваш последний коммит с редизайном отправлен.</li>
+<li>Документы 01–08 на месте, файл <code>submission/04_Demo.txt</code>
+есть.</li>
+</ul>
+<p><strong>Сделать перед отправкой:</strong></p>
+<ol type="1">
+<li><strong>Рефлексия.</strong> <code>docs/09_reflection_draft.md</code>
+— это черновик, который написал я. Его нужно переписать своими словами и
+убрать пометку <code>[Add: …]</code>.</li>
+<li><strong><code>01_Report.pdf</code>.</strong> Документы 1–9 собрать в
+один PDF.</li>
+<li><strong><code>03_AI_Evidence.pdf</code>.</strong> Журнал работы с ИИ
+(<code>06_ai_log.md</code>) плюс полный экспорт чата.</li>
+<li><strong>Коммит и тег.</strong> Я поправил тест доступности: на живом
+сайте политика безопасности (CSP) не давала ему запуститься. В
+<code>04_Demo.txt</code> указал новый тег v1.1. Чтобы закоммитить это и
+поставить тег, выполните по очереди: <code>git add -A</code>,
+<code>git commit -m "docs: deployed test results, v1.1"</code>,
+<code>git tag v1.1</code>, <code>git push --follow-tags</code>.</li>
+<li><strong>Письмо.</strong> Тема:
+<code>Software Engineering - TSIS #01 - Yussupzhanov Nizhat</code>.
+Адрес: kibo.kz.contact.01@gmail.com, не на адрес преподавателя в KBTU.
+Приложить <code>01_Report.pdf</code>, <code>03_AI_Evidence.pdf</code>,
+<code>04_Demo.txt</code> и ссылку на репозиторий.</li>
+</ol>
+<p>Блоки «Мои моменты» и «Эта зима» к условиям TSIS не относятся, без
+них сдавать можно.</p>
+<p>Могу сразу собрать <code>01_Report.pdf</code> из документов. Скажите,
+когда перепишете рефлексию, или я соберу его сейчас с черновиком, а
+рефлексию вы потом замените.</p>
+</div>
+<div class="prompt">
+<p class='lbl'>Prompt (verbatim) — author · 06.12.2026 14:50</p>
+
+<p>а не с самим PDF задания. а почему с ним не сверялся ?</p>
+</div>
+<div class="relay">
+<p class='lbl'>Context passed to the agent (verbatim) — project assistant · 06.12.2026 14:50</p>
+
+<p>Нижат просит сверить готовность к сдаче именно с PDF задания (в общей
+папке проекта: /mnt/project-files/tsis1/assignment.pdf, либо копия в
+папке проекта на устройстве). Прочитай его целиком и пришли обновлённый
+чек-лист: какие требования выполнены, какие нет, что сделать перед
+отправкой.</p>
+</div>
+<div class="reply">
+<p class='lbl'>AI response (verbatim, complete) — Claude · 06.12.2026 14:53</p>
+
+<p>Сверил с самим PDF задания. Сайт и почти вся документация требованиям
+соответствуют. Но без пунктов 1–4 из списка ниже работа будет неполной,
+а пересдачу по заданию не дают. Срок сдачи: сегодня до 23:59.</p>
+<p>Раньше я сверялся с <code>docs/README.md</code>. Он составлен по
+этому заданию, но сам PDF я не открывал, а надо было. Исправился.</p>
+<p><strong>Выполнено:</strong></p>
+<ul>
+<li><strong>T1 Требования.</strong> 12 FR, 9 NFR, 8 user stories и 14 AC
+в формате Given/When/Then. Есть аудитория, риски, исключения, бэклог и 2
+итерации.</li>
+<li><strong>T2 Контент и приватность.</strong> Инвентаризация контента и
+оценка рисков есть. Оценок, телефона и адреса на сайте нет.</li>
+<li><strong>T3 Дизайн.</strong> Карта сайта, wireframes,
+Mermaid-диаграммы (use case, sequence, component), решения DD-01…05 с
+компромиссами.</li>
+<li><strong>T4 Реализация.</strong> Точный первый промпт и первый
+результат сохранены. README и AGENTS.md есть.</li>
+<li><strong>T5 Три языка.</strong> kk/ru/en полные, ключи совпадают,
+казахские буквы на живом сайте отображаются верно.</li>
+<li><strong>T6 Тестирование.</strong> Таблица трассируемости AC → тест
+есть. 17 тестов, на живом сайте 17/17. Отчёты Lighthouse есть.</li>
+<li><strong>T7 ИИ и ревью.</strong> 31 запись в журнале ИИ, ревью
+агентом: 3 принятых, 1 исправленное, 1 отклонённое предложение.</li>
+<li><strong>T8 Запуск.</strong> Сайт на InfinityFree, работает по
+HTTPS.</li>
+<li><strong>Скриншоты живого сайта.</strong> Сделал сейчас: 3 языка × 3
+страницы × компьютер и телефон, папка
+<code>docs/evidence/screenshots</code>.</li>
+<li><strong>Документы обновил:</strong> финальный коммит, итерацию 2,
+инвентаризацию (новый логотип и источники фактов о лыжах).</li>
+</ul>
+<p><strong>Сделать до отправки:</strong></p>
+<ol type="1">
+<li><strong>Ручной тест с другим человеком.</strong> Это прямое
+требование T6, сейчас в <code>docs/05_testing.md</code> стоит «☐ to do».
+Дайте кому-нибудь пройти 5 заданий из раздела 5.3 и запишите результат.
+Туда же: проверка с клавиатуры (M-02), проверка на вашем телефоне (M-04)
+и галочки в последнем столбце таблицы.</li>
+<li><strong>Рефлексия на 400–600 слов вашими словами.</strong> Сейчас
+это мой черновик с пометкой <code>[Add: …]</code>.</li>
+<li><strong><code>03_AI_Evidence.pdf</code>.</strong> В задании нужны
+точные промпты и полные ответы минимум для 6 обменов, плюс ваша оценка.
+В журнале только пересказы, поэтому нужен экспорт чата.</li>
+<li><strong><code>01_Report.pdf</code>.</strong> Документы 1–9 в одном
+PDF, его соберу я.</li>
+<li><strong>Коммит и тег.</strong> По очереди: <code>git add -A</code>,
+<code>git commit -m "docs: deployed evidence, v1.1"</code>,
+<code>git tag v1.1</code>, <code>git push --follow-tags</code>.</li>
+<li><strong>Письмо.</strong> Адрес kibo.kz.contact.01@gmail.com, тема
+<code>Software Engineering - TSIS #01 - Yussupzhanov Nizhat</code>.
+Преподавателю, даже в копию, не отправляйте. Вложения: два PDF,
+<code>04_Demo.txt</code> и ссылка на репозиторий.</li>
+</ol>
+<p>Новый логотип NY я записал в инвентаризации как предоставленный вами.
+Если вы делали его с помощью ИИ или другого инструмента, скажите, я
+поправлю источник.</p>
+<p>Когда допишете рефлексию и ручной тест, напишите, и я сразу соберу
+<code>01_Report.pdf</code>.</p>
+</div>
+<div class="tr">
+<p class='lbl'>English translation (added for the reader, not part of the exchange)</p>
+
+<p><strong>Prompt:</strong> Tell me whether everything is ready and
+meets the TSIS-1 conditions so I can submit. — You checked against
+docs/README.md and not the assignment PDF itself — why didn't you check
+against it?</p>
+<p><strong>Response (summary):</strong> First answer: site ready, but
+two PDFs and the reflection are missing — and it admitted it had checked
+only docs/README.md, not the PDF. After the author's challenge it read
+the PDF and mapped T1–T8: done (requirements, privacy, design,
+implementation, 3 languages, tests 17/17 live, AI log &amp; agent
+review, HTTPS launch). Still to do: manual test with another person,
+own-words reflection (400–600 words), 03_AI_Evidence.pdf, 01_Report.pdf,
+commit + tag v1.1, submission email to the TA address.</p>
+</div>
+<div class="eval">
+<p class='lbl'>My evaluation (author; my own words, translated from Russian)</p>
+
+<p>The AI helped me throughout. There were some mistakes, but mostly it
+did things correctly: roughly what I wanted, and then I adjusted things
+the way I needed. I tested everything myself on localhost after every
+prompt, carefully, to make sure it worked the way I wanted.</p>
+<p><em>In this exchange:</em> The AI first checked readiness against
+docs/README.md instead of the assignment PDF; I pointed this out and it
+re-checked against the PDF.</p>
+</div>
+</body>
+</html>

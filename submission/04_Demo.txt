@@ -2,8 +2,8 @@ Software Engineering - TSIS #01 - Yussupzhanov Nizhat
 
 Public URL (HTTPS): https://nizhat.wuaze.com/
 Repository:         https://github.com/Nizhatt/SE_Tsis1_Personal_Website
-Final commit:       67880ae
-Release tag:        v1.0
+Final commit:       the commit tagged v1.1 on main
+Release tag:        v1.1 (v1.0 = first launch, 05.12.2026)
 Launch date:        05.12.2026
 Vibe coding platform / AI tool: Claude (Anthropic), Claude app project (agentic mode)
 

@@ -116,7 +116,7 @@ Changes after checkpoint #01/#02 (author's review of scope and content): name sp
 
 **Iteration 2 (04–06 Dec 2026) — quality → launch.**
 Goal: tests, accessibility and security fixes, agentic review, deployment.
-Changes after checkpoint #03/#04: 4 defects from the first test run fixed (doc 05); security headers added; review suggestions applied/rejected (doc 07). Pending: visual style update from the author's reference, manual user test, deployment (checkpoint #05).
+Changes after checkpoint #03/#04: 4 defects from the first test run fixed (doc 05); security headers added; review suggestions applied/rejected (doc 07). Then: deployment to InfinityFree (05.12.2026), drawn ski animation instead of the video, and the author's "Alpine Winter Edition" redesign (06.12.2026, doc 06 E-27…E-31). Pending: manual user test with another person (M-01).
 
 **Author feedback, 04 Dec 2026 (after the night-theme home page):** "move Education, Subjects, Plans and Contacts onto the home page so that it simply scrolls down, and remove them from the menu"; candy-cane cursor upside down and its hook clipped. → The four pages became sections of `index.html` (`#education`, `#subjects`, `#plans`, `#contact`, `#privacy`); the menu now has 3 items; old URLs redirect to the sections (`.htaccess`, 301); cursor redrawn upright with the hook on top. FR-04, FR-05, FR-08–FR-10, AC-02 and the tests were updated.
 
