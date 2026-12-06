@@ -39,7 +39,7 @@ Latest local result: [`evidence/test-results.md`](evidence/test-results.md) · f
 | T-07 | Mobile menu | toggle, `aria-expanded`, links visible, Escape closes | PASS |
 | T-08 | Form validation | empty submit → translated errors in each language, `aria-invalid`, focus to first error | PASS |
 | T-09 | Form | invalid email rejected; valid input → mailto prepared, success message | PASS |
-| T-10 | Accessibility | axe-core: no serious/critical violations on 9 page/language combinations | PASS (after D-02, D-03) |
+| T-10 | Accessibility | axe-core: no serious/critical violations, and text contrast measured on painted pixels (WCAG AA): 4 pages, day and night, Winter and Normal, desktop in 3 languages + phone in Russian (pixel contrast in Russian) | PASS (after D-02, D-03, D-08) |
 | T-11 | Accessibility | one h1, alt text, labels, skip link, `lang`, UTF-8 | PASS |
 | T-12 | Encoding | Kazakh letters ә ғ қ ң ө ұ ү і render, no mojibake | PASS |
 | T-13 | Content / privacy | 26 subjects, filter narrows list, no GPA/grade-like numbers | PASS |
@@ -91,3 +91,4 @@ Tester: Radmir Asimzhanov (friend of the author) · Date: 05.12.2026, evening ·
 | D-05 | Author/AI review | Russian text used slash forms "училась(ся)", "согласен(на)" | Rewritten in gender-neutral Russian | Manual review |
 | D-06 | T-10 flaky run | Contrast measured during a 0.2 s colour transition on the active menu item | Test waits 500 ms before measuring (real users see the final colours) | T-10 stable on 3 runs |
 | D-07 | Responsive check at 320 px and phone landscape 844×390 | Landscape: text card covered the skier; 320 px: card covered most of the scene; skier cut at the right edge at the end of the path | Small/short screens show a compact card (title + hint), full text moves below the scene; camera pans vertically on wide screens; path end moved inside the frame | Screenshots, T-06 extended to 5 sizes |
+| D-08 | Author, after release v1.2 | Day theme: unreadable text (menu over dark scenes, KiNora technology chips, project cards). The redesign rules overrode the day colours, and T-10 checked only the night theme | Redesign colours limited to the night theme, day colours added (style.css, section 18); weak spots found in the night theme fixed too | T-10 extended to both themes and seasons: fails on the old CSS, PASS on the new one |

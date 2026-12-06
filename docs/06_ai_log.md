@@ -185,6 +185,12 @@ Model: _fill in from the app's model selector_ · Dates: 04 Dec 2026 – … · 
 - **Not done yet (waiting for the author):** "My Moments" gallery and "This Winter" plans need the author's own photos and facts; a project detail view would need goals / roles the site does not have; nothing was invented.
 - **Verification:** Playwright screenshots 1366×768 and 390×844 in both seasons, `npm test` 17/17.
 
+### E-32 · Fix: unreadable text in the day theme
+- **Prompt:** «в светлом режиме, в некоторых моментах сайта есть нечитабельный, текст, который не видно» + 3 screenshots (KiNora chips, menu, project cards).
+- **AI mistake:** after the redesign (E-31) the AI did not look at the day theme, and the automated accessibility test opened only the night theme. The new rules had higher CSS specificity than the day colours.
+- **Output used:** redesign colours limited to the night theme, day colours for all new components, an almost opaque header; weak night spots fixed too (hero and 404 buttons, skip link, header over posters). The skills impeccable (contrast rules and its detector) and design-taste-frontend (one card style) were used as checklists.
+- **Verification:** T-10 now covers day / night and Winter / Normal and measures contrast on painted pixels; it fails on the old CSS and passes on the new one; screenshots at 1366×768 and 390×844; `npm test` 17/17.
+
 ### E-26 · Review (agentic code review) → see `07_agentic_review.md`
 
 ---

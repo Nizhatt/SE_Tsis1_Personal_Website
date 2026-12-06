@@ -223,20 +223,82 @@ await test("T-09", "Contact form: invalid email rejected, valid input builds a s
   return contacts ? "mailto prepared, status = ok" : "no contact email configured → clear error shown";
 });
 
-await test("T-10", "Accessibility: axe-core finds no serious/critical violations (all pages, 3 languages)", async () => {
-  const problems = [];
-  for (const f of PAGES) for (const l of LANGS) {
-    const p = await open(f, l);
-    await p.emulateMedia({ reducedMotion: "reduce" });
-    await p.waitForTimeout(500); // let CSS colour transitions finish before measuring contrast
-    await p.addScriptTag({ content: AXE });
-    const r = await p.evaluate(async () => (await axe.run(document, { resultTypes: ["violations"] })).violations
-      .filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id}(${v.nodes.length})`));
-    if (r.length) problems.push(`${f}?lang=${l}: ${r.join(" ")}`);
-    await p.close();
+/* Text contrast measured on the painted pixels. axe cannot judge text over gradients, images or translucent
+   glass (it reports "incomplete"), so: hide the text, take a screenshot, compare each text colour with what is behind it. */
+async function pixelContrast(p, decoder) {
+  const { width, height } = p.viewportSize(), bad = new Map();
+  const pageHeight = await p.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < pageHeight; y += Math.round(height * 0.8)) {
+    await p.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), y);
+    await p.waitForTimeout(300);
+    const items = await p.evaluate(() => {
+      const out = [], header = document.querySelector(".site-header"), headerBottom = header.getBoundingClientRect().bottom;
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n; (n = walker.nextNode());) {
+        const el = n.parentElement, cs = getComputedStyle(el);
+        if (!n.textContent.trim() || el.closest("script, style, noscript, [aria-hidden='true'], .visually-hidden, .skip-link")) continue;
+        if (!el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) || cs.backgroundClip === "text") continue;
+        const range = document.createRange(); range.selectNodeContents(n);
+        const r = range.getClientRects()[0];
+        if (!r || r.width < 4 || r.left < 0 || r.right > innerWidth || r.bottom > innerHeight || r.top < (header.contains(el) ? 0 : headerBottom)) continue;
+        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        if (hit && !hit.contains(el) && !el.contains(hit)) continue;
+        let alpha = 1; for (let e = el; e; e = e.parentElement) alpha *= +getComputedStyle(e).opacity;
+        const size = parseFloat(cs.fontSize);
+        out.push({ text: n.textContent.trim().slice(0, 30), sel: el.tagName.toLowerCase() + (el.classList[0] ? "." + el.classList[0] : "") + " in ." + (el.parentElement.classList[0] || el.parentElement.tagName),
+          color: cs.color, alpha, need: size >= 24 || (size >= 18.66 && +cs.fontWeight >= 700) ? 3 : 4.5, x: r.left, y: r.top, w: r.width, h: r.height });
+      }
+      return out;
+    });
+    const hide = await p.addStyleTag({ content: "*, *::before, *::after { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; transition: none !important; }" });
+    await p.waitForTimeout(60);
+    const png = (await p.screenshot()).toString("base64");
+    await hide.evaluate((e) => e.remove());
+    const ratios = await decoder.evaluate(async ([data, list, w]) => {
+      const img = new Image(); img.src = "data:image/png;base64," + data; await img.decode();
+      const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
+      const g = c.getContext("2d"), k = img.width / w; g.drawImage(img, 0, 0);
+      const lum = (rgb) => { const [R, G, B] = rgb.map((v) => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * R + 0.7152 * G + 0.0722 * B; };
+      return list.map((i) => {
+        const m = i.color.match(/[\d.]+/g).map(Number), a = (m[3] ?? 1) * i.alpha, v = [];
+        const d = g.getImageData(i.x * k, i.y * k, Math.max(1, i.w * k), Math.max(1, i.h * k)).data;
+        for (let q = 0; q < d.length; q += 28) {
+          const bg = [d[q], d[q + 1], d[q + 2]], A = lum(bg.map((z, j) => z * (1 - a) + m[j] * a)), B = lum(bg);
+          v.push((Math.max(A, B) + 0.05) / (Math.min(A, B) + 0.05));
+        }
+        return v.sort((x, z) => x - z)[Math.floor(v.length * 0.1)]; // the worst 10 % may be a snowflake
+      });
+    }, [png, items, width]);
+    items.forEach((i, n) => { if (ratios[n] < i.need) bad.set(i.sel, `${i.sel} "${i.text}" ${ratios[n].toFixed(2)}:1`); });
   }
+  return [...bad.values()];
+}
+
+await test("T-10", "Accessibility: axe-core (all pages, 3 languages) and painted text contrast, day and night themes, Winter and Normal", async () => {
+  const problems = [], decoder = await browser.newPage();
+  for (const theme of ["night", "day"]) for (const season of ["winter", "normal"]) {
+    for (const viewport of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) {
+      const context = await browser.newContext({ bypassCSP: true, reducedMotion: "reduce", viewport });
+      await context.addInitScript(([t, s]) => { localStorage.setItem("theme", t); localStorage.setItem("season", s); }, [theme, season]);
+      const desktop = viewport.width > 1000;
+      for (const f of [...new Set([...PAGES, "404.html"])]) for (const l of desktop ? LANGS : ["ru"]) {
+        const p = await open(f, l, { context });
+        await p.waitForTimeout(500); // let CSS colour transitions finish before measuring contrast
+        const where = `${f}?lang=${l} ${theme}/${season}/${viewport.width}`;
+        assert(await p.evaluate(([t, s]) => document.documentElement.dataset.theme === t && document.documentElement.dataset.season === s, [theme, season]), `theme not applied: ${where}`);
+        await p.addScriptTag({ content: AXE });
+        const r = await p.evaluate(async () => (await axe.run(document, { resultTypes: ["violations"] })).violations
+          .filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id}(${v.nodes.length}: ${v.nodes[0].target})`));
+        if (l === "ru") r.push(...await pixelContrast(p, decoder));
+        if (r.length) problems.push(`${where}: ${r.join("; ")}`);
+        await p.close();
+      }
+      await context.close();
+    }
+  }
+  await decoder.close();
   assert(problems.length === 0, problems.join(" | "));
-  return "9 page/language combinations, WCAG 2.x rules";
+  return "4 pages × day/night × Winter/Normal, desktop in 3 languages + phone; WCAG AA contrast on painted pixels";
 });
 
 await test("T-11", "Semantics: one <h1>, alt on every image, labelled inputs, skip link, lang + UTF-8 declared", async () => {

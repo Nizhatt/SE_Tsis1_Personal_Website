@@ -1592,23 +1592,23 @@ body.night {
   --glass-line: rgba(200, 199, 236, .22);
   background: radial-gradient(120% 60% at 50% 0%, #263654 0%, #10182E 62%) fixed, #10182E;
 }
-[data-season="normal"] body.night { background: linear-gradient(180deg, #172241 0%, #10182E 50%) fixed, #10182E; }
-body.night ::selection { background: rgba(165, 164, 213, .45); color: #fff; }
+[data-season="normal"]:where(:not([data-theme="day"])) body.night { background: linear-gradient(180deg, #172241 0%, #10182E 50%) fixed, #10182E; }
+:where(html:not([data-theme="day"])) body.night ::selection { background: rgba(165, 164, 213, .45); color: #fff; }
 body.night { caret-color: #A5A4D5; scrollbar-color: #5A648A #10182E; }
 body.night::-webkit-scrollbar-track { background: #10182E; }
 body.night::-webkit-scrollbar-thumb { background: #3b4670; border-color: #10182E; }
 body.night::-webkit-scrollbar-thumb:hover { background: #5A648A; }
-body.night .section-alt { background: linear-gradient(180deg, transparent, rgba(38, 54, 84, .45) 40%, transparent); }
-body.night .site-header { background: rgba(16, 24, 46, .62); }
-body.night .site-header.is-scrolled { border-bottom-color: rgba(165, 164, 213, .2); }
-body.night .nav-list a[aria-current="page"] { background: rgba(165, 164, 213, .18); color: #fff; box-shadow: inset 0 0 0 1px rgba(165, 164, 213, .42); }
-body.night .nav-list a:hover, body.night .nav-list a:focus-visible {
+:where(html:not([data-theme="day"])) body.night .section-alt { background: linear-gradient(180deg, transparent, rgba(38, 54, 84, .45) 40%, transparent); }
+:where(html:not([data-theme="day"])) body.night .site-header { background: rgba(16, 24, 46, .62); }
+:where(html:not([data-theme="day"])) body.night .site-header.is-scrolled { border-bottom-color: rgba(165, 164, 213, .2); }
+:where(html:not([data-theme="day"])) body.night .nav-list a[aria-current="page"] { background: rgba(165, 164, 213, .18); color: #fff; box-shadow: inset 0 0 0 1px rgba(165, 164, 213, .42); }
+:where(html:not([data-theme="day"])) body.night .nav-list a:hover, :where(html:not([data-theme="day"])) body.night .nav-list a:focus-visible {
   color: #fff; background: rgba(165, 164, 213, .12);
   text-shadow: 0 0 10px rgba(165, 164, 213, .9), 0 0 22px rgba(214, 166, 188, .45);
 }
 [data-season="normal"] body.night .nav-list a::after { display: none; }
 body.night .scroll-progress { background: linear-gradient(90deg, #A5A4D5, #D6A6BC, #F1E8E8); }
-body.night :focus-visible { outline-color: #A5A4D5; }
+:where(html:not([data-theme="day"])) body.night :focus-visible { outline-color: #A5A4D5; }
 body.night .brand img { border-radius: 9px; box-shadow: 0 0 0 1px rgba(165, 164, 213, .3), 0 0 14px rgba(165, 164, 213, .35); }
 
 /* season switch (next to the day/night switch) */
@@ -1640,7 +1640,7 @@ body.night .brand img { border-radius: 9px; box-shadow: 0 0 0 1px rgba(165, 164,
   background: radial-gradient(60% 70% at 62% 100%, rgba(214, 166, 188, .55), transparent 70%),
               radial-gradient(40% 50% at 20% 100%, rgba(165, 164, 213, .35), transparent 70%);
 }
-[data-season="normal"] .hero-night { background: linear-gradient(180deg, #10182E 0%, #1b2746 45%, #263654 75%, #5A648A 100%); }
+[data-season="normal"]:where(:not([data-theme="day"])) .hero-night { background: linear-gradient(180deg, #10182E 0%, #1b2746 45%, #263654 75%, #5A648A 100%); }
 [data-season="normal"] .hero-night::before { opacity: .45; }
 .aurora-band { opacity: .5; }
 .mist { background: radial-gradient(60% 60% at 30% 60%, rgba(165, 164, 213, .3), transparent 70%), radial-gradient(50% 60% at 75% 55%, rgba(214, 166, 188, .24), transparent 70%); }
@@ -1675,29 +1675,29 @@ body.night .brand img { border-radius: 9px; box-shadow: 0 0 0 1px rgba(165, 164,
 }
 
 /* glass cards everywhere: icy border, lavender glow, 3D tilt where .glass-tilt is set */
-body.night .card {
+:where(html:not([data-theme="day"])) body.night .card {
   background: var(--glass); border: 1px solid var(--glass-line);
   backdrop-filter: blur(12px) saturate(1.2); -webkit-backdrop-filter: blur(12px) saturate(1.2);
   box-shadow: inset 0 1px 0 rgba(241, 232, 232, .1), 0 22px 44px -28px rgba(0, 0, 0, .9);
   transition: transform .35s var(--ease), border-color .35s, box-shadow .35s;
 }
 @media (hover: hover) and (pointer: fine) {
-  body.night .card:hover {
+  :where(html:not([data-theme="day"])) body.night .card:hover {
     transform: translateY(-4px); border-color: rgba(165, 164, 213, .55);
     box-shadow: 0 0 0 1px rgba(165, 164, 213, .2), 0 0 30px -6px rgba(165, 164, 213, .5), 0 30px 50px -28px rgba(0, 0, 0, .95);
   }
 }
-body.night .card-feature { border-top: 1px solid var(--glass-line); background: linear-gradient(90deg, #A5A4D5, #D6A6BC) top / 100% 3px no-repeat, var(--glass); }
-body.night .fact, body.night .nav-card { background: var(--glass); border-color: var(--glass-line); }
-body.night .fact::before, body.night .nav-card::before { background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(165, 164, 213, .26), transparent 60%); }
-body.night .fact:hover, body.night .nav-card:hover, body.night .nav-card:focus-visible {
+:where(html:not([data-theme="day"])) body.night .card-feature { border-top: 1px solid var(--glass-line); background: linear-gradient(90deg, #A5A4D5, #D6A6BC) top / 100% 3px no-repeat, var(--glass); }
+:where(html:not([data-theme="day"])) body.night .fact, :where(html:not([data-theme="day"])) body.night .nav-card { background: var(--glass); border-color: var(--glass-line); }
+:where(html:not([data-theme="day"])) body.night .fact::before, :where(html:not([data-theme="day"])) body.night .nav-card::before { background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(165, 164, 213, .26), transparent 60%); }
+:where(html:not([data-theme="day"])) body.night .fact:hover, :where(html:not([data-theme="day"])) body.night .nav-card:hover, :where(html:not([data-theme="day"])) body.night .nav-card:focus-visible {
   border-color: rgba(165, 164, 213, .65);
   box-shadow: 0 0 0 1px rgba(165, 164, 213, .25), 0 0 30px -4px rgba(165, 164, 213, .5), 0 30px 50px -25px rgba(0, 0, 0, .9);
 }
 body.night .home-head h2::after { background: linear-gradient(90deg, #A5A4D5, #D6A6BC); width: 72px; }
-body.night .meta { color: #c8c7ec; }
-body.night .tag { background: rgba(165, 164, 213, .14); color: #e4e3f7; }
-body.night .text-link, body.night a { color: #c8c7ec; }
+:where(html:not([data-theme="day"])) body.night .meta { color: #c8c7ec; }
+:where(html:not([data-theme="day"])) body.night .tag { background: rgba(165, 164, 213, .14); color: #e4e3f7; }
+:where(html:not([data-theme="day"])) body.night .text-link, :where(html:not([data-theme="day"])) body.night a { color: #c8c7ec; }
 
 /* education timeline: a glowing line that draws itself in, dots light up one after another */
 body.night .timeline { border-left: 0; position: relative; }
@@ -1707,14 +1707,14 @@ body.night .timeline::before {
   transform-origin: 50% 0; transform: scaleY(var(--tl, 1)); transition: transform 1.4s var(--ease) .2s;
 }
 .js body.night .reveal:not(.is-visible) .timeline { --tl: 0; }
-body.night .timeline li::before { background: #10182E; border-color: #A5A4D5; box-shadow: 0 0 0 4px rgba(165, 164, 213, .14), 0 0 12px rgba(165, 164, 213, .6); }
-body.night .tl-year { color: #D6A6BC; }
+:where(html:not([data-theme="day"])) body.night .timeline li::before { background: #10182E; border-color: #A5A4D5; box-shadow: 0 0 0 4px rgba(165, 164, 213, .14), 0 0 12px rgba(165, 164, 213, .6); }
+:where(html:not([data-theme="day"])) body.night .tl-year { color: #D6A6BC; }
 
 /* plans: the glowing line fills while scrolling (main.js sets the fill), the horizon tag on each step */
 body.night .career-line { background: rgba(165, 164, 213, .16); }
 body.night .career-line-fill { background: linear-gradient(180deg, #A5A4D5, #D6A6BC); box-shadow: 0 0 14px rgba(165, 164, 213, .8); }
-body.night .career-dot { background: #172241; color: #F1E8E8; border: 2px solid #A5A4D5; box-shadow: 0 0 16px rgba(165, 164, 213, .55); }
-body.night .career-step:last-child .career-dot { background: linear-gradient(135deg, #A5A4D5, #D6A6BC); color: #10182E; border-color: transparent; }
+:where(html:not([data-theme="day"])) body.night .career-dot { background: #172241; color: #F1E8E8; border: 2px solid #A5A4D5; box-shadow: 0 0 16px rgba(165, 164, 213, .55); }
+:where(html:not([data-theme="day"])) body.night .career-step:last-child .career-dot { background: linear-gradient(135deg, #A5A4D5, #D6A6BC); color: #10182E; border-color: transparent; }
 .horizon-tag {
   display: inline-block; margin-bottom: .45rem; padding: .15rem .6rem; border-radius: 999px;
   font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
@@ -1772,17 +1772,17 @@ body.night .career-step:last-child .career-dot { background: linear-gradient(135
 .subject-flow.is-flow .sf-stage:hover { border-color: rgba(165, 164, 213, .18); background: rgba(165, 164, 213, .03); }
 .sf-btn:hover { background: rgba(165, 164, 213, .18); border-color: rgba(165, 164, 213, .5); }
 .subject-flow .area-prog { --area: #9fb4f0; } .subject-flow .area-math { --area: #A5A4D5; } .subject-flow .area-sys { --area: #9ad5d8; } .subject-flow .area-is { --area: #e8c79d; } .subject-flow .area-hum { --area: #D6A6BC; }
-body.night .filter button[aria-pressed="true"] { background: #A5A4D5; color: #10182E; border-color: #A5A4D5; }
-body.night .badge-progress { background: linear-gradient(90deg, #A5A4D5, #D6A6BC); color: #10182E; }
+:where(html:not([data-theme="day"])) body.night .filter button[aria-pressed="true"] { background: #A5A4D5; color: #10182E; border-color: #A5A4D5; }
+:where(html:not([data-theme="day"])) body.night .badge-progress { background: linear-gradient(90deg, #A5A4D5, #D6A6BC); color: #10182E; }
 @media (hover: none), (pointer: coarse), (max-width: 820px) {
   .subject-flow.is-flow .sf-card { background: linear-gradient(160deg, #36416a, #141d38); }
   .subject-flow.is-flow .subject-card.is-active .sf-card { box-shadow: 0 24px 40px -28px rgba(0, 0, 0, .9), 0 0 26px rgba(165, 164, 213, .5); }
 }
 
 /* contacts: dark glass list with lavender icons */
-body.night .contact-links li { background: var(--glass); border: 1px solid var(--glass-line); transition: border-color .3s, box-shadow .3s, transform .3s var(--ease); }
+:where(html:not([data-theme="day"])) body.night .contact-links li { background: var(--glass); border: 1px solid var(--glass-line); transition: border-color .3s, box-shadow .3s, transform .3s var(--ease); }
 @media (hover: hover) and (pointer: fine) {
-  body.night .contact-links li:hover { transform: translateX(4px); border-color: rgba(165, 164, 213, .6); box-shadow: 0 0 22px -6px rgba(165, 164, 213, .55); }
+  :where(html:not([data-theme="day"])) body.night .contact-links li:hover { transform: translateX(4px); border-color: rgba(165, 164, 213, .6); box-shadow: 0 0 22px -6px rgba(165, 164, 213, .55); }
 }
 
 /* candy cursor: a little bounce and a pink ring on click */
@@ -1848,20 +1848,71 @@ body.night .contact-links li { background: var(--glass); border: 1px solid var(-
 .ski-lever-fill { background: linear-gradient(180deg, #A5A4D5, #D6A6BC); }
 
 /* Projects: one card system — icy lavender border, lift + soft glow + image zoom on hover */
-body.night .game-card {
+:where(html:not([data-theme="day"])) body.night .game-card {
   background: linear-gradient(135deg, rgba(90, 100, 138, .3), rgba(38, 54, 84, .2) 55%), rgba(16, 24, 46, .7);
   border-color: var(--glass-line);
   transition: transform .4s var(--ease), border-color .4s, box-shadow .4s, opacity .9s var(--ease), filter .9s var(--ease);
 }
-body.night .game-card::after { background: radial-gradient(closest-side, rgba(214, 166, 188, .3), transparent); }
-body.night .game-chips li { color: #e4e3f7; background: rgba(165, 164, 213, .12); border-color: rgba(165, 164, 213, .3); }
-body.night .kin-feature { border-color: var(--glass-line); }
+:where(html:not([data-theme="day"])) body.night .game-card::after { background: radial-gradient(closest-side, rgba(214, 166, 188, .3), transparent); }
+:where(html:not([data-theme="day"])) body.night .game-chips li { color: #e4e3f7; background: rgba(165, 164, 213, .12); border-color: rgba(165, 164, 213, .3); }
+:where(html:not([data-theme="day"])) body.night .kin-feature { border-color: var(--glass-line); }
 @media (hover: hover) and (pointer: fine) {
-  body.night .game-card:hover, body.night .project-small:hover, body.night .kin-feature:hover {
+  :where(html:not([data-theme="day"])) body.night .game-card:hover, :where(html:not([data-theme="day"])) body.night .project-small:hover, :where(html:not([data-theme="day"])) body.night .kin-feature:hover {
     transform: translateY(-6px); border-color: rgba(165, 164, 213, .6);
     box-shadow: 0 0 0 1px rgba(165, 164, 213, .2), 0 0 36px -6px rgba(165, 164, 213, .5), 0 34px 60px -30px rgba(0, 0, 0, .95);
   }
   body.night .game-card:hover .game-art img, body.night .game-card:hover .game-art svg { transform: rotate(-6deg) scale(1.1); }
 }
-body.night .kin-more-title::before { border-color: #A5A4D5; box-shadow: 0 0 10px rgba(165, 164, 213, .7); }
-body.night .proj-jump a:hover { border-color: #A5A4D5; color: #fff; }
+:where(html:not([data-theme="day"])) body.night .kin-more-title::before { border-color: #A5A4D5; box-shadow: 0 0 10px rgba(165, 164, 213, .7); }
+:where(html:not([data-theme="day"])) body.night .proj-jump a:hover { border-color: #A5A4D5; color: #fff; }
+
+/* ───────────── 18. day theme for the redesign ─────────────
+   Section 17 recolours only the night theme (the :where(html:not([data-theme="day"])) prefix adds no
+   specificity). Everything section 17 added gets its daylight colours here: dark text on light glass. */
+[data-theme="day"] body.night {
+  --accent: #b45309; --accent-strong: #9a4a00; --on-accent: #ffffff;
+  --glass: linear-gradient(150deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .68));
+  --glass-line: rgba(30, 70, 130, .16);
+}
+[data-theme="day"] body.night .site-header { background: rgba(246, 250, 255, .94); } /* stays light over the dark scenes */
+[data-theme="day"] body.night .brand { color: #0e1b2c; }
+[data-theme="day"] body.night .card, [data-theme="day"] body.night .contact-links li {
+  background: var(--glass); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 #fff, 0 18px 36px -24px rgba(20, 50, 100, .45);
+}
+[data-theme="day"] .season-toggle[aria-pressed="true"] { color: #1a4fd6; border-color: rgba(26, 79, 214, .45); box-shadow: none; }
+[data-theme="day"] .sem-line::before { background: rgba(30, 70, 130, .2); }
+[data-theme="day"] .sem-dot { background: #fff; border-color: #5A648A; }
+[data-theme="day"] .sem-btn[aria-pressed="true"] .sem-dot { background: #1a4fd6; border-color: #fff; box-shadow: 0 0 0 4px rgba(26, 79, 214, .22); }
+[data-theme="day"] .sem-btn[aria-pressed="true"] .sem-label { color: #123a9e; }
+[data-theme="day"] .sem-title { color: #0e1b2c; }
+[data-theme="day"] .exp-kicker { color: #8a3a5c; }
+[data-theme="day"] .exp-icon { color: #3b3a7a; }
+[data-theme="day"] .exp-card { box-shadow: inset 0 1px 0 #fff, 0 18px 36px -24px rgba(20, 50, 100, .45); }
+[data-theme="day"] .kin-marquee li { color: #7a3a00; background: rgba(255, 255, 255, .8); border-color: rgba(180, 83, 9, .35); }
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="day"] .exp-card:hover, [data-theme="day"] body.night .game-card:hover, [data-theme="day"] body.night .card:hover {
+    border-color: rgba(26, 79, 214, .4); box-shadow: 0 26px 44px -24px rgba(20, 50, 100, .5);
+  }
+}
+[data-theme="day"] .hero-night .scroll-hint { color: #12305e; }
+[data-theme="day"] .vibe-steps li.is-done .vibe-step-n, [data-theme="day"] .vibe.is-static .vibe-step-n, [data-theme="day"] .vibe:not(.is-live) .vibe-step-n { color: #12633a; }
+[data-theme="day"] .big-404 { color: #5f82c4; }
+[data-theme="day"] .subject-flow .area-prog { --area: #2f55c4; } [data-theme="day"] .subject-flow .area-math { --area: #5a55a8; } [data-theme="day"] .subject-flow .area-sys { --area: #0f6f78; } [data-theme="day"] .subject-flow .area-is { --area: #9a4a00; } [data-theme="day"] .subject-flow .area-hum { --area: #98406a; }
+
+/* night theme: the same contrast pass */
+:where(html:not([data-theme="day"])) body.night .btn-primary { color: var(--brand-ink); } /* the link colour above must not reach buttons */
+:where(html:not([data-theme="day"])) body.night .hero-night .btn { color: #fff; background-color: rgba(16, 24, 46, .72); }
+:where(html:not([data-theme="day"])) body.night .hero-night .btn-primary { background: linear-gradient(135deg, rgba(165, 164, 213, .34), rgba(214, 166, 188, .2)), rgba(16, 24, 46, .86); }
+:where(html:not([data-theme="day"])) body.night .site-header { background: rgba(16, 24, 46, .88); }
+:where(html:not([data-theme="day"])) body.night .skip-link { color: var(--bg); }
+:where(html:not([data-theme="day"])) body.night .big-404 { color: #7d83b4; }
+:where(html:not([data-theme="day"])) .hero-night .scroll-hint { color: #2a3560; }
+
+/* both themes: a denser scrim so the ski captions stay readable over the snowy trees */
+.ski-scene:not(.kin-scene) .ski-cap::before { background: radial-gradient(closest-side, rgba(8, 13, 30, .82), rgba(8, 13, 30, .6) 55%, transparent); }
+/* day: side cards fade to white instead of grey, the "all semesters" dot is a full circle, the editor casts a lighter shadow */
+[data-theme="day"] .subject-flow.is-flow .sf-card { filter: blur(calc(min(var(--dim, 0), 1.5) * 1.2px)); }
+[data-theme="day"] .subject-flow.is-flow .sf-card::after { background: #eef5fc; opacity: calc(min(var(--dim, 0), 2) * .28); }
+[data-theme="day"] .sem-all .sem-btn[aria-pressed="true"] .sem-dot, [data-theme="day"] .sem-all[aria-pressed="true"] .sem-dot { border-style: solid; }
+[data-theme="day"] .vibe-panes { box-shadow: 0 18px 30px -22px rgba(20, 50, 100, .5); }
+@media (hover: none), (pointer: coarse), (max-width: 820px) { [data-theme="day"] .subject-flow.is-flow .sf-card { filter: none; } }
