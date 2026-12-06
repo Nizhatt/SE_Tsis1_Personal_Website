@@ -19,11 +19,11 @@ Second message (same session, before the first output was finished):
 ## 4.2 First usable output (v0.1)
 
 What the AI produced in the first iteration (≈ 25 minutes):
-- 7 pages + 404 (in v1.1 Education, Subjects, Plans and Contact were merged into the home page at the author's request — see 01 §1.6), `css/style.css`, `js/i18n.js` (kk/ru/en), `js/subjects.js` (26 subjects, no grades, failed course excluded, current semester marked "in progress"), `js/main.js` (language switching, menu, filter, form validation, scroll animations incl. the skier).
+- 7 pages + 404 (in v1.1 Education, Subjects, Plans and Contact were merged into the home page at the author's request; see 01 §1.6), `css/style.css`, `js/i18n.js` (kk/ru/en), `js/subjects.js` (26 subjects, no grades, failed course excluded, current semester marked "in progress"), `js/main.js` (language switching, menu, filter, form validation, scroll animations incl. the skier).
 - Unknown facts shown as visible placeholders: `[Имя Фамилия]`, `[Название школы, город]`, `[Название проекта]`, `[Добавить достижения…]`.
 - Screenshots of v0.1: `evidence/screenshots/v0.1-first-output-interests-desktop.png`, `v0.1-first-output-interests-mobile.png`.
 
-The assistant's first reply (verbatim) — the questions it asked before filling content:
+The assistant's first reply (verbatim), with the questions it asked before filling content:
 > Принято: делаю красивые анимации при прокрутке (в разделе про лыжи будет лыжник, который едет по склону, пока листаешь вниз), всё запускаю сначала на localhost, деплой одним шагом в конце. Пока собираю первую версию, ответь, пожалуйста, на несколько вопросов. Где ответа нет, оставлю заметную заглушку, а не выдумку: 1. Имя на сайте … 2. Школа … 3. Грант … 4. Проекты … 5. Достижения и внеучебное … 6. Контакты … 7. Фото …
 
 ## 4.3 Inspection of generated files and clean-up
@@ -34,7 +34,7 @@ The assistant's first reply (verbatim) — the questions it asked before filling
 | Gendered Russian guessed by AI | "училась(ся)", "согласен(на)", "сам(а)" | Rewritten in neutral form (D-05) |
 | Unused code | i18n key `common.brandLabel` became unused after the accessibility fix (D-03) | Removed from all three languages |
 | Placeholder text | `[Add clubs, volunteering, events]` | Replaced with truthful text about KiNora and self-study |
-| Exposed secrets | none (`git grep -i "password\|secret\|token\|apikey"` → no matches in site code) | — |
+| Exposed secrets | none (`git grep -i "password\|secret\|token\|apikey"` → no matches in site code) | n/a |
 | Dependencies | runtime: none; dev: Playwright, axe-core | Dev-only, listed in `package.json`, excluded from upload |
 | Private data in images | car licence plate in the original photo | Photo cropped above the plate, re-encoded (no EXIF) |
 | Copyright | KiNora streams third-party video | No link; screenshots of Films/Series catalogue tabs only, no player |
