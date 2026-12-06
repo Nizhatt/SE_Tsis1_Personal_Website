@@ -10,7 +10,7 @@ Home (index.html) — one long scrolling page
 │   ├── #subjects                   26 subjects by semester · filter by area
 │   ├── #plans                      internship → junior → middle → senior → team lead
 │   └── #contact, #privacy          links · contact form · privacy statement
-├── Interests (interests.html)      scroll-scrubbed ski video (author's edit) with captions (history of skiing → my story); page ends when the skier stops
+├── Interests (interests.html)      scroll-driven drawn ski animation (SVG skis, transform/opacity only) with captions (history of skiing → my story); page ends when the skier stops
 └── Projects (projects.html)        KiNora (screenshots) · this website · skills · languages
 404.html                            translated "page not found" → Home
 Old URLs education/subjects/plans/contact.html → 301 redirect to the home-page section (.htaccess)
@@ -98,6 +98,9 @@ Component diagram: [`diagrams/component-diagram.mmd`](diagrams/component-diagram
 **DD-04 — Scroll-driven SVG skier instead of a video/GIF or an animation library (GSAP/Lottie).**
 - Pros: tiny (≈ 2 KB), sharp on any screen, controlled by scroll position (user is in control), easy to disable for reduced motion, no licence questions.
 - Cons: hand-made illustration is simple; JS math for path following.
+- Update 05 Dec 2026 (author's spec "Winter Ski Experience", which suggested GSAP + ScrollTrigger): kept our own scroll engine instead, because the spec itself says not to add dependencies when the project already has its own solution. Our loop does what ScrollTrigger's `scrub` does (progress eases towards the scroll position, works forwards and backwards), the scenery is generated SVG layers (≈ 40 KB gzipped) and the snowfall is a small canvas engine.
+
+- Update 06 Dec 2026 (author's redesign plan "Alpine Winter Edition", again listing GSAP / ScrollTrigger): still no library. Every effect in the plan (scroll reveal, parallax, timeline fill, carousel, glow, tilt) already runs on the site's own small scroll loop and CSS transitions; GSAP would add ≈ 70 KB and a third-party CDN to the CSP for no visible gain.
 
 **DD-05 — Home page effects drawn in code (CSS/SVG/canvas) instead of photos, video or an effects library.**
 - Pros: no copyright problems with the mood-board photos; ≈ 12 KB instead of megabytes of images/video; every effect can be disabled for reduced motion and touch devices; works offline.

@@ -1,13 +1,13 @@
 # Automated test results
 
 - Target: local static server
-- Date: 2026-12-05T10:19:39.781Z
+- Date: 2026-12-06T09:41:16.076Z
 - Result: **17/17 passed**
 
 | ID | Test | Result | Notes |
 |---|---|---|---|
 | T-01 | All pages load (HTTP 200) in kk/ru/en without JS errors or missing translations | ✅ PASS | 9 page/language combinations |
-| T-02 | Translation dictionaries have identical keys in kk, ru and en | ✅ PASS | 285 keys × 3 languages |
+| T-02 | Translation dictionaries have identical keys in kk, ru and en | ✅ PASS | 305 keys × 3 languages |
 | T-03 | Language switcher changes <html lang>, title and text; choice persists on the next page | ✅ PASS | ru → kk → en, then navigated: lang kept |
 | T-04 | Navigation: every page links to all 3 pages, active page marked aria-current | ✅ PASS |  |
 | T-05 | No broken internal links or missing assets | ✅ PASS | 24 unique internal URLs checked |
@@ -21,5 +21,5 @@
 | T-13 | Subjects page: filter works, 26 subjects, no grades or GPA published | ✅ PASS | all = 26, math = 5 |
 | T-14 | Privacy: no phone numbers, ID numbers or unfinished placeholders on any page | ✅ PASS |  |
 | T-15 | Error handling: unknown URL shows translated 404 page; unknown ?lang falls back to Russian | ✅ PASS |  |
-| T-16 | Animations: ski video follows the scroll; reduced-motion users get static, visible content | ✅ PASS |  |
+| T-16 | Animations: ski animation follows the scroll; reduced-motion users get static, visible content | ✅ PASS |  |
 | T-17 | Browser compatibility: site renders in Firefox and WebKit engines (if installed) | ✅ PASS | only chromium installed here — check Firefox/Edge/Safari manually (see docs/05_testing.md) |

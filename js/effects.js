@@ -17,6 +17,8 @@
   var small = window.innerWidth < 700;
 
   function rand(a, b) { return a + Math.random() * (b - a); }
+  /* Winter / Normal season (js/theme.js): snow, flakes and the candy cursor only in winter */
+  function winter() { return !window.siteWinter || window.siteWinter(); }
 
   /* 1. Stars ---------------------------------------------------------------- */
   function initStars() {
@@ -102,10 +104,14 @@
         ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = flakeColor; ctx.fill();
       }
       ctx.globalAlpha = 1;
-      requestAnimationFrame(frame);
+      if (winter()) requestAnimationFrame(frame);
+      else { ctx.clearRect(0, 0, w, h); snowing = false; last = 0; }
     }
+    var snowing = false;
+    function start() { if (!snowing && winter()) { snowing = true; prevY = window.scrollY; requestAnimationFrame(frame); } }
+    document.addEventListener("seasonchange", start);
     resize();
-    requestAnimationFrame(frame);
+    start();
     /* Interests/Projects: the snow falls in front of the video scene only;
        below it the flakes go back behind the cards so they never cross the text */
     var scene = document.querySelector(".ski-scene");
@@ -203,7 +209,7 @@
   function initBurst() {
     if (reduceMotion) return;
     document.addEventListener("pointerdown", function (e) {
-      if (e.button !== 0) return;
+      if (e.button !== 0 || !winter()) return;
       burst(e.clientX, e.clientY);
     });
   }
@@ -223,7 +229,9 @@
       '<path d="M28.4 53 L28.4 15" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>' +
       "</g></svg>";
     document.body.appendChild(c);
-    document.documentElement.classList.add("candy-cursor-on");
+    function seasonCursor() { document.documentElement.classList.toggle("candy-cursor-on", winter()); }
+    seasonCursor();
+    document.addEventListener("seasonchange", seasonCursor);
 
     var x = -100, y = -100, tx = -100, ty = -100, tilt = 0, lastTrail = 0, visible = false;
     document.addEventListener("pointermove", function (e) {
@@ -231,7 +239,7 @@
       tx = e.clientX; ty = e.clientY;
       if (!visible) { x = tx; y = ty; visible = true; c.classList.add("is-visible"); }
       var now = performance.now();
-      if (now - lastTrail > 45) {
+      if (now - lastTrail > 45 && winter()) {
         lastTrail = now;
         flake(tx + rand(-4, 4), ty + rand(4, 10), "trail", rand(-10, 10), rand(18, 34), rand(4, 7), 900);
       }
@@ -240,7 +248,9 @@
     document.addEventListener("pointerover", function (e) {
       c.classList.toggle("is-hover", !!e.target.closest("a, button, [role=button], label, .glass-tilt"));
     });
-    document.addEventListener("pointerdown", function () { c.classList.add("is-down"); });
+    document.addEventListener("pointerdown", function () {
+      c.classList.remove("is-click"); void c.offsetWidth; c.classList.add("is-down", "is-click");
+    });
     document.addEventListener("pointerup", function () { c.classList.remove("is-down"); });
 
     function frame() {

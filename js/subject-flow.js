@@ -91,7 +91,8 @@
     snapTimer = setTimeout(function () { go(pt); }, 140);
   }
 
-  function collect() {
+  function collect(e) {
+    if (e && e.detail && e.detail.reset) { pt = pv = 0; }   // a new semester starts from its first subject
     cards = [].slice.call(scene.querySelectorAll(".subject-card"));
     n = cards.length;
     active = -1;

@@ -173,6 +173,8 @@
   /* ───────────── 3a. subjects page ───────────── */
 
   var subjectFilter = "all";
+  var subjectTerm = "all";      // semester timeline: "all" or f24 … f26
+  var subjectReset = false;
 
   /* one small line icon per area (drawn here, no external icon set) */
   var AREA_ICON = {
@@ -191,7 +193,7 @@
     var shown = 0;
     terms.forEach(function (term) {
       window.SUBJECTS.forEach(function (s) {
-        if (s.term !== term || (subjectFilter !== "all" && s.area !== subjectFilter)) return;
+        if (s.term !== term || (subjectTerm !== "all" && term !== subjectTerm) || (subjectFilter !== "all" && s.area !== subjectFilter)) return;
         var li = document.createElement("li");
         li.className = "subject-card area-" + s.area + (s.status === "progress" ? " is-progress" : "");
         var inner = document.createElement("div");
@@ -232,7 +234,30 @@
     });
     var count = document.getElementById("subjects-count");
     if (count) count.textContent = t("subjects.count", { n: shown });
-    document.dispatchEvent(new CustomEvent("site:subjects"));
+    var semTitle = document.querySelector(".sem-title");
+    if (semTitle) semTitle.textContent = subjectTerm === "all" ? t("subjects.semAll") : t("subjects.term_" + subjectTerm);
+    document.dispatchEvent(new CustomEvent("site:subjects", { detail: { reset: subjectReset } }));
+    subjectReset = false;
+  }
+
+  /* semester timeline: each dot is a semester; the line fills up to the chosen one */
+  function initSemesters() {
+    var line = document.querySelector(".sem-line");
+    if (!line) return;
+    var btns = [].slice.call(line.querySelectorAll(".sem-btn"));
+    btns.forEach(function (btn, i) {
+      btn.addEventListener("click", function () {
+        var term = btn.getAttribute("data-term");
+        if (term === subjectTerm) return;
+        subjectTerm = term;
+        btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+        line.style.setProperty("--sem-fill", term === "all" ? "0" : String((i - 1) / (btns.length - 2)));
+        var title = document.querySelector(".sem-title");
+        if (title) { title.classList.remove("is-swap"); void title.offsetWidth; title.classList.add("is-swap"); }
+        subjectReset = true;
+        renderSubjects();
+      });
+    });
   }
 
   function initSubjectFilter() {
@@ -481,6 +506,7 @@
     initNav();
     initLangSwitch();
     initSubjectFilter();
+    initSemesters();
     initForm();
     applyLanguage(detectLang());
     initYear();

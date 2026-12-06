@@ -42,11 +42,11 @@ js/i18n.js           ALL visible text in kk / ru / en + contact links  ← edit 
 js/subjects.js       list of subjects (names + descriptions, no grades)
 js/theme.js          day / night switch (loaded in <head> so the saved theme applies before the first paint)
 js/effects.js        winter effects (stars, snow, cursor, tilt, bursts)
-js/ski.js            Interests page: ski video scrubbed by scroll + captions
+js/ski.js            Interests page: winter descent driven by scroll (camera, scenery layers, snow canvas) + captions
 js/kinora.js         Projects page: KiNora walkthrough scene + counters
 js/vibe.js           Interests page: animated vibe-coding section
 js/subject-flow.js   Home page: 3D subjects carousel
-video/               ski video (WebM VP9 + MP4 H.264, 960 px and 640 px, no audio)
+video/               old ski video, no longer used by the page: (WebM VP9 + MP4 H.264, 960 px and 640 px, no audio)
 js/main.js           language switching, navigation, rendering, form validation, animations
 img/                 favicon, photo, KiNora screenshots
 .htaccess            HTTPS redirect, 404 page, security headers (InfinityFree / Apache)

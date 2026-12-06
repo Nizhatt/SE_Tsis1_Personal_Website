@@ -40,3 +40,10 @@ RedirectMatch 404 ^/(docs|tests|node_modules|submission)(/|$)
   ExpiresByType video/webm "access plus 30 days"
   ExpiresByType video/mp4 "access plus 30 days"
 </IfModule>
+# Pages themselves are always checked for a newer version, so a phone never keeps an old page
+# (scripts and styles have ?v= tags, so they refresh together with the page)
+<FilesMatch "\.html$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache, must-revalidate"
+  </IfModule>
+</FilesMatch>
